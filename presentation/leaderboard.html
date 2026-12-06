@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CTF Leaderboard — Break It, Fix It, Prove It</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#070b14; --panel:#0d1524; --line:#1d2a44; --ink:#e8f0ff; --dim:#8aa0bf;
+          --green:#23ff9b; --cyan:#37c8ff; --pink:#ff4fa0; --amber:#ffc857; --red:#ff5c6c; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; font-family:"Space Grotesk",system-ui,sans-serif; color:var(--ink);
+    background: radial-gradient(900px 500px at 88% -10%, rgba(35,255,155,.10), transparent 60%),
+                radial-gradient(1000px 600px at -10% 110%, rgba(55,200,255,.10), transparent 60%),
+                repeating-linear-gradient(0deg, rgba(122,160,220,.05) 0 1px, transparent 1px 56px),
+                repeating-linear-gradient(90deg, rgba(122,160,220,.05) 0 1px, transparent 1px 56px),
+                linear-gradient(180deg,#0a1020,#070b14); }
+  header { display:flex; align-items:center; gap:22px; padding:26px 44px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  header h1 { font-size:34px; margin:0; font-weight:700; }
+  header .sub { font-family:"JetBrains Mono",monospace; font-size:16px; color:var(--dim); letter-spacing:.14em; }
+  .spacer { flex:1; }
+  button, input, select { font: inherit; }
+  .btn { background:var(--panel); border:1px solid var(--line); color:var(--ink); border-radius:12px;
+         padding:10px 18px; font-weight:600; cursor:pointer; font-size:17px; }
+  .btn:hover { border-color:var(--green); color:var(--green); }
+  .btn.danger:hover { border-color:var(--red); color:var(--red); }
+  .btn.primary { border-color:rgba(35,255,155,.5); color:var(--green); }
+  #addName { background:var(--panel); border:1px solid var(--line); color:var(--ink); border-radius:12px;
+             padding:10px 16px; width:240px; font-size:17px; }
+  #addName:focus { outline:none; border-color:var(--cyan); }
+  main { padding:26px 44px 60px; display:flex; flex-direction:column; gap:16px; max-width:1500px; margin:0 auto; }
+  .team { background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:18px 22px;
+          display:grid; grid-template-columns: 64px minmax(150px,1.2fr) repeat(5, minmax(90px,.7fr)) 150px; gap:14px;
+          align-items:center; transition: box-shadow .3s, border-color .3s; }
+  .team .rank { font-family:"JetBrains Mono",monospace; font-size:34px; font-weight:800; color:var(--faint); text-align:center; }
+  .team .name { font-size:26px; font-weight:700; background:transparent; border:none; border-bottom:2px dashed transparent;
+                color:var(--ink); width:100%; }
+  .team .name:focus { outline:none; border-bottom-color:var(--cyan); }
+  .col { display:flex; flex-direction:column; gap:4px; }
+  .col label { font-family:"JetBrains Mono",monospace; font-size:13px; color:var(--dim); letter-spacing:.06em; }
+  .col input { width:100%; background:#0b111f; border:1px solid var(--line); border-radius:10px; color:var(--ink);
+               padding:8px 10px; font-family:"JetBrains Mono",monospace; font-size:20px; font-weight:700; }
+  .col input:focus { outline:none; border-color:var(--green); box-shadow:0 0 14px rgba(35,255,155,.15); }
+  .total { text-align:right; }
+  .total .pts { font-family:"JetBrains Mono",monospace; font-size:44px; font-weight:800; line-height:1;
+    background:linear-gradient(120deg,#23ff9b,#37c8ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .total small { color:var(--faint); font-size:13px; font-family:"JetBrains Mono",monospace; }
+  .team.first { border-color:rgba(35,255,155,.65); box-shadow:0 0 34px rgba(35,255,155,.16); }
+  .team.first .rank { color:var(--green); }
+  .empty { text-align:center; color:var(--dim); font-size:22px; padding:60px 0; }
+  .hint { font-family:"JetBrains Mono",monospace; font-size:14px; color:var(--faint); margin:6px 44px 0; }
+  @media (max-width: 1100px) { .team { grid-template-columns: 48px 1fr 1fr 1fr; } .col:nth-of-type(n+6) { display:none; } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>🏆 CTF Leaderboard</h1>
+    <div class="sub">BREAK IT · FIX IT · PROVE IT — IEEE W1</div>
+  </div>
+  <div class="spacer"></div>
+  <input id="addName" placeholder="New team name…" autocomplete="off">
+  <button class="btn primary" id="add">+ Add team</button>
+  <button class="btn" id="fs" title="Fullscreen (F)">⛶</button>
+  <button class="btn danger" id="reset" title="Clear all teams">Reset</button>
+</header>
+<div class="hint">Total = found + fixed×5 + root-cause×2 + helped + bonus — matches the worksheet scoreboard. Everything saves in this browser automatically.</div>
+<main id="board"></main>
+<div class="empty" id="empty">No teams yet — add the first one above. ⚡</div>
+
+<script>
+const KEY = "ieee-w1-ctf";
+const board = document.getElementById("board");
+const empty = document.getElementById("empty");
+const CRIT = [
+  ["found",  "FOUND",     1],
+  ["fixed",  "FIXED ×5",  5],
+  ["cause",  "CAUSE ×2",  2],
+  ["helped", "HELPED",    1],
+  ["bonus",  "BONUS",     1],
+];
+
+function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } }
+function save(t) { localStorage.setItem(KEY, JSON.stringify(t)); }
+
+let teams = load();
+let lastLeader = null;
+
+function addTeam(name) {
+  teams.push({ name: name || ("Team " + (teams.length + 1)), found: 0, fixed: 0, cause: 0, helped: 0, bonus: 0 });
+  save(teams); render();
+}
+
+function total(t) { return (t.found||0) + (t.fixed||0)*5 + (t.cause||0)*2 + (t.helped||0) + (t.bonus||0); }
+
+function render() {
+  teams.sort((a,b) => total(b) - total(a));
+  empty.style.display = teams.length ? "none" : "block";
+  board.innerHTML = "";
+  teams.forEach((t, i) => {
+    const isFirst = i === 0 && teams.length > 1;
+    if (isFirst && lastLeader !== t.name && lastLeader !== null) confetti(t.name);
+    if (isFirst) lastLeader = t.name;
+    const row = document.createElement("div");
+    row.className = "team" + (isFirst ? " first" : "");
+    const rank = document.createElement("div"); rank.className = "rank";
+    rank.textContent = isFirst ? "👑" : (i+1);
+    row.appendChild(rank);
+    const nameCell = document.createElement("div");
+    const name = document.createElement("input"); name.className = "name"; name.value = t.name;
+    name.addEventListener("input", () => { t.name = name.value; save(teams); });
+    nameCell.appendChild(name); row.appendChild(nameCell);
+    CRIT.forEach(([key, label, mult]) => {
+      const cell = document.createElement("div"); cell.className = "col";
+      const lab = document.createElement("label"); lab.textContent = label;
+      const inp = document.createElement("input"); inp.type = "number"; inp.min = 0; inp.value = t[key] || 0;
+      inp.addEventListener("input", () => {
+        t[key] = Math.max(0, parseInt(inp.value || "0", 10) || 0);
+        save(teams); updateTotals();
+        if (key === "fixed") flash(inp, "+" + (t[key]*5));
+      });
+      cell.appendChild(lab); cell.appendChild(inp); row.appendChild(cell);
+    });
+    const tot = document.createElement("div"); tot.className = "total";
+    const pts = document.createElement("div"); pts.className = "pts"; pts.dataset.for = t.name;
+    const sm = document.createElement("small"); sm.textContent = "TOTAL";
+    tot.appendChild(sm); tot.appendChild(pts); row.appendChild(tot);
+    board.appendChild(row);
+  });
+  updateTotals();
+}
+
+function updateTotals() {
+  [...board.querySelectorAll(".team")].forEach((row, i) => {
+    const pts = row.querySelector(".pts");
+    pts.textContent = total(teams[i]);
+  });
+}
+
+function flash(inp, msg) {
+  inp.style.boxShadow = "0 0 18px rgba(35,255,155,.5)";
+  setTimeout(() => inp.style.boxShadow = "", 350);
+}
+
+function confetti() {
+  for (let i = 0; i < 40; i++) {
+    const c = document.createElement("i");
+    const colors = ["#23ff9b","#37c8ff","#ff4fa0","#ffc857"];
+    c.style.cssText = `position:fixed;top:-20px;left:${Math.random()*100}vw;width:10px;height:18px;` +
+      `background:${colors[i%4]};border-radius:2px;z-index:99;opacity:.9;` +
+      `transition:transform ${1+Math.random()}s cubic-bezier(.2,.6,.3,1),opacity 1.6s;`;
+    document.body.appendChild(c);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      c.style.transform = `translateY(${window.innerHeight+40}px) rotate(${Math.random()*720-360}deg)`;
+      c.style.opacity = "0";
+    }));
+    setTimeout(() => c.remove(), 2200);
+  }
+}
+
+document.getElementById("add").addEventListener("click", () => {
+  const v = document.getElementById("addName").value.trim();
+  addTeam(v); document.getElementById("addName").value = ""; document.getElementById("addName").focus();
+});
+document.getElementById("addName").addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("add").click(); });
+document.getElementById("reset").addEventListener("click", () => {
+  if (confirm("Clear all teams and scores?")) { teams = []; lastLeader = null; save(teams); render(); }
+});
+document.getElementById("fs").addEventListener("click", () => {
+  document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+});
+window.addEventListener("keydown", e => {
+  if (e.key === "F" && document.activeElement.tagName !== "INPUT") document.getElementById("fs").click();
+  if (e.key === "r" && document.activeElement.tagName !== "INPUT") document.getElementById("reset").click();
+});
+
+render();
+</script>
+</body>
+</html>

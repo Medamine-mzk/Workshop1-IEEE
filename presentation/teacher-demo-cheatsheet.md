@@ -1,0 +1,72 @@
+# Teacher demo cheat-sheet — IEEE W1 talk ("Is Your App Really Safe?")
+
+Every demo runs on **your** laptop. Students never install anything.
+Rehearse once end-to-end with a stopwatch; the deck's speaker notes carry the timings.
+
+## Pre-session checklist (10 min before)
+
+1. `cd "…\pfe-security-workshop\pfe-security-workshop\app"` then `npm start` → http://localhost:3001 (leave running).
+2. Open the deck (`presentation\ieee-talk-deck.html`), click **⛶ Fullscreen** (top right). Glitch — the 3D co-host — stands in the corner of every slide, asks before talking, and lip-syncs to his voice (Three.js, fully offline; without WebGL he speaks only through his chat bubbles). The **Narrate** button in the bottom control bar toggles the voice (leave it ON). Quick sanity check: `python presentation\verify-deck.py`.
+3. Browser tabs ready: CampusShop · jwt.io · (optional) a second Chrome **profile** or incognito window for the two-user demo.
+4. Gitleaks path: `pfe-security-workshop\tools-bin\gitleaks.exe`.
+5. Fallbacks: if the app dies → Ctrl+C, `npm start` (DB re-seeds). If the projector fails → `presentation\export\ieee-talk-deck.pdf`. If Glitch's voice misbehaves → click **Narrate** OFF in the control bar and keep presenting (the text bubbles carry everything).
+
+## Demo 1 · 0:11 — Admin login without a password (UI, 30 s)
+
+- On the login page: username **`admin'--`**, password **anything**, Login.
+- You are admin — the **Admin** link appears in the navbar. Do it twice so nobody thinks it was luck.
+- Fallback (curl, from Git Bash):
+  `curl -s -X POST localhost:3001/api/auth/login -H "Content-Type: application/json" -d '{"username":"admin'"'"'--","password":"x"}'`
+  (PowerShell quoting is painful — prefer the UI or Git Bash.)
+
+## Demo 2 · 0:28 — Search box SQL injection (UI, 30 s)
+
+- In the public search box type: **`' OR 1=1--`** → all products return.
+- Point out: no login required; the quote changed the query, `--` deleted the rest.
+
+## Demo 3 · 0:35 — IDOR, two users (UI, 60 s)
+
+- Login as **alice / alice123**. My orders → note the URL `/orders/1`.
+- Edit the URL to **`/orders/2`** → Bob's address + card ending 1881.
+- Punchline: she only changed a digit; the server never asked "is this yours?"
+
+## Demo 4 · 0:57 — Forge an admin token (60 s)
+
+1. Login as alice → DevTools (F12) → Application → Local Storage → copy `token`.
+2. Paste into **jwt.io** — show header/payload/signature; payload has `id` and `role`.
+3. Forge (from `app\backend`, where jsonwebtoken is installed):
+   `node -e "const j=require('jsonwebtoken');console.log(j.sign({id:1,username:'admin',role:'admin'},'secret123'))"`
+4. Back in the browser: set `token` to the forged value and `user` to `{"id":1,"username":"admin","role":"admin"}`, reload → **Admin UI opens**.
+- Also point out: no `exp` in the payload → the token never expires.
+
+## Demo 5 · 1:03 — Stored XSS steals the session (60 s)
+
+- Log in as alice. On any product page, post this review:
+  `<img src=x onerror=alert('XSS '+localStorage.getItem('token'))>`
+- Open that product (as alice or any user) → the alert fires with the **real token**.
+- Reflected variant: open `http://localhost:3001/?q=<img src=x onerror=alert(1)>`.
+- Punchline: the review is **stored** — every future visitor executes it.
+
+## Demo 6 · 1:08 — Secrets in the open (30 s)
+
+- DevTools → Sources → `Ctrl+Shift+F` → search **`sk_live`** → the "analytics secret" shipped to every visitor.
+- Show `app\backend\.env` in the editor: AWS-style keys + `JWT_SECRET=secret123` committed.
+- One-liner: anything with `VITE_` in the frontend is public; deleting a leaked file does not remove it from git history.
+
+## Demo 7 · 1:25 — The scanners work (30 s)
+
+```powershell
+# from pfe-security-workshop\pfe-security-workshop\app\backend
+npm audit                     # 9 advisories (6 high)
+# from the kit root
+..\tools-bin\gitleaks.exe dir app    # 4 leaks
+# optional, instant:
+semgrep scan --config tools/semgrep/workshop-rules.yml --config p/expressjs --metrics=off app
+```
+
+Then the reveal slide: ZAP found path traversal + headers, and missed **all seven** logic flaws.
+
+## After the talk
+
+- PFE clinic invite (docs/09-pfe-clinic.md). The deck's QR slot is a placeholder until the final link exists: run `python presentation\make-qr.py https://<real-link>` to generate `assets\qr-kit.png`, then swap the "coming soon" box on the last slide back to the QR image.
+- Collect the "one question you'd now ask about your own PFE" slip — great material for the clinic.

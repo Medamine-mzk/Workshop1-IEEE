@@ -1,0 +1,38 @@
+# ZAP Automation Framework plan for CampusShop.
+# Docker (recommended, same on Windows/macOS/Linux - on Windows PowerShell use ${PWD} instead of $(pwd)):
+#   (ZAP desktop install: replace /zap/wrk by the absolute path of this folder, then: zap.sh -cmd -autorun <abs-path>/zap-plan.yaml)
+#   docker run --rm -v "$(pwd):/zap/wrk:rw" --network host ghcr.io/zaproxy/zaproxy:stable zap.sh -cmd -autorun /zap/wrk/zap-plan.yaml   (Linux)
+# Optional: export ZAP_TOKEN="<jwt of a logged-in user>" to scan as an authenticated user.
+env:
+  contexts:
+    - name: campusshop
+      urls: ["http://localhost:3001"]
+      includePaths: ["http://localhost:3001.*"]
+  parameters:
+    failOnError: true
+    progressToStdout: true
+jobs:
+  - type: openapi
+    parameters:
+      apiFile: /zap/wrk/openapi.yaml
+      targetUrl: http://localhost:3001
+  - type: replacer          # adds the Authorization header to every request (authenticated scan)
+    rules:
+      - description: add bearer token
+        matchType: req_header
+        matchString: Authorization
+        replacementString: "Bearer ${ZAP_TOKEN}"
+        initiators: []
+  - type: spider
+    parameters: { maxDuration: 1 }
+  - type: passiveScan-wait
+  - type: activeScan
+    parameters: { maxRuleDurationInMins: 2, maxScanDurationInMins: 10 }
+  - type: report
+    parameters:
+      template: traditional-html
+      reportDir: /zap/wrk
+      reportFile: zap-report.html
+      reportTitle: CampusShop ZAP report
+    risks: [high, medium, low]
+    confidences: [high, medium]

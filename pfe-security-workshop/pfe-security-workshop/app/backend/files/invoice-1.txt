@@ -1,0 +1,3 @@
+INVOICE #1 - CampusShop
+Customer: alice
+Item: IEEE Club Hoodie  -  45.00 TND

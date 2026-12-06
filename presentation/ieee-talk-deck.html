@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="OpenDeck 1.0.0">
+<meta name="author" content="Mohamed Amine Marzouk · IEEE Student Branch">
+<title>Is Your App Really Safe? · IEEE W1 Talk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<script>
+  /* Slide rail hidden by default (S / Slides button brings it back; the choice persists). */
+  try { if (localStorage.getItem("deck-stage.railVisible") === null) localStorage.setItem("deck-stage.railVisible", "0"); } catch (e) {}
+</script>
+<style>
+  :root {
+    --bg: #070b14; --panel: #0d1524; --panel2: #101a2e; --line: #1d2a44;
+    --ink: #e8f0ff; --dim: #8aa0bf; --faint: #33507a;
+    --green: #23ff9b; --cyan: #37c8ff; --pink: #ff4fa0; --amber: #ffc857; --red: #ff5c6c;
+    --grad: linear-gradient(120deg, #23ff9b 0%, #37c8ff 100%);
+  }
+  html, body { margin: 0; padding: 0; background: var(--bg); }
+  body { font-family: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  deck-stage:not(:defined) { visibility: hidden; }
+  deck-stage { background: var(--bg); }
+  code, .mono { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; }
+
+  section {
+    color: var(--ink); position: relative; overflow: hidden; box-sizing: border-box;
+    padding: 80px 104px; display: flex; flex-direction: column; justify-content: center;
+    background:
+      radial-gradient(900px 500px at 88% -10%, rgba(35,255,155,.10), transparent 60%),
+      radial-gradient(1000px 600px at -10% 110%, rgba(55,200,255,.10), transparent 60%),
+      repeating-linear-gradient(0deg, rgba(122,160,220,.05) 0 1px, transparent 1px 56px),
+      repeating-linear-gradient(90deg, rgba(122,160,220,.05) 0 1px, transparent 1px 56px),
+      linear-gradient(180deg, #0a1020 0%, #070b14 100%);
+  }
+  section::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 2px, transparent 2px 4px); }
+
+  .tchip { position: absolute; top: 26px; left: 104px; font-family: "JetBrains Mono", monospace;
+           font-size: 20px; color: var(--faint); letter-spacing: .1em; z-index: 3; }
+  .kicker { font-family: "JetBrains Mono", monospace; font-size: 26px; letter-spacing: .2em; text-transform: uppercase;
+            color: var(--cyan); font-weight: 700; margin: 0 0 26px; }
+  .kicker.blink::after { content: "▌"; margin-left: 10px; color: var(--green); animation: curblink 1.1s steps(1) infinite; }
+  @keyframes curblink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+  h1 { font-size: 100px; line-height: 1.02; font-weight: 700; margin: 0 0 28px; letter-spacing: -.02em; }
+  h2 { font-size: 70px;  line-height: 1.06; font-weight: 700; margin: 0 0 42px; letter-spacing: -.015em; }
+  h3 { font-size: 38px; margin: 0 0 12px; font-weight: 600; }
+  p.lead { font-size: 42px; line-height: 1.45; color: var(--dim); max-width: 1240px; margin: 0; }
+  .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .green { color: var(--green); } .cyan { color: var(--cyan); } .red { color: var(--red); }
+  .amber { color: var(--amber); } .pink { color: var(--pink); } .dim { color: var(--dim); }
+  .credit { font-family: "JetBrains Mono", monospace; font-size: 24px; color: var(--dim); margin: 22px 0 0; letter-spacing: .02em; }
+  .credit b { color: var(--ink); }
+
+  .row { display: flex; gap: 26px; margin-top: 8px; }
+  .card { flex: 1; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 34px 36px; }
+  .card h3 { color: #fff; }
+  .card p { font-size: 31px; line-height: 1.45; color: var(--dim); margin: 0; }
+  .card.accent { box-shadow: 0 0 0 2px rgba(35,255,155,.5), 0 0 44px rgba(35,255,155,.12); }
+  .card.stat .big { font-family: "JetBrains Mono", monospace; font-size: 90px; font-weight: 800; line-height: 1;
+                    background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; margin: 0 0 14px; }
+  .stat-src { font-family: "JetBrains Mono", monospace; font-size: 22px; color: var(--faint); margin-top: 16px; }
+  .source-note { position: absolute; left: 104px; right: 104px; bottom: 58px; z-index: 3;
+                 margin: 0; padding: 8px 12px; border-left: 3px solid var(--cyan);
+                 background: rgba(7,11,20,.78); color: #b7c8e4; font-size: 20px; line-height: 1.3; }
+  .audience-prompt { margin: 0 0 20px; padding: 14px 20px; border: 1px solid rgba(255,200,87,.48);
+                     border-left: 5px solid var(--amber); border-radius: 12px;
+                     background: rgba(255,200,87,.08); color: #fff0c7; font-size: 30px; line-height: 1.35; }
+  .audience-prompt b { color: var(--amber); }
+
+  .term { background: #0b111f; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .term-bar { display: flex; gap: 10px; align-items: center; padding: 14px 18px; background: #0e1626; border-bottom: 1px solid var(--line); }
+  .term-bar i { width: 14px; height: 14px; border-radius: 50%; background: #ff5f57; display: inline-block; }
+  .term-bar i:nth-child(2) { background: #febc2e; } .term-bar i:nth-child(3) { background: #28c840; }
+  .term-bar span { margin-left: 12px; font-family: "JetBrains Mono", monospace; font-size: 21px; color: var(--faint); }
+  .term pre { margin: 0; padding: 24px 28px; font-family: "JetBrains Mono", monospace; font-size: 32px; line-height: 1.6;
+              color: #cfe3ff; white-space: pre-wrap; }
+  .p { color: var(--green); } .c { color: #5b7099; } .r { color: var(--red); } .y { color: var(--amber); } .b { color: var(--cyan); }
+  .diff { border-left: 6px solid var(--red); }
+  .diff.good { border-left-color: var(--green); }
+
+  .chip { display: inline-flex; align-items: center; gap: 10px; font-family: "JetBrains Mono", monospace; font-weight: 700;
+          font-size: 24px; color: var(--cyan); border: 1px solid rgba(55,200,255,.4); border-radius: 999px;
+          padding: 10px 20px; background: rgba(55,200,255,.08); }
+  .chip.green { color: var(--green); border-color: rgba(35,255,155,.4); background: rgba(35,255,155,.08); }
+  .chip.pink { color: var(--pink); border-color: rgba(255,79,160,.4); background: rgba(255,79,160,.08); }
+  .chip.amber { color: var(--amber); border-color: rgba(255,200,87,.4); background: rgba(255,200,87,.08); }
+  .chip.red { color: var(--red); border-color: rgba(255,92,108,.4); background: rgba(255,92,108,.08); }
+  /* Diagrams + evidence panels (theory slides) */
+  .diagram { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 22px 26px; margin-top: 8px; }
+  .diagram svg { width: 100%; height: auto; display: block; }
+  .diagram g[data-tip], .cvss g[data-tip] { cursor: help; transition: filter .15s ease; }
+  .diagram g[data-tip]:hover, .cvss g[data-tip]:hover { filter: brightness(1.35); }
+  .cvss { margin-top: 16px; max-width: 1240px; }
+  .cvss svg { width: 100%; height: auto; display: block; }
+  .nvd { display: block; max-height: 140px; width: auto; max-width: 100%; margin: 12px auto 0; border-radius: 10px; background: #fff; }
+  .nvd-cap { font-family: "JetBrains Mono", monospace; font-size: 19px; color: var(--faint); margin: 10px 0 0; }
+
+  /* Image lightbox: click any slide image -> fullscreen; click or Esc -> restore */
+  deck-stage img { cursor: zoom-in; }
+  #deck-lightbox { position: fixed; inset: 0; z-index: 2147483000; background: rgba(4,7,14,.95);
+                   display: none; align-items: center; justify-content: center; cursor: zoom-out; }
+  #deck-lightbox.on { display: flex; }
+  #deck-lightbox img { max-width: 93vw; max-height: 93vh; border-radius: 12px; background: #fff;
+                       box-shadow: 0 24px 90px rgba(0,0,0,.65); }
+  #deck-lightbox .hint { position: fixed; bottom: 18px; left: 0; right: 0; text-align: center;
+                         font: 500 15px/1.4 "Space Grotesk", system-ui, sans-serif; color: #8aa0bf; }
+
+  .check { display: flex; align-items: flex-start; gap: 22px; background: var(--panel); border: 1px solid var(--line);
+           border-radius: 16px; padding: 20px 26px; margin-bottom: 16px; }
+  .check .box { width: 44px; height: 44px; flex: 0 0 44px; border: 2px solid var(--faint); border-radius: 10px; position: relative; }
+  .check .box::after { content: "✓"; position: absolute; inset: 0; display: grid; place-items: center;
+                       font-size: 30px; font-weight: 700; color: var(--green); opacity: 0; }
+  .check.on .box { border-color: var(--green); box-shadow: 0 0 18px rgba(35,255,155,.35); }
+  .check.on .box::after { opacity: 1; }
+  .check b { font-size: 32px; display: block; }
+  .check span { font-size: 27px; color: var(--dim); }
+
+  .strike { font-size: 40px; font-weight: 600; color: var(--dim); padding: 10px 18px; position: relative; display: inline-block; }
+  .strike.on { color: #55688c; }
+  .strike.on::before { content: ""; position: absolute; left: -4px; right: -4px; top: 52%; height: 5px;
+                       background: var(--red); transform: rotate(-2deg); border-radius: 3px;
+                       box-shadow: 0 0 14px rgba(255,92,108,.6); }
+
+  /* Glitch's speech bubble: the tail points RIGHT, at the 3D robot corner */
+  .bubble { background: #eaf6ff; color: #0b1424; border-radius: 20px; padding: 18px 24px; position: relative;
+            font-size: 34px; font-weight: 600; max-width: 680px; box-shadow: 0 14px 34px rgba(0,0,0,.35);
+            transition: opacity .25s ease, transform .25s ease; }
+  .bubble::after { content: ""; position: absolute; right: -16px; top: 46%; border: 12px solid transparent;
+                   border-left-color: #eaf6ff; border-right: 0; }
+  .bubble .who { display: block; font-family: "JetBrains Mono", monospace; font-size: 20px; color: #0a7c66; margin-bottom: 4px; }
+  .bubble.scene-done { opacity: 0; transform: translateY(-10px); pointer-events: none; }
+  .bubble[data-voice].scene-done { opacity: 0; transform: translateY(-10px); transition: opacity .25s ease, transform .25s ease; }
+  .bubble .w { opacity: 0; transition: opacity .12s linear; }
+  .bubble .w.on { opacity: 1; }
+  .chatbar { position: absolute; left: 104px; bottom: 92px; max-width: 660px; font-size: 31px; }
+
+  .confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .confetti i { position: absolute; top: -30px; width: 14px; height: 26px; border-radius: 3px; opacity: 0; }
+  .confetti.on i { animation: drop 1.7s cubic-bezier(.2,.6,.3,1) forwards; }
+  @keyframes drop { 0% { opacity: 0; transform: translateY(0) rotate(0); } 12% { opacity: 1; }
+                    100% { opacity: 0; transform: translateY(980px) rotate(520deg); } }
+
+  .deckfoot { position: absolute; bottom: 26px; right: 104px; font-family: "JetBrains Mono", monospace;
+              font-size: 21px; color: var(--faint); letter-spacing: .08em; }
+  .split { display: flex; gap: 52px; align-items: center; }
+  .split > * { flex: 1; }
+  .qr { background: #fff; border-radius: 18px; padding: 16px; width: 240px; height: 240px; display: grid; place-items: center; }
+  .qr img { width: 208px; height: 208px; image-rendering: pixelated; }
+  .qr-pending { width: 240px; height: 240px; padding: 18px; box-sizing: border-box;
+                display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+                border: 2px dashed rgba(55,200,255,.55); border-radius: 18px;
+                background: rgba(13,21,36,.94); color: var(--ink); text-align: center; }
+  .qr-pending .qr-mark { font-size: 58px; line-height: 1; color: var(--cyan); }
+  .qr-pending strong { font-family: "JetBrains Mono", monospace; font-size: 17px; line-height: 1.35; color: var(--amber); }
+  .qr-pending small { font-size: 16px; line-height: 1.3; color: var(--dim); }
+  table.mini { border-collapse: collapse; width: 100%; }
+  table.mini td { border-bottom: 1px solid var(--line); padding: 15px 12px; font-size: 32px; }
+  table.mini td.src { font-family: "JetBrains Mono", monospace; font-size: 23px; color: var(--faint); }
+  .ok { color: var(--green); font-weight: 700; }
+
+  #glitch3d { position: fixed; inset: 0; z-index: 60; pointer-events: none; }
+  #glitch3d canvas { width: 100% !important; height: 100% !important; display: block; }
+
+  #deck-fs-btn { position: fixed; top: 16px; right: 18px; z-index: 2147483000;
+    font: 600 17px/1 "Space Grotesk", system-ui, sans-serif; color: #e8f0ff; cursor: pointer;
+    background: rgba(13,21,36,.85); border: 1px solid #1d2a44; border-radius: 999px; padding: 12px 18px;
+    backdrop-filter: blur(6px); transition: border-color .2s, color .2s; }
+  #deck-fs-btn:hover { border-color: #23ff9b; color: #23ff9b; }
+
+  deck-stage [data-step] {
+    opacity: 0; transform: translateY(10px);
+    transition: opacity 480ms cubic-bezier(.2,0,0,1), transform 480ms cubic-bezier(.2,0,0,1);
+    pointer-events: none;
+  }
+  [data-step].step-visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  [data-step].step-past    { opacity: 0.92; }
+  [data-step].step-current { opacity: 1; }
+  /* Voiced elements pop in INSTANTLY so text and voice land together. */
+  deck-stage [data-voice] { transition: none; transform: none; }
+  deck-stage .step-dots { position: absolute; bottom: 36px; left: 104px; display: none; gap: 8px; align-items: center; z-index: 4; }
+  deck-stage .step-dots.has-steps { display: flex; }
+  .step-dots .dot { width: 12px; height: 3px; background: rgba(138,160,191,.35); transition: background 200ms ease, width 200ms ease; }
+  .step-dots .dot.on { background: rgba(138,160,191,.7); }
+  .step-dots .dot.current { background: var(--green); width: 26px; }
+
+  [data-tip] { cursor: help; }
+  #deck-tip {
+    position: fixed; left: 0; top: 0; background: #0e1626; color: #dbe9ff; border: 1px solid var(--line);
+    padding: 16px 20px; font-size: 22px; line-height: 1.45; max-width: 520px;
+    pointer-events: none; opacity: 0; z-index: 9999; border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.4); transition: opacity 180ms ease; --tip-arrow-x: 50%;
+  }
+  #deck-tip.show { opacity: 1; }
+  #deck-tip::after { content: ''; position: absolute; left: var(--tip-arrow-x); width: 12px; height: 12px;
+                     background: #0e1626; transform: translateX(-50%) rotate(45deg); bottom: -7px; top: auto; }
+  #deck-tip.below::after { bottom: auto; top: -7px; }
+</style>
+</head>
+<body>
+
+<deck-stage width="1920" height="1080">
+
+  <!-- ── 1 · Title ─────────────────────────────────────────────────────── -->
+  <section data-label="Title" data-speaker-notes="0:00-0:04. Welcome, thank the IEEE officers. Every practical part today happens on YOUR laptop; the audience watches, votes, and searches on their phones when asked. First click: Glitch's chat bar pops in, bottom-left, and he speaks (he waves from the corner).">
+    <span class="tchip">⏱ 0:00-0:04</span>
+    <p class="kicker blink">IEEE Student Branch · Cybersecurity · Week 1</p>
+    <h1>Is Your App<br><span class="grad">Really Safe?</span></h1>
+    <p class="lead">A working app can still have security holes, even one that looks perfect.</p>
+    <p class="lead" style="margin-top:12px">In five minutes, I'll prove it live on a demo app made to be broken. Then we fix the habit.</p>
+    <p style="margin-top:34px">
+      <span class="chip">⏱ 2 hours</span>
+      <span class="chip green">🎬 demos: teacher only</span>
+      <span class="chip pink">📱 phones welcome</span>
+    </p>
+    <p class="credit"><b>Mohamed Amine Marzouk</b> · Med.amine.mzk@horizon-tech.tn · IEEE Student Branch</p>
+    <div class="bubble chatbar" data-step="1" data-voice="Hi! I'm Glitch, your lab partner for today... One question first: do you think your app is really safe? Keep that answer in mind." data-tip="Glitch, the 3D co-host, lives in the bottom-right corner. The Narrate button in the control bar toggles his voice.">
+      <span class="who">GLITCH · LAB ASSISTANT · 🎧 WITH VOICE</span>
+      Hi! I'm Glitch, your lab partner for today. One question first: do you think your app is really safe? Keep that answer in mind.
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
+  </section>
+
+  <!-- ── 2 · Poll ─────────────────────────────────────────────────────── -->
+  <section data-label="Hands-up poll" data-speaker-notes="0:04-0:07. Quick poll, no judgement. The third question is the trap: nobody can answer it honestly. It gets resolved by the end.">
+    <span class="tchip">⏱ 0:04-0:07</span>
+    <h2>Hands up if…</h2>
+    <div class="card" data-step="1"><h3>🖐 You have an app with a <span class="cyan">login page</span></h3><p>A project, a club website, a startup demo, anything with accounts.</p></div>
+    <div class="card" data-step="2"><h3>🖐 You've used <span class="pink">AI</span> to write code</h3><p>ChatGPT, Copilot, Perplexity: totally normal today. Hold that thought.</p></div>
+    <div class="card accent" data-step="3" data-tip='"It works" and "it's safe" are two different sentences. Today we learn the second one.'>
+      <h3>🖐 You know <span class="green">exactly</span> where your users' passwords live</h3><p>Plain text? MD5? Salted bcrypt? "I don't know" is the honest answer, and a finding.</p>
+    </div>
+    <p class="lead" style="margin-top:28px" data-step="4">"It works" and <b class="green">"it's safe"</b> are two different sentences.<br>Today is about the second one.</p>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
+  </section>
+
+  <!-- ── 3 · Today, in one picture ────────────────────────────────────── -->
+  <section data-label="Today's plan" data-speaker-notes="0:07-0:08. The whole session in one picture: walk the five acts fast, no questions yet. If running late, this slide shrinks to 20 seconds. Act 5 is the hook: it is about THEIR app.">
+    <span class="tchip">⏱ 0:07-0:08</span>
+    <p class="kicker">Today, in one picture</p>
+    <h2>Five acts. <span class="grad">One little shop.</span></h2>
+    <div class="row" style="margin-top:6px">
+      <div class="card"><h3><span class="mono cyan">ACT 1</span> · 🎬 watch me break it</h3><p>Five live demos on CampusShop. No password, no mercy.</p></div>
+      <div class="card"><h3><span class="mono cyan">ACT 2</span> · 📊 why it matters</h3><p>Three verified numbers, two true stories. Not "somewhere else".</p></div>
+      <div class="card"><h3><span class="mono cyan">ACT 3</span> · ☕ your turn</h3><p>A 3-minute research mission on your phone, then a 5-minute break.</p></div>
+    </div>
+    <div class="row" style="margin-top:24px">
+      <div class="card"><h3><span class="mono cyan">ACT 4</span> · 🤖 machines try</h3><p>Four automatic scanners attack the same app… and miss the worst bugs.</p></div>
+      <div class="card accent" style="flex:1.4"><h3><span class="mono cyan">ACT 5</span> · 🧑‍💻 the human job</h3><p>Four habits, one real fix, proof it works, plus a checklist for <b class="green">your</b> app. Stay for this one.</p></div>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
+  </section>
+
+  <!-- ── 4 · Rules ────────────────────────────────────────────────────── -->
+  <section data-label="Ground rules" data-speaker-notes="0:08-0:10. Talk format: I hack only my own laptop, live. Students must never try this on systems they don't own. Cite the Tunisian law once, clearly, without drama.">
+    <span class="tchip">⏱ 0:08-0:10</span>
+    <h2>The one rule of hacking club</h2>
+    <div class="bubble" data-step="1" data-voice="Teacher, may I? Here is the serious part: today, only I hack, and only my own laptop. Never try this on systems you don't own."><span class="who">GLITCH · SERIOUS FOR A SECOND</span>Teacher, may I? Here is the serious part: today, only I hack, and only my own laptop. You must never try this on systems you don't own.</div>
+    <p class="lead" style="margin-top:26px" data-step="2">In Tunisia, unauthorized access to a system is a crime:<br><span class="mono amber">decree-law 2022-54, art. 16</span>: up to 1 year and a 10,000-dinar fine.</p>
+    <div class="row" style="margin-top:24px">
+      <div class="card accent" data-step="3"><h3>🎯 The target is <span class="green">mine</span></h3><p>A tiny shop called CampusShop, running only on <code class="cyan">localhost</code>: my machine, wired to this projector.</p></div>
+      <div class="card" data-step="4"><h3>🔑 All secrets here are <span class="amber">fake</span></h3><p>If you ever find a real key in your own project: stop, rotate it, tell your supervisor.</p></div>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
+  </section>
+
+  <!-- ── 5 · Theory: when text becomes code ──────────────────────────── -->
+  <!-- ── 6 · Demo 1: admin login ──────────────────────────────────────── -->
+  <section data-label="Theory 1 · text becomes code" data-speaker-notes="0:10-0:11. The one idea behind demos 1 and 2: the app glues user text into a SQL string, so text becomes code. Click through the diagram: input, glue, the quote that wins. Hover any part for a slower explanation.">
+    <span class="tchip">⏱ 0:10-0:11</span>
+    <p class="kicker">Theory · 60 seconds</p>
+    <h2>When <span class="red">text</span> becomes <span class="red">code</span></h2>
+    <div class="diagram">
+      <svg viewBox="0 0 1560 380" role="img" aria-label="Diagram: typed text is glued into an SQL query; one quote plus two dashes comment out the password check">
+        <defs>
+          <marker id="t1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ffc857"/></marker>
+        </defs>
+        <g data-step="1" data-tip="Whatever the user types arrives as plain TEXT. The app cannot know yet that it will be dangerous.">
+          <rect x="30" y="70" width="500" height="210" rx="18" fill="#0e1626" stroke="#2a3c5e" stroke-width="2"/>
+          <text x="60" y="112" font-family="JetBrains Mono, monospace" font-size="21" fill="#8aa0bf" letter-spacing="2">WHAT THE USER TYPES</text>
+          <text x="60" y="165" font-family="JetBrains Mono, monospace" font-size="30" fill="#e8f0ff">username: <tspan fill="#ff5c6c" font-weight="800">admin'--</tspan></text>
+          <text x="60" y="215" font-family="JetBrains Mono, monospace" font-size="30" fill="#e8f0ff">password: <tspan fill="#8aa0bf">any password</tspan></text>
+          <text x="60" y="258" font-family="Space Grotesk, sans-serif" font-size="21" fill="#8aa0bf">normal text: letters, quotes, dashes.</text>
+        </g>
+        <g data-step="2" data-tip="The app GLUES that text into one SQL string. The user's words land inside the code.">
+          <path d="M 550 175 L 660 175" stroke="#ffc857" stroke-width="5" marker-end="url(#t1a)"/>
+          <text x="605" y="138" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="24" fill="#ffc857">glued</text>
+          <text x="605" y="166" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="24" fill="#ffc857">as ONE text</text>
+        </g>
+        <g data-step="3" data-tip="The single quote closes the string early. The two dashes comment out the rest: the password check is ignored.">
+          <rect x="690" y="46" width="840" height="238" rx="18" fill="#0e1626" stroke="#2a3c5e" stroke-width="2"/>
+          <text x="720" y="88" font-family="JetBrains Mono, monospace" font-size="21" fill="#8aa0bf" letter-spacing="2">WHAT THE DATABASE RECEIVES</text>
+          <text x="720" y="140" font-family="JetBrains Mono, monospace" font-size="30" fill="#cfe3ff">SELECT * FROM users WHERE username = '</text>
+          <text x="720" y="190" font-family="JetBrains Mono, monospace" font-size="30" fill="#cfe3ff"><tspan>  '</tspan><tspan fill="#23ff9b" font-weight="800">admin</tspan><tspan fill="#ff5c6c" font-weight="800">'--</tspan><tspan fill="#ff5c6c">' AND password = '...'</tspan></text>
+          <line x1="915" y1="181" x2="1300" y2="181" stroke="#ff5c6c" stroke-width="4" stroke-linecap="round"/>
+          <text x="720" y="252" font-family="Space Grotesk, sans-serif" font-size="23" fill="#ff5c6c">everything after -- is a comment: the database ignores it</text>
+        </g>
+        <g data-step="4" data-tip="Text became code: the query now does what the user wrote.">
+          <rect x="905" y="312" width="500" height="56" rx="14" fill="#0b111f" stroke="#23ff9b" stroke-width="2"/>
+          <text x="1155" y="349" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800" fill="#23ff9b">→ the query obeys the user</text>
+        </g>
+      </svg>
+    </div>
+    <div class="bubble" style="align-self:center; margin-top:16px" data-step="4" data-voice="Look! The password check did not break. It became a comment. Text became code."><span class="who">GLITCH · POINTING AT THE SCREEN</span>Look: the password check did not <b>break</b>. It became a <b>comment</b>. Text became <b>code</b>.</div>
+    <span class="chip amber" data-step="4" style="align-self:center">next: I break the login, live →</span>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
+  </section>
+
+  <section data-label="Demo 1 · no password" data-speaker-notes="0:11-0:18 · TEACHER DEMO 1 · DO NOW on screen. Type admin'-- in the login box, any password, Login. You are admin (Admin link appears). Do it twice. Fallback + exact commands: presentation/teacher-demo-cheatsheet.md.">
+    <span class="tchip">⏱ 0:11-0:18</span>
+    <span class="chip pink" style="align-self:flex-start">🎬 TEACHER DEMO 1 · live on my laptop</span>
+    <span class="chip amber" style="align-self:flex-start; margin-top:12px">▶ DO NOW: login box → username <b>admin'--</b> → any password → Login · do it twice</span>
+    <h2 style="margin-top:22px">Logging in as admin: <span class="red">without a password</span></h2>
+    <div class="split">
+      <div>
+        <div class="term diff" data-step="1">
+          <div class="term-bar"><i></i><i></i><i></i><span>what I type in the login box</span></div>
+          <pre>username: <span class="r">admin'--</span>
+password: <span class="c">anything at all</span></pre>
+        </div>
+        <div class="term" data-step="2" style="margin-top:20px">
+          <div class="term-bar"><i></i><i></i><i></i><span>what the database receives</span></div>
+          <pre>SELECT * FROM users WHERE username =
+  '<span class="r">admin</span><span class="r">'--</span>' AND password = '...'
+
+<span class="c">// everything after -- is a comment →</span>
+<span class="p">→ password check: GONE. Admin session. 💀</span></pre>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:22px; justify-content:center;">
+        <div class="bubble" data-step="3" data-voice="Wait... One quote. The password check just disappeared. And no, your project is not different."><span class="who">GLITCH · GASPING</span>Wait. <b>ONE quote</b> and the password check just <b>disappeared</b>. And no, your project is not different.</div>
+        <span class="chip amber" data-step="4" style="align-self:center">name of the disease: SQL injection</span>
+        <div class="card" data-step="5"><h3>🔍 Catch it yourself</h3><p>Put one quote (<code class="cyan">'</code>) in your own login box. A weird error, or a login with no password, means the same disease.</p></div>
+      </div>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
+  </section>
+
+  <!-- ── 7 · Three numbers ────────────────────────────────────────────── -->
+  <section data-label="Three numbers" data-speaker-notes="0:18-0:21. Land one at a time. Every number was verified against its primary source. That matters, and the next slide explains why.">
+    <span class="tchip">⏱ 0:18-0:21</span>
+    <h2>Why this matters: <span class="grad">verified</span> numbers</h2>
+    <div class="row">
+      <div class="card stat" data-step="1" data-tip="Verizon Data Breach Investigations Report 2026: exploitation overtook credential abuse for the first time.">
+        <p class="big">3 in 10</p><h3>breaches start by <span class="cyan">exploiting a vulnerability</span></h3>
+        <p>Now the #1 way attackers get in, ahead of stolen passwords.</p><p class="stat-src">Verizon DBIR 2026</p>
+      </div>
+      <div class="card stat" data-step="2" data-tip="IBM Cost of a Data Breach Report 2026: a record high, up 12% year over year.">
+        <p class="big">$4.99M</p><h3>average cost of one data breach</h3>
+        <p>That's the average. Not the worst case.</p><p class="stat-src">IBM, July 2026</p>
+      </div>
+      <div class="card stat" data-step="3" data-tip="Veracode 2025 GenAI Code Security Report: 100+ AI models, 80 coding tasks.">
+        <p class="big">45%</p><h3>of <span class="pink">AI-written</span> code failed security tests in Veracode's benchmark</h3>
+        <p>A test of 100+ models on 80 tasks, not a verdict on every AI app. XSS defenses failed 86% of the time.</p><p class="stat-src">Veracode GenAI report 2025</p>
+      </div>
+    </div>
+    <p class="source-note">Sources: Verizon DBIR 2026 executive summary · IBM Cost of a Data Breach 2026 · Veracode GenAI Code Security Report 2025 (benchmark: 100+ models × 80 tasks) · full claim table: docs/08-ai-claim-check.md</p>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
+  </section>
+
+  <!-- ── 8 · AI claim check ───────────────────────────────────────────── -->
+  <section data-label="Can you trust AI?" data-speaker-notes="0:21-0:24. This talk and its kit were produced with an AI assistant, and every claim was checked against the primary source before today. Ask: what would change your mind? Full table: docs/08-ai-claim-check.md.">
+    <span class="tchip">⏱ 0:21-0:24</span>
+    <h2>This talk was written by <span class="pink">AI</span>. Believe it?</h2>
+    <table class="mini">
+      <tr data-step="1"><td>OWASP Top 10:2025 (released, top five as quoted)</td><td class="src">top10.owasp.org/2025</td><td class="ok">✓ checked</td></tr>
+      <tr data-step="2"><td>DBIR 2026: exploitation is the #1 way in (≈3 in 10 breaches)</td><td class="src">verizon.com/business/resources/reports/dbir</td><td class="ok">✓ checked</td></tr>
+      <tr data-step="3"><td>IBM 2026: $4.99M average breach cost</td><td class="src">ibm.com/reports/data-breach</td><td class="ok">✓ checked</td></tr>
+      <tr data-step="4"><td>Veracode benchmark: 45% of AI-written samples fail · XSS 86%</td><td class="src">veracode.com/blog/genai-code-security-report</td><td class="ok">✓ checked</td></tr>
+    </table>
+    <div class="bubble" style="margin-top:26px" data-step="5" data-voice="Fine, I'll say it myself: I am an A.I... and in one benchmark, roughly forty-five percent of A.I. code had a flaw... So check my work. Always."><span class="who">GLITCH · HONEST</span>I'm an AI, and in one benchmark, 45% of AI-written code had a flaw. So check my work. <b>Always.</b></div>
+    <p class="lead" style="margin-top:24px" data-step="6">Verify, don't absorb.<br>Same rule for AI answers, scanner output, and <b class="green">"I fixed it"</b>:<br>proof, or it didn't happen.</p>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
+  </section>
+
+  <!-- ── 9 · "Secure" in plain words ──────────────────────────────────── -->
+  <section data-label="What 'secure' means" data-speaker-notes="0:24-0:28. Plain words, no jargon dump: authentication, authorization, confidentiality. Then the severity formula so HIGH means something later.">
+    <span class="tchip">⏱ 0:24-0:28</span>
+    <h2>"Secure" in <span class="cyan">plain words</span></h2>
+    <div class="row">
+      <div class="card" data-step="1"><h3>🪪 Who are you?</h3><p><b>Authentication</b> is proving identity: passwords, tokens. Broken by… demo 1, two slides ago.</p></div>
+      <div class="card" data-step="2"><h3>🚦 What are you <span class="green">allowed</span> to do?</h3><p><b>Authorization</b>: can alice read bob's data? The server must decide, every request. UI links are decoration.</p></div>
+      <div class="card" data-step="3"><h3>🔒 What must stay <span class="cyan">secret</span>?</h3><p><b>Confidentiality</b>: passwords, tokens, keys, other people's orders. Plus <b>integrity</b>: nobody rewrites your data.</p></div>
+    </div>
+    <p class="lead" style="margin-top:30px" data-step="4">And when we say a bug is <b class="pink">HIGH</b>:</p>
+    <div data-step="5">
+      <p class="lead mono" style="margin-top:8px; color:var(--ink)">severity = impact × likelihood</p>
+      <div class="cvss">
+        <svg viewBox="0 0 1240 118" role="img" aria-label="CVSS v3.1 severity scale: Low 0.1 to 3.9, Medium 4.0 to 6.9, High 7.0 to 8.9, Critical 9.0 to 10.0">
+          <g data-tip="CVSS v3.1 severity bands, as used by NVD. LOW 0.1 to 3.9: fix in the next sprint.">
+            <rect x="45" y="34" width="447" height="54" fill="#23ff9b" opacity="0.8"/>
+            <text x="268" y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" font-weight="800" fill="#23ff9b">LOW</text>
+            <text x="268" y="112" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" fill="#8aa0bf">0.1 - 3.9</text>
+          </g>
+          <g data-tip="CVSS MEDIUM 4.0 to 6.9: fix before release.">
+            <rect x="504" y="34" width="336" height="54" fill="#ffd24a" opacity="0.8"/>
+            <text x="672" y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" font-weight="800" fill="#ffd24a">MEDIUM</text>
+            <text x="672" y="112" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" fill="#8aa0bf">4.0 - 6.9</text>
+          </g>
+          <g data-tip="CVSS HIGH 7.0 to 8.9: fix now, delay everything else.">
+            <rect x="852" y="34" width="222" height="54" fill="#ff9e42" opacity="0.85"/>
+            <text x="963" y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" font-weight="800" fill="#ff9e42">HIGH</text>
+            <text x="963" y="112" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" fill="#8aa0bf">7.0 - 8.9</text>
+          </g>
+          <g data-tip="CVSS CRITICAL 9.0 to 10.0: the bug is practically exploitable by anyone. Fix today.">
+            <rect x="1086" y="34" width="114" height="54" fill="#ff4757" opacity="0.9"/>
+            <text x="1143" y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" font-weight="800" fill="#ff4757">CRITICAL</text>
+            <text x="1143" y="112" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" fill="#8aa0bf">9.0 - 10</text>
+          </g>
+          <text x="40" y="112" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="18" fill="#33507a">0</text>
+          <text x="1200" y="112" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="18" fill="#33507a">10</text>
+        </svg>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:8px" data-step="6">One GET request that leaks every password hash = HIGH.</p>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
+  </section>
+
+  <!-- ── 10 · Demo 2: SQLi via search ──────────────────────────────────── -->
+  <section data-label="Demo 2 · search box" data-speaker-notes="0:28-0:34 · TEACHER DEMO 2 · DO NOW on screen. Search box: ' OR 1=1-- → Search. Every product returns; the OR hijacked the query. Works from the PUBLIC search box, no login needed.">
+    <span class="tchip">⏱ 0:28-0:34</span>
+    <span class="chip pink" style="align-self:flex-start">🎬 TEACHER DEMO 2 · live</span>
+    <span class="chip amber" style="align-self:flex-start; margin-top:12px">▶ DO NOW: search box → <b>' OR 1=1--</b> → Search</span>
+    <h2 style="margin-top:22px">The search box talks to the database</h2>
+    <div class="split">
+      <div>
+        <div class="term diff" data-step="1">
+          <div class="term-bar"><i></i><i></i><i></i><span>what I type in the public search box</span></div>
+          <pre><span class="r">' OR 1=1--</span></pre>
+        </div>
+        <div class="term" data-step="2" style="margin-top:20px">
+          <div class="term-bar"><i></i><i></i><i></i><span>what the query becomes</span></div>
+          <pre>SELECT * FROM products
+WHERE name LIKE '%<span class="r">' OR 1=1--</span>%'
+
+<span class="c">// 1=1 is always true →</span>
+<span class="p">→ every product returns. No login needed.</span></pre>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:22px; justify-content:center;">
+        <div class="bubble" data-step="3" data-voice="Any visitor... not even logged in... just told the database to hand over everything."><span class="who">GLITCH · WHISTLING</span>Any visitor, not even logged in, just told the database to hand over <b>everything</b>.</div>
+        <div class="card accent" data-step="4"><h3>Next level</h3><p>A tool like <code class="cyan">sqlmap</code> automates this and can <b>dump the users table</b>: names, emails, password hashes.</p></div>
+      </div>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
+  </section>
+
+  <!-- ── 11 · Theory: who may see what ────────────────────────────────── -->
+  <!-- ── 12 · Demo 3: IDOR ─────────────────────────────────────────────── -->
+  <section data-label="Theory 2 · who may see what" data-speaker-notes="0:34-0:35. The one idea behind demo 3: two different questions. Authentication: who are you? Authorization: what may you open? The server answered the first and skipped the second. Click through, hover for details.">
+    <span class="tchip">⏱ 0:34-0:35</span>
+    <p class="kicker">Theory · 60 seconds</p>
+    <h2>Two <span class="cyan">different questions</span> per request</h2>
+    <div class="diagram">
+      <svg viewBox="0 0 1560 380" role="img" aria-label="Diagram: alice sends GET /orders/2; the server checks who she is but never asks whether she may open order 2; Bob's data returns">
+        <defs>
+          <marker id="t2c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#37c8ff"/></marker>
+          <marker id="t2r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ff5c6c"/></marker>
+        </defs>
+        <g data-step="1" data-tip="Alice is a normal customer. She logs in, opens her orders, and edits ONE number in the URL.">
+          <circle cx="150" cy="150" r="56" fill="#16294d" stroke="#37c8ff" stroke-width="3"/>
+          <text x="150" y="168" text-anchor="middle" font-size="52">👩</text>
+          <text x="150" y="248" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="23" fill="#8aa0bf">alice · a customer</text>
+          <rect x="235" y="115" width="320" height="70" rx="35" fill="#0e1626" stroke="#37c8ff" stroke-width="2"/>
+          <text x="395" y="159" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="30" fill="#37c8ff" font-weight="700">GET /orders/2</text>
+          <path d="M 570 150 L 655 150" stroke="#37c8ff" stroke-width="5" marker-end="url(#t2c)"/>
+          <text x="612" y="120" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="22" fill="#8aa0bf">one normal click</text>
+        </g>
+        <g data-step="2" data-tip="Question 1: authentication. Who are you? The server answers correctly: you are alice.">
+          <rect x="670" y="40" width="500" height="280" rx="18" fill="#0e1626" stroke="#2a3c5e" stroke-width="2"/>
+          <text x="700" y="78" font-family="JetBrains Mono, monospace" font-size="21" fill="#8aa0bf" letter-spacing="2">THE SERVER, FOR EVERY REQUEST</text>
+          <circle cx="742" cy="130" r="21" fill="none" stroke="#23ff9b" stroke-width="3"/>
+          <text x="742" y="139" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="26" font-weight="800" fill="#23ff9b">✓</text>
+          <text x="785" y="124" font-family="Space Grotesk, sans-serif" font-size="24" fill="#cfe3ff">authentication · who are you?</text>
+          <text x="785" y="156" font-family="JetBrains Mono, monospace" font-size="25" fill="#23ff9b" font-weight="700">→ alice, logged in ✓</text>
+        </g>
+        <g data-step="3" data-tip="Question 2: authorization. What may this user open? The server never asks. This missing gate is the whole bug.">
+          <rect x="700" y="190" width="460" height="108" rx="12" fill="none" stroke="#ff5c6c" stroke-width="3" stroke-dasharray="9 7"/>
+          <text x="718" y="230" font-family="Space Grotesk, sans-serif" font-size="22" fill="#cfe3ff">authorization · may she open order 2?</text>
+          <text x="722" y="268" font-family="JetBrains Mono, monospace" font-size="27" font-weight="800" fill="#ff5c6c">✗ never asked</text>
+        </g>
+        <g data-step="4" data-tip="Because the second gate is missing, the server hands over order 2: Bob's address and card.">
+          <path d="M 1180 150 L 1270 150" stroke="#ff5c6c" stroke-width="5" marker-end="url(#t2r)"/>
+          <text x="1225" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="24" fill="#ff5c6c">200 OK</text>
+          <rect x="1285" y="60" width="250" height="180" rx="18" fill="#0e1626" stroke="#ff5c6c" stroke-width="2"/>
+          <text x="1410" y="105" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="21" fill="#8aa0bf" letter-spacing="2">RETURNED</text>
+          <text x="1305" y="145" font-family="Space Grotesk, sans-serif" font-size="23" fill="#ff5c6c">Bob's order:</text>
+          <text x="1305" y="178" font-family="Space Grotesk, sans-serif" font-size="23" fill="#ff5c6c">home address,</text>
+          <text x="1305" y="211" font-family="Space Grotesk, sans-serif" font-size="23" fill="#ff5c6c">card ending 1881</text>
+        </g>
+      </svg>
+    </div>
+    <div class="bubble" style="align-self:center; margin-top:16px" data-step="4" data-voice="The server knew WHO she was... It never asked WHAT she may open."><span class="who">GLITCH · ONE FINGER UP</span>The server knew <b>who</b> she was. It never asked <b>what</b> she may open.</div>
+    <span class="chip amber" data-step="4" style="align-self:center">next: watch alice read Bob's order, live →</span>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
+  </section>
+
+  <section data-label="Demo 3 · someone else's order" data-speaker-notes="0:35-0:40 · TEACHER DEMO 3 · DO NOW on screen. Login as alice (alice/alice123). My orders → edit URL to /orders/2. Bob's address and card appear. Emphasize: alice is a NORMAL customer, she just edited a number in the URL.">
+    <span class="tchip">⏱ 0:35-0:40</span>
+    <span class="chip pink" style="align-self:flex-start">🎬 TEACHER DEMO 3 · live</span>
+    <span class="chip amber" style="align-self:flex-start; margin-top:12px">▶ DO NOW: login <b>alice</b> → My orders → change URL to <b>/orders/2</b></span>
+    <h2 style="margin-top:22px">Alice reads <span class="red">Bob's</span> order</h2>
+    <div class="split">
+      <div>
+        <div class="term" data-step="1">
+          <div class="term-bar"><i></i><i></i><i></i><span>alice (a normal customer) opens her orders</span></div>
+          <pre><span class="b">/orders/1</span>   <span class="p">→ alice's order ✓</span>
+
+<span class="c"># now she edits ONE character in the URL…</span>
+<span class="b">/orders/</span><span class="r">2</span></pre>
+        </div>
+        <div class="term diff" data-step="2" style="margin-top:20px">
+          <div class="term-bar"><i></i><i></i><i></i><span>the response</span></div>
+          <pre><span class="r">→ 200 OK · Bob's home address
+    · card ending 1881</span></pre>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:22px; justify-content:center;">
+        <div class="bubble" data-step="3" data-voice="She never hacked anything... She changed a one into a two... The server never asked: is this order yours?"><span class="who">GLITCH · UNCOMFORTABLE</span>She never hacked anything. She changed a <b>1</b> into a <b>2</b>. The server never asked: <b>is this order yours?</b></div>
+        <span class="chip amber" data-step="4" style="align-self:center">name of the disease: IDOR (broken access control) · OWASP #1</span>
+        <div class="card" data-step="5"><h3>🔍 Catch it yourself</h3><p>Make two accounts. Open "my orders" and change the number in the URL. Seeing someone else's data = the <b class="amber">#1 web risk</b>.</p></div>
+      </div>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
+  </section>
+
+  <!-- ── 13 · Real story: Equifax ─────────────────────────────────────── -->
+  <section data-label="Real story 1 · Equifax" data-speaker-notes="0:40-0:43 · FLEX (skip if running late). Sources: FTC/CFPB complaint and settlement (up to $700M, 147M consumers); US House Oversight report (76-day intrusion, plain-text credentials, expired certificate).">
+    <span class="tchip">⏱ 0:40-0:43 · FLEX</span>
+    <span class="chip red" style="align-self:flex-start">🌎 REAL STORY 1 · Equifax · 2017</span>
+    <h2 style="margin-top:22px">Equifax: one missed update, <span class="red">147,000,000 people</span></h2>
+    <div class="row">
+      <div class="card" data-step="1" data-tip="NVD: CVE-2017-5638, CVSS 3.1 base 9.8 CRITICAL (AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H). The House Oversight report covers the missed patch."><h3>📅 March 2017</h3><p>A serious flaw is made public: <b class="mono cyan">CVE-2017-5638</b>, CVSS 3.1 <b class="red">9.8 CRITICAL</b> (NVD). A <b>free fix</b> exists. Equifax's own rule says: update within 48 hours.</p></div>
+      <div class="card" data-step="2" data-tip="The update email never reached the person responsible for that server."><h3>🕳 The unlucky server</h3><p>It never got the update. Hackers walked in on May 13 and stayed <b>76 days</b>, unseen.</p></div>
+      <div class="card" data-step="3" data-tip="FTC/CFPB settlement: up to $700M. Total cost: at least $1.38B (Dark Reading, 2020)."><h3>💸 The bill</h3><p><b>147 million people</b> lost private data (names, ID numbers, addresses). Cost: <b>at least $1.38 billion</b>.</p></div>
+    </div>
+    <div class="row" style="margin-top:28px; align-items:stretch;">
+      <div class="card accent" data-step="4" style="flex:1.4"><h3>No genius. No zero-day.</h3><p>One missed update, plain-text passwords in a shared folder, and an expired certificate that hid the alerts for months.</p></div>
+      <div class="bubble" data-step="4" data-voice="One missing update... One hundred and forty-seven million people... The fix was free... and it sat there for two months." style="align-self:center"><span class="who">GLITCH · QUIET</span>The fix was free. It sat there for <b>two months</b>.</div>
+    </div>
+    <p class="source-note">Sources: FTC/CFPB settlement (147M consumers, up to $700M) · U.S. House Oversight Committee report, 2018</p>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
+  </section>
+
+  <!-- ── 14 · Real story: Uber ────────────────────────────────────────── -->
+  <section data-label="Real story 2 · Uber" data-speaker-notes="0:43-0:46 · FLEX (skip if running late). Source: Uber's own newsroom statement, Sept 2022; Wired/TechCrunch on the MFA fatigue + WhatsApp message.">
+    <span class="tchip">⏱ 0:43-0:46 · FLEX</span>
+    <span class="chip red" style="align-self:flex-start">🌎 REAL STORY 2 · Uber · 2022</span>
+    <h2 style="margin-top:22px">Uber: the strongest tech lost to <span class="red">a phone notification</span></h2>
+    <div class="row">
+      <div class="card" data-step="1" data-tip="Uber's statement: the password was likely bought on the dark web after malware infected the contractor's device."><h3>🛒 Step 1</h3><p>A worker's password was <b>for sale on a dark-web market</b>. Malware had stolen it from his laptop.</p></div>
+      <div class="card" data-step="2" data-tip="MFA fatigue: repeat push notifications until someone gives in."><h3>📲 Step 2</h3><p>The login app kept blocking the attacker. So they sent approval pop-ups. <b>Again. And again.</b> For one hour.</p></div>
+      <div class="card" data-step="3" data-tip="The message: 'accept it and it stops'. It stopped. They were in."><h3>💬 Step 3</h3><p>Then, reportedly, a WhatsApp message: <b>"accept it and it stops."</b> He accepted. One tap. They were inside.</p></div>
+    </div>
+    <div class="row" style="margin-top:28px; align-items:stretch;">
+      <div class="card accent" data-step="4" style="flex:1.4" data-tip="Uber newsroom: same group hit Microsoft, Samsung, Nvidia, Okta in 2022."><h3>🎉 The prize</h3><p>Slack, cloud dashboards, and <b>bug-bounty reports</b> (reporters say). The gang (Lapsus$) hit Microsoft, Samsung, Nvidia and Okta the same year. Reportedly led by a teenager.</p></div>
+      <div class="bubble" data-step="4" data-voice="They pushed and pushed... until someone clicked accept... The strongest tech in the room lost to one phone notification." style="align-self:center"><span class="who">GLITCH · STUNNED</span>The strongest tech in the room lost to a <b>phone notification</b>.</div>
+    </div>
+    <p class="source-note">Source: Uber's own security update, Sept 2022 · the MFA-fatigue and WhatsApp details come from press reporting (Wired, TechCrunch), not from Uber's statement</p>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
+  </section>
+
+  <!-- ── 15 · The pattern, in numbers ─────────────────────────────────── -->
+  <section data-label="The pattern, in numbers" data-speaker-notes="0:46-0:49. Sources: Verizon DBIR 2026 (exploitation ≈3 in 10 of breaches; credential abuse 20%, phishing 12%, human element 59%); IBM 2026 (1 in 4 malicious breaches AI-enabled, ~$6M average).">
+    <span class="tchip">⏱ 0:46-0:49</span>
+    <h2>It's not bad luck. It's <span class="grad">arithmetic.</span></h2>
+    <div class="row">
+      <div class="card stat" data-step="1" data-tip="Verizon DBIR 2026."><p class="big">3 in 10</p><h3>start with an exploited vulnerability</h3><p>Exactly the disease you watched twice today.</p><p class="stat-src">Verizon DBIR 2026</p></div>
+      <div class="card stat" data-step="2" data-tip="Verizon DBIR 2026: credential abuse 20%, phishing 12%."><p class="big">20%</p><h3>start with <span class="cyan">stolen passwords</span></h3><p>Plus 12% phishing. Passwords remain the master key.</p><p class="stat-src">Verizon DBIR 2026</p></div>
+      <div class="card stat" data-step="3" data-tip="Verizon DBIR 2026: the human element (someone clicked, reused, or leaked) appears in 59% of breaches."><p class="big">59%</p><h3>involve the <span class="pink">human element</span></h3><p>A click, a reused password, a missed update email.</p><p class="stat-src">Verizon DBIR 2026</p></div>
+    </div>
+    <p class="lead" style="margin-top:28px" data-step="4" data-tip="IBM 2026: 1 in 4 malicious breaches is AI-enabled, averaging $6M.">And AI joins the attacker's side: <b class="pink">1 in 4</b> malicious breaches is now AI-enabled, at <span class="mono">~$6M</span> average (IBM 2026).<br>Same causes every year: <b class="green">"secure" is a habit, not a product.</b></p>
+    <p class="source-note">Sources: Verizon DBIR 2026 executive summary · IBM Cost of a Data Breach 2026 (1 in 4 malicious breaches AI-enabled) · full claim table: docs/08-ai-claim-check.md</p>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
+  </section>
+
+  <!-- ── 16 · Research mission ────────────────────────────────────────── -->
+  <section data-label="Research mission" data-speaker-notes="0:49-0:52. 3 minutes on phones: find OWASP's #1. The QR opens the official list (top10.owasp.org/2025). The answer is revealed on the next slide.">
+    <span class="tchip">⏱ 0:49-0:52</span>
+    <div style="text-align:center">
+      <p class="kicker">Research · 3 minutes</p>
+      <h1 style="font-size:88px">Phones out 📱</h1>
+      <div class="card" data-step="1" style="max-width:1100px; margin:0 auto; text-align:left">
+        <h3>🔎 Mission: Google <b class="cyan">"OWASP Top 10"</b></h3>
+        <p>It is the industry's list of the worst web security risks. Question: <b>what is #1 in the 2025 edition?</b></p>
+        <p style="margin-top:12px">First correct answer explains it in one sentence for the whole room. In a hurry? Scan the code: it opens the official list.</p>
+      </div>
+      <div data-step="2" style="display:flex; flex-direction:column; align-items:center; gap:12px; margin-top:18px">
+        <img class="nvd" src="assets/qr-owasp.png" alt="QR code opening top10.owasp.org/2025" style="max-height:220px">
+        <p class="mono dim" style="font-size:23px; margin:0">top10.owasp.org/2025</p>
+      </div>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
+  </section>
+
+  <!-- ── 17 · OWASP ───────────────────────────────────────────────────── -->
+  <section data-label="OWASP Top 10:2025" data-speaker-notes="0:52-0:56. Confirm their research answer: A01. Then reveal the punchline: all five top categories are in the little shop I just hacked.">
+    <span class="tchip">⏱ 0:52-0:56</span>
+    <h2 style="margin-bottom:20px">The 2025 hit parade <span class="dim" style="font-size:38px">(top10.owasp.org/2025)</span></h2>
+    <div class="card" data-step="1" style="padding:22px 34px"><h3><span class="mono cyan">A01</span> · Broken Access Control</h3><p>Reading other people's data, self-promoting to admin. <b class="green">✔ in CampusShop (you just watched it)</b></p></div>
+    <div class="card" data-step="2" style="margin-top:12px; padding:22px 34px"><h3><span class="mono cyan">A02</span> · Security Misconfiguration</h3><p>Open CORS, debug endpoints, missing headers, published secrets. <b class="green">✔</b></p></div>
+    <div class="card" data-step="3" style="margin-top:12px; padding:22px 34px"><h3><span class="mono cyan">A03</span> · Software Supply Chain Failures</h3><p>Vulnerable libraries nobody audited. <b class="green">✔</b></p></div>
+    <div class="card" data-step="4" style="margin-top:12px; padding:22px 34px"><h3><span class="mono cyan">A04</span> · Cryptographic Failures</h3><p>MD5 passwords, weak token secrets. <b class="green">✔</b></p></div>
+    <div class="card" data-step="5" style="margin-top:12px; padding:22px 34px"><h3><span class="mono cyan">A05</span> · Injection</h3><p>SQL injection, XSS. <b class="green">✔</b> all five, in one tiny shop.</p></div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
+  </section>
+
+  <!-- ── 18 · Theory: tokens, who holds the stamp ─────────────────────── -->
+  <!-- ── 19 · Demo 4: weak JWT ────────────────────────────────────────── -->
+  <section data-label="Theory 3 · who holds the stamp" data-speaker-notes="0:56-0:57. The one idea behind demo 4: a token is three readable parts, and the signature is only trust because it is stamped with a server secret. Weak secret means anyone can stamp. Click through, hover for details.">
+    <span class="tchip">⏱ 0:56-0:57</span>
+    <p class="kicker">Theory · 60 seconds</p>
+    <h2>The login card is a <span class="cyan">JWT</span></h2>
+    <div class="diagram">
+      <svg viewBox="0 0 1560 380" role="img" aria-label="Diagram: a JWT has three readable parts; the server signs part 3 with its secret; a weak secret means anyone can stamp role admin">
+        <defs>
+          <marker id="t3r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ff5c6c"/></marker>
+        </defs>
+        <g data-step="1" data-tip="One JWT = three text parts. All are readable; only part 3 carries trust.">
+          <rect x="60" y="60" width="400" height="120" rx="16" fill="#0e1626" stroke="#2a3c5e" stroke-width="2"/>
+          <text x="260" y="105" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="27" fill="#37c8ff">eyJhbGci…</text>
+          <text x="260" y="150" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" fill="#8aa0bf" letter-spacing="3">HEADER</text>
+          <text x="472" y="125" font-family="JetBrains Mono, monospace" font-size="30" fill="#8aa0bf">•</text>
+          <rect x="500" y="60" width="480" height="120" rx="16" fill="#0e1626" stroke="#2a3c5e" stroke-width="2"/>
+          <text x="740" y="105" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="27" fill="#ffc857">{"id":1,"role":"admin"}</text>
+          <text x="740" y="150" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" fill="#8aa0bf" letter-spacing="3">PAYLOAD</text>
+          <text x="992" y="125" font-family="JetBrains Mono, monospace" font-size="30" fill="#8aa0bf">•</text>
+          <rect x="1020" y="60" width="480" height="120" rx="16" fill="#0e1626" stroke="#2a3c5e" stroke-width="2"/>
+          <text x="1260" y="105" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="27" fill="#23ff9b">SflKxwRJS…</text>
+          <text x="1260" y="150" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" fill="#8aa0bf" letter-spacing="3">SIGNATURE</text>
+        </g>
+        <g data-step="2" data-tip="The server computes part 3 with a SECRET only it knows. That stamp is the only reason to believe the payload.">
+          <text x="780" y="238" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="27" fill="#ffc857">part 3 = the stamp: the server signs it with a SECRET 🔒</text>
+        </g>
+        <g data-step="3" data-tip="secret123 is easy to guess. Anyone can compute the same stamp and sign their own admin card.">
+          <rect x="150" y="285" width="480" height="64" rx="12" fill="#0b111f" stroke="#ff5c6c" stroke-width="2"/>
+          <text x="390" y="326" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="28" fill="#ff5c6c">server's secret: <tspan font-weight="800">secret123</tspan></text>
+          <path d="M 655 317 L 750 317" stroke="#ff5c6c" stroke-width="5" marker-end="url(#t3r)"/>
+          <rect x="770" y="285" width="660" height="64" rx="12" fill="#0b111f" stroke="#ff5c6c" stroke-width="2"/>
+          <text x="1100" y="326" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="27" fill="#ff5c6c">anyone can stamp their own <tspan font-family="JetBrains Mono, monospace" font-weight="800">role: "admin"</tspan></text>
+        </g>
+      </svg>
+    </div>
+    <div class="bubble" style="align-self:center; margin-top:16px" data-step="4" data-voice="This card is a JWT. The stamp is safe only if the secret is hard to guess. And secret123 is not."><span class="who">GLITCH · DEADPAN</span>This card is a <b>JWT</b>. The stamp is safe only if the secret is hard to guess. <code class="mono">secret123</code> is not.</div>
+    <span class="chip amber" data-step="4" style="align-self:center">next: I forge one, live →</span>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
+  </section>
+
+  <section data-label="Demo 4 · forge a token" data-speaker-notes="0:57-1:02 · TEACHER DEMO 4 · DO NOW on screen. Login as alice → copy token from DevTools → jwt.io → show payload. Forge with the node one-liner (cheatsheet) → paste into localStorage → reload → Admin UI.">
+    <span class="tchip">⏱ 0:57-1:02</span>
+    <span class="chip pink" style="align-self:flex-start">🎬 TEACHER DEMO 4 · live</span>
+    <span class="chip amber" style="align-self:flex-start; margin-top:12px">▶ DO NOW: login <b>alice</b> → copy token (DevTools → Application → Local Storage) → decode on <b>jwt.io</b></span>
+    <h2 style="margin-top:22px">Forge your own <span class="red">admin pass</span></h2>
+    <div class="split">
+      <div>
+        <div class="term" data-step="1">
+          <div class="term-bar"><i></i><i></i><i></i><span>a token is just three readable parts</span></div>
+          <pre><span class="b">eyJhbGci…</span>.<span class="b">eyJpZCI6MS…</span>.<span class="y">SflKxwRJS…</span>
+   header       payload        signature
+
+payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
+        </div>
+        <div class="term diff" data-step="2" style="margin-top:20px">
+          <div class="term-bar"><i></i><i></i><i></i><span>the secret protecting it</span></div>
+          <pre>secret: <span class="r">"secret123"</span>
+
+<span class="p">→ I sign my own {role:"admin"} token.
+   The server believes me. 🎭</span></pre>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:22px; justify-content:center;">
+        <div class="bubble" data-step="3" data-voice="I copied the card... and signed it myself. The secret was secret123."><span class="who">GLITCH · FACEPALM</span>I copied the card, and <b>signed it myself</b>. The secret was <code class="mono">secret123</code>.</div>
+        <div class="card" data-step="4"><h3>Two more sins while we're here</h3><p>The token <b>never expires</b>, so stealing one means owning the account forever. And the role is trusted <b>from the token</b> instead of the database.</p></div>
+      </div>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
+  </section>
+
+  <!-- ── 20 · Theory: text the browser executes ───────────────────────── -->
+  <!-- ── 21 · Demo 5: XSS ─────────────────────────────────────────────── -->
+  <section data-label="Theory 4 · the browser runs it" data-speaker-notes="1:02-1:03. The one idea behind demo 5: text that looks harmless gets served to other visitors, and their browser runs it as code. Stored means one post, every future visitor. Click through, hover for details.">
+    <span class="tchip">⏱ 1:02-1:03</span>
+    <p class="kicker">Theory · 60 seconds</p>
+    <h2>Text the browser <span class="red">executes</span></h2>
+    <div class="diagram">
+      <svg viewBox="0 0 1560 380" role="img" aria-label="Diagram: a review that is really code is stored as-is in the database, then served to every visitor, whose browser runs it and leaks their token">
+        <defs>
+          <marker id="t4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ffc857"/></marker>
+          <marker id="t4c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#37c8ff"/></marker>
+        </defs>
+        <g data-step="1" data-tip="A 'review' someone posts. To the app it is just text: no quotes to glue, no SQL. So it feels safe to store.">
+          <rect x="40" y="60" width="480" height="160" rx="16" fill="#0e1626" stroke="#2a3c5e" stroke-width="2"/>
+          <text x="70" y="100" font-family="JetBrains Mono, monospace" font-size="21" fill="#8aa0bf" letter-spacing="2">A POSTED 'REVIEW'</text>
+          <text x="70" y="152" font-family="JetBrains Mono, monospace" font-size="28" fill="#ff5c6c">&lt;img src=x onerror=…&gt;</text>
+          <text x="70" y="196" font-family="Space Grotesk, sans-serif" font-size="22" fill="#8aa0bf">to the app it is just harmless text</text>
+        </g>
+        <g data-step="2" data-tip="The app stores it AS-IS. Filtering user content before serving it is the missing step.">
+          <path d="M 540 140 L 655 140" stroke="#ffc857" stroke-width="5" marker-end="url(#t4a)"/>
+          <text x="597" y="110" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="23" fill="#ffc857">stored AS-IS</text>
+          <ellipse cx="780" cy="98" rx="120" ry="28" fill="#0e1626" stroke="#2a3c5e" stroke-width="2"/>
+          <rect x="660" y="98" width="240" height="110" fill="#0e1626" stroke="#2a3c5e" stroke-width="2"/>
+          <rect x="660" y="98" width="240" height="110" fill="#0e1626" stroke="none"/>
+          <ellipse cx="780" cy="208" rx="120" ry="28" fill="#0e1626" stroke="#2a3c5e" stroke-width="2"/>
+          <path d="M 660 98 L 660 208 M 900 98 L 900 208" stroke="#2a3c5e" stroke-width="2"/>
+          <text x="780" y="162" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="23" fill="#8aa0bf" letter-spacing="3">DATABASE</text>
+        </g>
+        <g data-step="3" data-tip="Every future visitor of that product receives the review. Their browser cannot tell data from code, so it runs it.">
+          <path d="M 915 140 L 1035 140" stroke="#37c8ff" stroke-width="5" marker-end="url(#t4c)"/>
+          <text x="975" y="110" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="23" fill="#37c8ff">served to EVERY visitor</text>
+          <rect x="1050" y="55" width="480" height="175" rx="14" fill="#0e1626" stroke="#2a3c5e" stroke-width="2"/>
+          <rect x="1050" y="55" width="480" height="38" rx="14" fill="#0b111f" stroke="#2a3c5e" stroke-width="2"/>
+          <circle cx="1078" cy="74" r="7" fill="#ff5f57"/><circle cx="1102" cy="74" r="7" fill="#febc2e"/><circle cx="1126" cy="74" r="7" fill="#28c840"/>
+          <text x="1080" y="140" font-family="JetBrains Mono, monospace" font-size="28" font-weight="800" fill="#ff5c6c">⚡ the text RUNS as code</text>
+          <text x="1080" y="182" font-family="Space Grotesk, sans-serif" font-size="24" fill="#ffc857">the visitor's token: stolen 🍪</text>
+        </g>
+        <g data-step="4" data-tip="Stored XSS: the payload is not a one-off. It fires for every visitor until someone cleans the data.">
+          <rect x="1050" y="255" width="480" height="56" rx="14" fill="#0b111f" stroke="#ffc857" stroke-width="2"/>
+          <text x="1290" y="291" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="25" fill="#ffc857">one post today, <b>every visitor</b> this week</text>
+        </g>
+      </svg>
+    </div>
+    <div class="bubble" style="align-self:center; margin-top:16px" data-step="4" data-voice="The browser cannot tell your text from real code. That is the whole problem."><span class="who">GLITCH · NERVOUS</span>The browser cannot tell your <b>text</b> from real <b>code</b>. That is the whole problem.</div>
+    <span class="chip amber" data-step="4" style="align-self:center">next: I post one, live →</span>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
+  </section>
+
+  <section data-label="Demo 5 · XSS" data-speaker-notes="1:03-1:08 · TEACHER DEMO 5 · DO NOW on screen. Post the review payload as alice, open the product page as any visitor: alert fires with the real token. Reflected variant: /?q=<img …>.">
+    <span class="tchip">⏱ 1:03-1:08</span>
+    <span class="chip pink" style="align-self:flex-start">🎬 TEACHER DEMO 5 · live</span>
+    <span class="chip amber" style="align-self:flex-start; margin-top:12px">▶ DO NOW: post the review below as <b>alice</b> → open the product page → the alert fires</span>
+    <h2 style="margin-top:22px">A product review that <span class="red">steals sessions</span></h2>
+    <div class="split">
+      <div>
+        <div class="term diff" data-step="1">
+          <div class="term-bar"><i></i><i></i><i></i><span>what I post as a "review"</span></div>
+          <pre><span class="r">&lt;img src=x onerror=
+  alert(localStorage.getItem('token'))&gt;</span>
+
+<span class="c">// looks like text… the browser runs it as code</span></pre>
+        </div>
+        <div class="term" data-step="2" style="margin-top:20px">
+          <div class="term-bar"><i></i><i></i><i></i><span>every visitor who opens that product…</span></div>
+          <pre><span class="p">→ their browser executes MY code
+→ their login token: mine. 🍪</span></pre>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:22px; justify-content:center;">
+        <div class="bubble" data-step="3" data-voice="It's called X.S.S., cross-site scripting... And it's stored: every future visitor runs it, not just the first one."><span class="who">GLITCH · NERVOUS LAUGH</span>It's called XSS (cross-site scripting). And it's <b>stored</b>: every future visitor runs it, not just the first one.</div>
+        <span class="chip amber" data-step="4" style="align-self:center">in Veracode's benchmark, 86% of AI-written code failed to stop exactly this</span>
+        <div class="card" data-step="5"><h3>🔍 Catch it yourself</h3><p>On <b>your own test app</b> only: post <code class="cyan">&lt;img src=x onerror=alert(1)&gt;</code> as a comment. An alert popping up = XSS found.</p></div>
+      </div>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
+  </section>
+
+  <!-- ── 22 · Secrets ─────────────────────────────────────────────────── -->
+  <section data-label="Secrets in the open" data-speaker-notes="1:08-1:11 · TEACHER DEMO 6 (quick) · DO NOW on screen. DevTools, Sources, Ctrl+Shift+F, search sk_live. Then show backend/.env in the editor. Gitleaks finds all of it automatically.">
+    <span class="tchip">⏱ 1:08-1:11</span>
+    <span class="chip pink" style="align-self:flex-start">🎬 TEACHER DEMO 6 · quick</span>
+    <span class="chip amber" style="align-self:flex-start; margin-top:12px">▶ DO NOW: DevTools → Sources → <b>Ctrl+Shift+F</b> → search <b>sk_live</b> · then show <b>backend/.env</b></span>
+    <h2 style="margin-top:22px">While I'm here… <span class="amber">the keys were in the window</span></h2>
+    <div class="split">
+      <div>
+        <div class="term diff" data-step="1">
+          <div class="term-bar"><i></i><i></i><i></i><span>DevTools → Sources → search "sk_live"</span></div>
+          <pre><span class="r">VITE_ANALYTICS_SECRET_KEY = sk_live_51FAKE…</span>
+
+<span class="c">// anything prefixed VITE_ ships to EVERY visitor</span></pre>
+        </div>
+        <div class="term diff" data-step="2" style="margin-top:20px">
+          <div class="term-bar"><i></i><i></i><i></i><span>the backend folder, committed to git</span></div>
+          <pre><span class="r">AWS_SECRET_ACCESS_KEY=Zq3LrN8w+X1vT6yU…</span>
+<span class="r">JWT_SECRET=secret123</span>
+
+<span class="c">// deleting the file does NOT remove it from history</span></pre>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:22px; justify-content:center;">
+        <div class="bubble" data-step="3" data-voice="A secret in the browser is not a secret... It's a gift with a bow on it."><span class="who">GLITCH · DEADPAN</span>A secret in the browser is not a secret. It's a gift with a bow on it.</div>
+        <span class="chip green" data-step="4" style="align-self:center">rule: secrets live in environment variables · rotate anything that ever leaked</span>
+        <div class="card" data-step="5"><h3>🔍 Catch it yourself</h3><p>Search your own repo for <code class="cyan">key</code>, <code class="cyan">secret</code>, <code class="cyan">sk_live</code>. Every hit: move it to <code>.env</code> (git-ignored) and rotate it.</p></div>
+      </div>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
+  </section>
+
+  <!-- ── 23 · Tunisia spotlight ───────────────────────────────────────── -->
+  <section data-label="Tunisia spotlight" data-speaker-notes="1:11-1:17. Verified local cases (sources in docs/08): March 2022 arrest (600k+ records for 15,000 DT, Sidi Hussein police district); Oct 2022 INPDP warning (10,000 ID cards on the dark web); Oct 2022 ISIE's voter-list publication, legally required per INPDP, so say "not a hack, but a dangerous exposure"; July 2022 presidency statement (1,700 attacks on the voter site). Decree-law 2022-54 art. 16. ANSI/CERT.tn for reporting.">
+    <span class="tchip">⏱ 1:11-1:17</span>
+    <span class="chip red" style="align-self:flex-start">🇹🇳 TUNISIA SPOTLIGHT · verified cases</span>
+    <h2 style="margin-top:22px">This is not <span class="red">"somewhere else"</span></h2>
+    <div class="row">
+      <div class="card" data-step="1" data-tip="March 2022, Sidi Hussein police district: 2 arrested, database of 600,000+ citizens seized (Tunis Now)."><h3>👮 March 2022</h3><p>Police arrest a gang <b>selling the data of 600,000+ Tunisians</b> (bank cards, ID cards) for <span class="mono">15,000 dinars</span>.</p></div>
+      <div class="card" data-step="2" data-tip="INPDP (national data protection authority) chairman Chawki Gaddas, Oct 2022."><h3>🪪 Oct 2022</h3><p>The data-protection authority warns: <b>10,000 Tunisian ID cards are for sale on the dark web</b>.</p></div>
+    </div>
+    <div class="row" style="margin-top:24px">
+      <div class="card" data-step="3" data-tip="ISIE publishes the voter list online because the electoral law requires it: INPDP framed it as legal publication, not a breach. ISIE member Sami Ben Slama, Oct 2022: 'the whole world can download the list and sell it'."><h3>🗳 Oct 2022</h3><p>The elections authority publishes <b>9.2 million voters' data</b> on its own site. Legally required, so <b>not a hack</b>; and an ISIE member himself called the exposure absurd.</p></div>
+      <div class="card" data-step="4" data-tip="Presidency statement, July 2022 (Al Jazeera / BusinessNews)."><h3>⚔ July 2022</h3><p><b>1,700 attacks</b> hit the voter-registration website in weeks (presidency statement).</p></div>
+    </div>
+    <div class="row" style="margin-top:26px; align-items:stretch;">
+      <span class="chip amber" data-step="5" style="flex:1; align-items:center; white-space:normal">⚖ decree-law 2022-54 art. 16: up to 1 year + 10,000 DT · report incidents: ANSI / CERT.tn</span>
+      <div class="bubble" data-step="5" data-voice="This is not somewhere else... This is here... And the law is here too." style="align-self:center"><span class="who">GLITCH · SOBER</span>This is not somewhere else. <b>This is here.</b> And the law is here too.</div>
+    </div>
+    <p class="source-note">Sources: INPDP & ISIE statements (Oct 2022) · presidency statement (July 2022) · decree-law 2022-54 art. 16 · report incidents: ANSI / CERT.tn · docs/08-ai-claim-check.md</p>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
+  </section>
+
+  <!-- ── 24 · Who attacks + aftermath ─────────────────────────────────── -->
+  <section data-label="Who, and what happens next" data-speaker-notes="1:17-1:20 · FLEX (skip if running late). Bots: internet-wide scans reach a new server within minutes. Lapsus$ reportedly teenage-led (Uber newsroom). Aftermath: IBM 2026 $4.99M average; MOVEit 2023: one SQLi, 2,773 orgs, ~96M people.">
+    <span class="tchip">⏱ 1:17-1:20 · FLEX</span>
+    <span class="chip red" style="align-self:flex-start">WHO · AND WHAT HAPPENS NEXT</span>
+    <h2 style="margin-top:22px">Nobody is <span class="red">"too small"</span></h2>
+    <div class="row">
+      <div class="card" data-step="1" data-tip="Internet-wide scanners probe every new IP within minutes of it going online."><h3>🤖 Bots don't check your age</h3><p>Machines scan the whole internet <b>continuously</b>. A new server gets probed within minutes. Your competition demo included.</p></div>
+      <div class="card" data-step="2" data-tip="Lapsus$: reportedly teenage-led; Uber, Microsoft, Nvidia, Samsung, Okta in one year."><h3>🎭 Different hats, same lazy targets</h3><p>Script kids, organized crime, insiders. The Lapsus$ wave that hit Uber reportedly started as <b>teenagers</b>.</p></div>
+    </div>
+    <div class="row" style="margin-top:26px; align-items:stretch;">
+      <div class="card accent" data-step="3" style="flex:1.4" data-tip="MOVEit 2023: one SQL injection (CVE-2023-34362), 2,773 organizations, ~96M people (Emsisoft count, June 2024)."><h3>💥 What happens next</h3><p>Accounts sold within hours. Ransom notes the night before your pitch.<br><b>MOVEit 2023:</b> one SQL injection bug, <b>2,773 companies, 96 million people</b>.</p><img class="nvd" src="assets/cve-moveit.png" alt="NVD entry CVE-2023-34362: CVSS 3.1 base score 9.8 CRITICAL"><p class="nvd-cap">the bug itself, live on nvd.nist.gov: CVSS 3.1 = 9.8 CRITICAL</p></div>
+      <div class="bubble" data-step="4" data-voice="Nobody is too small to be scanned... Bots do not check your age, your grade, or your prize list." style="align-self:center"><span class="who">GLITCH · POINTED</span>Nobody is too small to be scanned. Bots do not check your age, your grade, or your <b>prize list</b>.</div>
+    </div>
+    <p class="source-note">MOVEit 2023: CVE-2023-34362, 2,773 organizations, ~96M people (Emsisoft count, June 2024) · IBM 2026 for the average breach cost</p>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
+  </section>
+
+  <!-- ── 25 · The scanners ────────────────────────────────────────────── -->
+  <section data-label="The scanners" data-speaker-notes="1:20-1:25. Good news part 1: you don't do this by hand. Machines help. Each card also names what the machine CANNOT see. That's the cliffhanger for the reveal.">
+    <span class="tchip">⏱ 1:20-1:25</span>
+    <h2>Good news: <span class="green">machines can help</span></h2>
+    <div class="row" style="margin-top:4px">
+      <div class="card" data-step="1" data-tip="ZAP sees what a browser sees, and misses every ownership question."><h3>🕷 <span class="cyan">ZAP</span> · scans like a robot user</h3><p>Headers, config, the API surface.</p><p style="margin-top:10px" class="dim">Blind to → <span class="amber">logic, ownership</span></p></div>
+      <div class="card" data-step="2" data-tip="npm audit only knows published advisories, your own bugs are invisible to it."><h3>📦 <span class="cyan">npm audit</span> · checks your libraries</h3><p>Known-vulnerable versions.</p><p style="margin-top:10px" class="dim">Blind to → <span class="amber">your own code</span></p></div>
+    </div>
+    <div class="row" style="margin-top:24px">
+      <div class="card" data-step="3" data-tip="Gitleaks matches secret PATTERNS, a weak secret like 'secret123' looks like an ordinary string."><h3>🔑 <span class="cyan">Gitleaks</span> · hunts leaked keys</h3><p>Recognizable secret patterns, in code and git history.</p><p style="margin-top:10px" class="dim">Blind to → <span class="amber">weak secrets</span></p></div>
+      <div class="card" data-step="4" data-tip="Semgrep only reports what its rules describe, and rules are just code."><h3>🔬 <span class="cyan">Semgrep</span> · reads your source</h3><p>Dangerous patterns in the code itself.</p><p style="margin-top:10px" class="dim">Blind to → <span class="amber">anything rules don't say</span></p></div>
+    </div>
+    <p class="audience-prompt" style="margin-top:28px" data-step="5">🙋 Your call: we point all four at CampusShop… and I have the results. <b>Any guesses before I show them?</b></p>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
+  </section>
+
+  <!-- ── 26 · Live scans ──────────────────────────────────────────────── -->
+  <section data-label="Live scan" data-speaker-notes="1:25-1:30 · TEACHER DEMO 7 · DO NOW on screen. npm audit in app/backend (9 advisories), gitleaks dir app (4 leaks). Optional semgrep combined command. Keep it brisk; the punchline is the NEXT slide.">
+    <span class="tchip">⏱ 1:25-1:30</span>
+    <span class="chip pink" style="align-self:flex-start">🎬 TEACHER DEMO 7 · live</span>
+    <span class="chip amber" style="align-self:flex-start; margin-top:12px">▶ DO NOW: <b>npm audit</b> (app/backend) → <b>gitleaks dir app</b></span>
+    <h2 style="margin-top:22px">Watch them work: <span class="green">30 seconds</span></h2>
+    <div class="split">
+      <div>
+        <div class="term" data-step="1">
+          <div class="term-bar"><i></i><i></i><i></i><span>npm audit · app/backend</span></div>
+          <pre><span class="y">9 vulnerabilities</span> <span class="c">(6 high, 3 low)</span>
+<span class="c"># old express, lodash, jsonwebtoken…</span></pre>
+        </div>
+        <div class="term" data-step="2" style="margin-top:20px">
+          <div class="term-bar"><i></i><i></i><i></i><span>gitleaks dir app</span></div>
+          <pre><span class="r">4 leaks</span> <span class="c">· stripe-style key in the bundle,
+aws-style key in .env</span></pre>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:22px; justify-content:center;">
+        <div class="bubble" data-step="3" data-voice="Impressive, right? Wait for it... Now count what they did not say."><span class="who">GLITCH · BUILDING SUSPENSE</span>Impressive, right? Wait for it… now count what they did <b>not</b> say.</div>
+        <span class="chip" data-step="4" style="align-self:center">CI-ready: these run on every push, for free</span>
+      </div>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
+  </section>
+
+  <!-- ── 27 · ZAP reveal ──────────────────────────────────────────────── -->
+  <section data-label="What the robots missed" data-speaker-notes="1:30-1:35. The core insight of the day, one strike at a time. ZAP (full authenticated active scan) found path traversal + headers, and missed ALL of this. Here is the human's job description.">
+    <span class="tchip">⏱ 1:30-1:35</span>
+    <h2>What the robots <span class="red">did not see</span></h2>
+    <div class="split">
+      <div style="display:flex; flex-direction:column; gap:6px;">
+        <p class="audience-prompt">🙋 Count with me: every line below is a bug you watched live today. Raise your hand when you recognize one.</p>
+        <div><span class="strike" data-step="1">The SQL injection you watched live</span></div>
+        <div><span class="strike" data-step="2">Alice reading Bob's order (IDOR)</span></div>
+        <div><span class="strike" data-step="3">The admin API with no role check</span></div>
+        <div><span class="strike" data-step="4">Registering yourself as admin</span></div>
+        <div><span class="strike" data-step="5">The forgeable token (secret123)</span></div>
+        <div><span class="strike" data-step="6">The stored XSS stealing sessions</span></div>
+        <div><span class="strike" data-step="7">The debug endpoint dumping secrets</span></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:22px; justify-content:center;">
+        <div class="card accent" data-step="8">
+          <h3>The insight of the day</h3>
+          <p>Machines see <b>symptoms</b>. Humans see <b class="green">logic</b>: who owns this data? who should be allowed here? what should never be public?</p>
+        </div>
+        <div class="bubble" data-step="9" data-voice="And that, students... is why they pay security people. Robots help... Humans decide."><span class="who">GLITCH · GRACIOUS IN DEFEAT</span>And that, students, is why they pay security people. Robots help. <b>Humans decide.</b></div>
+      </div>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
+  </section>
+
+  <!-- ── 28 · The human job ───────────────────────────────────────────── -->
+  <section data-label="The human job" data-speaker-notes="1:35-1:38. The four habits that found everything the robots missed. Anyone can learn them. That's the hopeful message.">
+    <span class="tchip">⏱ 1:35-1:38</span>
+    <h2>The human's job: <span class="grad">four habits</span></h2>
+    <div class="row">
+      <div class="card" data-step="1"><h3>🤔 Try to break it</h3><p>Ask: what happens if I type a quote here? A <b>2</b> there? My own <b>role</b> at register?</p></div>
+      <div class="card" data-step="2"><h3>👥 Test with two accounts</h3><p>Can alice see <b>bob's</b> data? One habit. It catches the <b class="green">#1 web risk</b>.</p></div>
+    </div>
+    <div class="row" style="margin-top:24px">
+      <div class="card" data-step="3"><h3>🧾 Say the cause in one line</h3><p>"The page filters by <b>id</b>, not by <b>owner</b>." That line shows you the fix.</p></div>
+      <div class="card accent" data-step="4"><h3>✅ Prove the fix</h3><p>Replay the attack. Still works? <b>Not fixed.</b> Proof, or it didn't happen.</p></div>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
+  </section>
+
+  <!-- ── 29 · How a fix looks ─────────────────────────────────────────── -->
+  <section data-label="How a fix looks" data-speaker-notes="1:38-1:42. Show the diff in the editor after this slide if time allows. The ownership one-liner is the transferable pattern. Say it out loud twice.">
+    <span class="tchip">⏱ 1:38-1:42</span>
+    <h2>How a fix <span class="green">actually</span> looks</h2>
+    <div class="split">
+      <div class="term diff" data-step="1">
+        <div class="term-bar"><i></i><i></i><i></i><span>before · user text becomes code</span></div>
+        <pre>SELECT * FROM users WHERE username =
+  '<span class="r">${username}</span>' AND password = '<span class="r">${hash}</span>'</pre>
+      </div>
+      <div class="term diff good" data-step="2">
+        <div class="term-bar"><i></i><i></i><i></i><span>after · values travel separately</span></div>
+        <pre>SELECT * FROM users
+  <span class="p">WHERE username = ?</span>   <span class="c">// [username]</span>
+
+<span class="b">await bcrypt.compare</span>(password, hash)</pre>
+      </div>
+    </div>
+    <div class="card accent" data-step="3" style="margin-top:26px; max-width:1250px;">
+      <h3>Same pattern everywhere</h3>
+      <p>Ownership: <span class="mono">WHERE id = ? <b class="green">AND user_id = ?</b></span><br>Roles: checked <b>server-side</b>, read from the database, never from the client<br>Secrets: environment variables, never in code or the browser.</p>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
+  </section>
+
+  <!-- ── 30 · Verify + residual ───────────────────────────────────────── -->
+  <section data-label="Verify · and what's left" data-speaker-notes="1:42-1:45. I ran the scoreboard: 18 planted flaws, replayable attacks, 18/18 closed after fixing, sanity checks green. And that still doesn't mean 'secure'. Name residual risks; that maturity earns respect.">
+    <span class="tchip">⏱ 1:42-1:45</span>
+    <h2>Proof, and <span class="amber">humility</span></h2>
+    <div class="split">
+      <div>
+        <div class="term" data-step="1">
+          <div class="term-bar"><i></i><i></i><i></i><span>the scoreboard · before and after</span></div>
+          <pre>before:  <span class="r">0/18</span> vulnerabilities closed
+after:   <span class="p">18/18</span> <span class="c">· app still works</span>
+
+<span class="p">semgrep</span> <span class="c">findings</span> 12 → <span class="p">0</span>
+<span class="p">gitleaks</span> <span class="c">leaks</span>   4 → <span class="p">0</span></pre>
+        </div>
+        <p class="lead" style="margin-top:24px" data-step="2">Every fix was proven by <b class="green">replaying the attack</b>.<br>"I think it's fixed" is worth nothing.</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <div class="card" data-step="3"><h3>But 18/18 ≠ secure</h3><p>Business logic (negative quantities, coupon abuse) · session shape (token in localStorage) · file uploads · deployment (TLS, backups): all outside the 18.</p></div>
+        <div class="card accent" data-step="4"><h3>Say this in any review</h3><p>"These 18 specific risks are closed and verified. Here are the risks that remain." <b>That sentence earns respect.</b></p></div>
+      </div>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
+  </section>
+
+  <!-- ── 31 · Take-home checklist ─────────────────────────────────────── -->
+  <section data-label="Take it home" data-speaker-notes="1:45-1:48. Full checklist lives on the student worksheet. Six lines here; each one is a disease we saw today. Read the last line slowly: AI wrote this talk; you verify it.">
+    <span class="tchip">⏱ 1:45-1:48</span>
+    <h2>Your <span class="grad">app security checklist</span></h2>
+    <div class="split">
+      <div>
+        <div class="check on" data-step="1"><span class="box"></span><div><b>Passwords</b><span>bcrypt or argon2: never MD5, never plain text</span></div></div>
+        <div class="check on" data-step="2"><span class="box"></span><div><b>Tokens</b><span>expire ~1h · long random secrets · algorithm pinned</span></div></div>
+        <div class="check on" data-step="3"><span class="box"></span><div><b>Authorization</b><span>server-side on every endpoint · tested with two accounts</span></div></div>
+      </div>
+      <div>
+        <div class="check on" data-step="4"><span class="box"></span><div><b>Input &amp; output</b><span>parameterized SQL · user data never rendered as HTML</span></div></div>
+        <div class="check on" data-step="5"><span class="box"></span><div><b>Secrets</b><span>environment variables only · <code>.env</code> git-ignored · rotate leaks</span></div></div>
+        <div class="check on" data-step="6"><span class="box"></span><div><b>Process</b><span>npm audit + Gitleaks + Semgrep in CI · AI code reviewed like any other</span></div></div>
+      </div>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
+  </section>
+
+  <!-- ── 32 · Closing ─────────────────────────────────────────────────── -->
+  <section data-label="Thank you" data-speaker-notes="1:48-1:52. Clinic invite (docs/09): bring any app you're building (PFE, Horizon-UP pitch, club project) and we apply the checklist together. QR slot = placeholder until the real student-kit link exists; then run python presentation/make-qr.py <link> and swap the qr-pending box back to the QR image. Photo with Glitch on screen.">
+    <span class="tchip">⏱ 1:48-1:52</span>
+    <div class="split">
+      <div>
+        <h1>Break it.<br><span class="grad">Fix it.</span> Prove it.</h1>
+        <p class="lead">Next: a 30-minute <b class="cyan">security clinic</b>.<br>Bring any app you're building (a PFE, a Horizon-UP pitch, a club project), and we apply this checklist together on real code.</p>
+        <p style="margin-top:24px"><span class="chip">📚 student kit + worksheet</span> <span class="chip green">🗓 clinic in 2 weeks</span></p>
+        <p class="lead" style="margin-top:18px">Questions any time: <b>Mohamed Amine Marzouk</b> · <span class="mono cyan">Med.amine.mzk@horizon-tech.tn</span></p>
+        <div class="bubble" data-step="1" data-voice="Thanks everyone! And remember: I can help you build fast... but only you can make it safe. See you at the clinic!" style="margin-top:24px; max-width:640px">
+          <span class="who">GLITCH · SIGNING OFF 🎧</span>Thanks everyone! And remember: I can help you build <b>fast</b>, but only you can make it <b>safe</b>. See you at the clinic!
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:center; gap:24px;">
+        <div class="qr-pending" data-step="2" role="note" aria-label="Student resource link to be added">
+          <span class="qr-mark" aria-hidden="true">↗</span>
+          <strong>RESOURCE LINK<br>COMING SOON</strong>
+          <small>Student kit + sources</small>
+        </div>
+        <p class="mono dim" style="font-size:23px; margin:0">The working link will be shared after the session.</p>
+      </div>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
+  </section>
+
+</deck-stage>
+
+<button id="deck-fs-btn" title="Fullscreen (F)">⛶ Fullscreen</button>
+<script>
+  (function () {
+    var b = document.getElementById("deck-fs-btn");
+    if (!b) return;
+    b.addEventListener("click", function () {
+      if (document.fullscreenElement) { document.exitFullscreen(); }
+      else if (document.documentElement.requestFullscreen) { document.documentElement.requestFullscreen(); }
+    });
+  })();
+</script>
+
+<script src="deck-stage.js"></script>
+<script src="deck-enhance.js"></script>
+<script src="narration-talk.js"></script>
+<script src="narration-audio.js"></script>
+<script>
+  /* Glitch talks by default; the Narrate button in the control bar toggles him. */
+  try { if (localStorage.getItem("deck-narration.on") !== "1") localStorage.setItem("deck-narration.on", "1"); } catch (e) {}
+</script>
+<script src="deck-narration.js"></script>
+<script src="deck-export.js"></script>
+<script src="pixel-voice.js"></script>
+<script src="pixel-avatar.js"></script>
+<script src="three.min.js"></script>
+<script src="glitch-3d.js"></script>
+<script src="deck-compat.js"></script>
+
+<script>
+  /* Image lightbox: click any slide image to view it fullscreen; click again or Esc to restore. */
+  (function () {
+    var box = document.createElement("div");
+    box.id = "deck-lightbox";
+    box.innerHTML = '<img alt=""><div class="hint">click anywhere, or press Esc, to close</div>';
+    document.body.appendChild(box);
+    var img = box.querySelector("img");
+    function open(src, alt) { img.src = src; img.alt = alt || ""; box.classList.add("on"); }
+    function close() { box.classList.remove("on"); img.removeAttribute("src"); }
+    document.addEventListener("click", function (e) {
+      if (box.classList.contains("on")) { close(); return; }
+      var path = (e.composedPath && e.composedPath()) || [e.target];
+      for (var i = 0; i < path.length; i++) {
+        var n = path[i];
+        if (n && n.tagName === "IMG" && n.closest && n.closest("deck-stage")) {
+          open(n.currentSrc || n.src, n.alt);
+          return;
+        }
+      }
+    }, true);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  })();
+</script>
+
+<!-- Engine-load watchdog (keep: it auto-clears when the engine loads) -->
+<script>
+(function () {
+  if (window.__deckWatchdog) return; window.__deckWatchdog = 1;
+  function defined() { return !!(window.customElements && customElements.get && customElements.get("deck-stage")); }
+  var box = null;
+  function clear() { if (box && box.parentNode) box.parentNode.removeChild(box); box = null; }
+  if (window.customElements && customElements.whenDefined) {
+    try { customElements.whenDefined("deck-stage").then(clear); } catch (e) {}
+  }
+  setTimeout(function () {
+    if (defined() || box) return;
+    box = document.createElement("div");
+    box.setAttribute("style", "position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:8vw;background:#070b14;color:#e8f0ff;font:500 16px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-align:center;");
+    var inner = document.createElement("div");
+    inner.style.maxWidth = "34em";
+    var h = document.createElement("div");
+    h.style.cssText = "font-size:22px;font-weight:700;margin-bottom:.55em;";
+    h.textContent = "Deck engine didn't load";
+    var p = document.createElement("div");
+    p.style.opacity = ".82";
+    p.textContent = "You're viewing this deck as a lone file without its companion scripts. Open the standalone version, or ask your agent to publish this deck.";
+    inner.appendChild(h); inner.appendChild(p); box.appendChild(inner);
+    (document.body || document.documentElement).appendChild(box);
+  }, 2200);
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,3 @@
+semgrep==1.187.0
+sqlmap==1.10.11
+playwright==1.65.2

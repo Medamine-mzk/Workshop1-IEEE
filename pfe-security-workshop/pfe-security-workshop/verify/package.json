@@ -1,0 +1,1 @@
+{ "name": "workshop-verify", "private": true, "type": "module", "scripts": { "verify": "node verify.mjs" } }

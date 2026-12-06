@@ -1,0 +1,14 @@
+# dependencies (the demo app installs its own)
+node_modules/
+
+# build artifacts (regenerable)
+presentation/ieee-talk-deck.standalone.html
+presentation/export/
+dist/
+
+# local temp scripts
+_*.py
+
+# OS noise
+Thumbs.db
+.DS_Store

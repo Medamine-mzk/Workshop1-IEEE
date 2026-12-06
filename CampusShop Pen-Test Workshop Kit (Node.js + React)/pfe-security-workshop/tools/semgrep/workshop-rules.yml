@@ -1,0 +1,52 @@
+# Custom Semgrep rules written for the workshop: "teach the scanner what YOU care about".
+rules:
+  - id: workshop-react-dangerously-set-inner-html
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >
+      dangerouslySetInnerHTML renders raw HTML. If any part comes from a user or an API, this is XSS.
+      Render text with {value} instead (React escapes it), or sanitize with DOMPurify.
+    pattern: <$EL dangerouslySetInnerHTML={...} />
+    metadata: { owasp: "A05:2025 Injection" }
+
+  - id: workshop-md5-password-hash
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: "MD5 is not a password hashing algorithm. Use bcrypt, scrypt or argon2."
+    pattern: crypto.createHash("md5")
+    metadata: { owasp: "A04:2025 Cryptographic Failures" }
+
+  - id: workshop-jwt-sign-without-expiry
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "jwt.sign() called without an options object (no expiresIn) -> token never expires."
+    pattern: jwt.sign($PAYLOAD, $SECRET)
+    metadata: { owasp: "A07:2025 Authentication Failures" }
+
+  - id: workshop-jwt-hardcoded-secret-fallback
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: "Hard-coded fallback for a secret. Fail at startup instead if the secret is missing."
+    pattern: $X = process.env.$NAME || "..."
+    metadata: { owasp: "A02:2025 Security Misconfiguration" }
+
+  - id: workshop-express-cors-allow-all
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "cors() with no options allows every origin. Pass an explicit allow-list."
+    pattern: app.use(cors())
+    metadata: { owasp: "A02:2025 Security Misconfiguration" }
+
+  - id: workshop-error-leaks-stack
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "Never send err.stack (or the SQL query) to the client. Log it on the server instead."
+    pattern: "res.$STATUS(...).json({..., stack: $E.stack, ...})"
+    metadata: { owasp: "A10:2025 Mishandling of Exceptional Conditions" }
+
+  - id: workshop-path-join-user-input
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "path.join() with req input can allow ../ traversal. Resolve and verify the prefix, or allow-list names."
+    pattern: path.join(..., String(req.query.$P || ""))
+    metadata: { owasp: "A01:2025 Broken Access Control" }

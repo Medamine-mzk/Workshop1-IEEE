@@ -1,0 +1,76 @@
+openapi: 3.0.3
+info:
+  title: CampusShop API (workshop)
+  version: 1.0.0
+servers:
+  - url: http://localhost:3001
+paths:
+  /api/products:
+    get:
+      summary: Search products
+      parameters:
+        - { name: q, in: query, required: false, schema: { type: string, example: hoodie } }
+      responses: { "200": { description: ok } }
+  /api/products/{id}:
+    get:
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer, example: 1 } }
+      responses: { "200": { description: ok } }
+  /api/products/{id}/reviews:
+    post:
+      security: [ { bearer: [] } ]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer, example: 1 } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, properties: { body: { type: string, example: Great } } }
+      responses: { "201": { description: created } }
+  /api/auth/login:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username: { type: string, example: alice }
+                password: { type: string, example: alice123 }
+      responses: { "200": { description: ok } }
+  /api/auth/register:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username: { type: string, example: zapuser }
+                password: { type: string, example: Str0ng-Passw0rd! }
+                email: { type: string, example: zap@example.com }
+      responses: { "201": { description: created } }
+  /api/orders:
+    get:
+      security: [ { bearer: [] } ]
+      responses: { "200": { description: ok } }
+  /api/orders/{id}:
+    get:
+      security: [ { bearer: [] } ]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer, example: 1 } }
+      responses: { "200": { description: ok } }
+  /api/admin/users:
+    get:
+      security: [ { bearer: [] } ]
+      responses: { "200": { description: ok } }
+  /api/files:
+    get:
+      parameters:
+        - { name: name, in: query, required: true, schema: { type: string, example: invoice-1.txt } }
+      responses: { "200": { description: ok } }
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer }

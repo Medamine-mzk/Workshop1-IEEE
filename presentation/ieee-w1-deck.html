@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="OpenDeck 1.0.0">
+<meta name="author" content="IEEE Student Branch — Cybersecurity Workshop W1">
+<title>Break It, Fix It, Prove It — IEEE W1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ── theme tokens ─────────────────────────────────────────────────────── */
+  :root {
+    --bg: #070b14; --panel: #0d1524; --panel2: #101a2e; --line: #1d2a44;
+    --ink: #e8f0ff; --dim: #8aa0bf; --faint: #33507a;
+    --green: #23ff9b; --cyan: #37c8ff; --pink: #ff4fa0; --amber: #ffc857; --red: #ff5c6c;
+    --grad: linear-gradient(120deg, #23ff9b 0%, #37c8ff 100%);
+  }
+  html, body { margin: 0; padding: 0; background: var(--bg); }
+  body { font-family: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  deck-stage:not(:defined) { visibility: hidden; }
+  deck-stage { background: var(--bg); }
+  code, .mono { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; }
+
+  section {
+    color: var(--ink); position: relative; overflow: hidden; box-sizing: border-box;
+    padding: 88px 110px; display: flex; flex-direction: column; justify-content: center;
+    background:
+      radial-gradient(900px 500px at 88% -10%, rgba(35,255,155,.10), transparent 60%),
+      radial-gradient(1000px 600px at -10% 110%, rgba(55,200,255,.10), transparent 60%),
+      repeating-linear-gradient(0deg, rgba(122,160,220,.05) 0 1px, transparent 1px 56px),
+      repeating-linear-gradient(90deg, rgba(122,160,220,.05) 0 1px, transparent 1px 56px),
+      linear-gradient(180deg, #0a1020 0%, #070b14 100%);
+  }
+  section::after { /* subtle scanline sheen */
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 2px, transparent 2px 4px);
+  }
+
+  .kicker { font-family: "JetBrains Mono", monospace; font-size: 24px; letter-spacing: .22em; text-transform: uppercase;
+            color: var(--cyan); font-weight: 700; margin: 0 0 26px; }
+  h1 { font-size: 104px; line-height: 1.02; font-weight: 700; margin: 0 0 30px; letter-spacing: -.02em; }
+  h2 { font-size: 68px;  line-height: 1.06; font-weight: 700; margin: 0 0 44px; letter-spacing: -.015em; }
+  h3 { font-size: 34px; margin: 0 0 10px; font-weight: 600; }
+  p.lead { font-size: 34px; line-height: 1.45; color: var(--dim); max-width: 1240px; margin: 0; }
+  .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .green { color: var(--green); } .cyan { color: var(--cyan); } .red { color: var(--red); }
+  .amber { color: var(--amber); } .pink { color: var(--pink); } .dim { color: var(--dim); }
+
+  /* ── cards / tiles ───────────────────────────────────────────────────── */
+  .row { display: flex; gap: 28px; margin-top: 8px; }
+  .card { flex: 1; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 36px 38px; }
+  .card h3 { color: #fff; }
+  .card p { font-size: 25px; line-height: 1.45; color: var(--dim); margin: 0; }
+  .card.accent { box-shadow: 0 0 0 2px rgba(35,255,155,.5), 0 0 44px rgba(35,255,155,.12); }
+  .card.stat { text-align: left; }
+  .card.stat .big { font-family: "JetBrains Mono", monospace; font-size: 84px; font-weight: 800; line-height: 1;
+                    background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; margin: 0 0 14px; }
+  .stat-src { font-family: "JetBrains Mono", monospace; font-size: 20px; color: var(--faint); margin-top: 16px; }
+
+  /* ── terminal / code ─────────────────────────────────────────────────── */
+  .term { background: #0b111f; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .term-bar { display: flex; gap: 10px; align-items: center; padding: 14px 18px; background: #0e1626; border-bottom: 1px solid var(--line); }
+  .term-bar i { width: 14px; height: 14px; border-radius: 50%; background: #ff5f57; display: inline-block; }
+  .term-bar i:nth-child(2) { background: #febc2e; } .term-bar i:nth-child(3) { background: #28c840; }
+  .term-bar span { margin-left: 12px; font-family: "JetBrains Mono", monospace; font-size: 19px; color: var(--faint); }
+  .term pre { margin: 0; padding: 26px 30px; font-family: "JetBrains Mono", monospace; font-size: 27px; line-height: 1.65;
+              color: #cfe3ff; white-space: pre-wrap; }
+  .p { color: var(--green); } .c { color: #5b7099; } .r { color: var(--red); } .y { color: var(--amber); } .b { color: var(--cyan); }
+  .diff { border-left: 6px solid var(--red); }
+  .diff.good { border-left-color: var(--green); }
+
+  /* ── chips / badges ──────────────────────────────────────────────────── */
+  .chip { display: inline-flex; align-items: center; gap: 10px; font-family: "JetBrains Mono", monospace; font-weight: 700;
+          font-size: 21px; color: var(--cyan); border: 1px solid rgba(55,200,255,.4); border-radius: 999px;
+          padding: 10px 20px; background: rgba(55,200,255,.08); }
+  .chip.green { color: var(--green); border-color: rgba(35,255,155,.4); background: rgba(35,255,155,.08); }
+  .chip.pink { color: var(--pink); border-color: rgba(255,79,160,.4); background: rgba(255,79,160,.08); }
+  .chip.amber { color: var(--amber); border-color: rgba(255,200,87,.4); background: rgba(255,200,87,.08); }
+  .flow { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .flow .arrow { font-size: 40px; color: var(--faint); }
+  .flow .move { flex: 0 0 auto; background: var(--panel2); border: 1px solid var(--line); border-radius: 16px; padding: 20px 26px; text-align: center; }
+  .flow .move b { display: block; font-size: 28px; margin-bottom: 6px; }
+  .flow .move span { font-size: 21px; color: var(--dim); }
+
+  /* ── checklist ───────────────────────────────────────────────────────── */
+  .check { display: flex; align-items: flex-start; gap: 22px; background: var(--panel); border: 1px solid var(--line);
+           border-radius: 16px; padding: 22px 28px; margin-bottom: 18px; }
+  .check .box { width: 44px; height: 44px; flex: 0 0 44px; border: 2px solid var(--faint); border-radius: 10px; position: relative; }
+  .check .box::after { content: "✓"; position: absolute; inset: 0; display: grid; place-items: center;
+                       font-size: 30px; font-weight: 700; color: var(--green); opacity: 0; }
+  .check.on .box { border-color: var(--green); box-shadow: 0 0 18px rgba(35,255,155,.35); }
+  .check.on .box::after { opacity: 1; }
+  .check b { font-size: 28px; display: block; }
+  .check span { font-size: 23px; color: var(--dim); }
+
+  /* ── strikes (ZAP reveal) ────────────────────────────────────────────── */
+  .strike { font-size: 34px; font-weight: 600; color: var(--dim); padding: 10px 18px; position: relative; display: inline-block; }
+  .strike.on { color: #55688c; }
+  .strike.on::before { content: ""; position: absolute; left: -4px; right: -4px; top: 52%; height: 5px;
+                       background: var(--red); transform: rotate(-2deg); border-radius: 3px;
+                       box-shadow: 0 0 14px rgba(255,92,108,.6); }
+
+  /* ── Glitch mascot + speech bubble ────────────────────────────────────── */
+  .pixel { width: 300px; height: 300px; flex: 0 0 auto; }
+  .pixel.sm { width: 210px; height: 210px; }
+  .pixel .wave { transform-origin: 168px 118px; animation: pixwave 2.6s ease-in-out infinite; }
+  .pixel .eye { animation: pixblink 5s ease-in-out infinite; }
+  .pixel .ring { animation: pixring 4s ease-in-out infinite; }
+  @keyframes pixwave { 0%,100% { transform: rotate(-14deg); } 50% { transform: rotate(16deg); } }
+  @keyframes pixblink { 0%,90%,100% { transform: scaleY(1); } 93% { transform: scaleY(.12); } }
+  @keyframes pixring { 0%,100% { opacity: .8; } 50% { opacity: .35; } }
+  .bubble { background: #eaf6ff; color: #0b1424; border-radius: 20px; padding: 18px 24px; position: relative;
+            font-size: 27px; font-weight: 600; max-width: 560px; box-shadow: 0 14px 34px rgba(0,0,0,.35); }
+  .bubble::after { content: ""; position: absolute; left: -16px; top: 46%; border: 12px solid transparent;
+                   border-right-color: #eaf6ff; border-left: 0; }
+  .bubble .who { display: block; font-family: "JetBrains Mono", monospace; font-size: 18px; color: #0a7c66; margin-bottom: 4px; }
+
+  /* ── confetti ────────────────────────────────────────────────────────── */
+  .confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .confetti i { position: absolute; top: -30px; width: 14px; height: 26px; border-radius: 3px; opacity: 0; }
+  .confetti.on i { animation: drop 1.7s cubic-bezier(.2,.6,.3,1) forwards; }
+  @keyframes drop { 0% { opacity: 0; transform: translateY(0) rotate(0); } 12% { opacity: 1; }
+                    100% { opacity: 0; transform: translateY(980px) rotate(520deg); } }
+
+  /* ── misc ────────────────────────────────────────────────────────────── */
+  .deckfoot { position: absolute; bottom: 26px; right: 110px; font-family: "JetBrains Mono", monospace;
+              font-size: 19px; color: var(--faint); letter-spacing: .08em; }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 30px; }
+  .split { display: flex; gap: 56px; align-items: center; }
+  .split > * { flex: 1; }
+  .qr { background: #fff; border-radius: 18px; padding: 16px; width: 240px; height: 240px; display: grid; place-items: center; }
+  .qr img { width: 208px; height: 208px; image-rendering: pixelated; }
+  table.mini { border-collapse: collapse; width: 100%; }
+  table.mini td { border-bottom: 1px solid var(--line); padding: 16px 12px; font-size: 27px; }
+  table.mini td.src { font-family: "JetBrains Mono", monospace; font-size: 21px; color: var(--faint); }
+  .ok { color: var(--green); font-weight: 700; }
+
+  /* ── REQUIRED animation styles (deck-animation.css) ──────────────────── */
+  deck-stage [data-step] {
+    opacity: 0; transform: translateY(10px);
+    transition: opacity 480ms cubic-bezier(.2,0,0,1), transform 480ms cubic-bezier(.2,0,0,1);
+    pointer-events: none;
+  }
+  [data-step].step-visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  [data-step].step-past    { opacity: 0.92; }
+  [data-step].step-current { opacity: 1; }
+  deck-stage .step-dots { position: absolute; bottom: 36px; left: 110px; display: none; gap: 8px; align-items: center; z-index: 4; }
+  deck-stage .step-dots.has-steps { display: flex; }
+  .step-dots .dot { width: 12px; height: 3px; background: rgba(138,160,191,.35); transition: background 200ms ease, width 200ms ease; }
+  .step-dots .dot.on { background: rgba(138,160,191,.7); }
+  .step-dots .dot.current { background: var(--green); width: 26px; }
+
+  [data-tip] { cursor: help; }
+  #deck-tip {
+    position: fixed; left: 0; top: 0; background: #0e1626; color: #dbe9ff; border: 1px solid var(--line);
+    padding: 16px 20px; font-size: 22px; line-height: 1.45; max-width: 520px;
+    pointer-events: none; opacity: 0; z-index: 9999; border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.4); transition: opacity 180ms ease; --tip-arrow-x: 50%;
+  }
+  #deck-tip.show { opacity: 1; }
+  #deck-tip::after { content: ''; position: absolute; left: var(--tip-arrow-x); width: 12px; height: 12px;
+                     background: #0e1626; transform: translateX(-50%) rotate(45deg); bottom: -7px; top: auto; }
+  #deck-tip.below::after { bottom: auto; top: -7px; }
+</style>
+</head>
+<body>
+
+<deck-stage width="1920" height="1080">
+
+  <!-- ── 1 · Title ─────────────────────────────────────────────────────── -->
+  <section data-label="Title" data-speaker-notes="0:00-0:15 BLOCK 1 HOOK. Welcome, thank the IEEE officers, plug the live leaderboard. Teams of 3, one laptop each, all prerequisites checked at home.">
+    <div class="split">
+      <div>
+        <p class="kicker">IEEE Student Branch · Cybersecurity Workshop · Week 1</p>
+        <h1>Break It,<br><span class="grad">Fix It,</span> Prove It</h1>
+        <p class="lead">A hands-on pen-test of a real web app — and the proof that <b>your</b> final-year project can survive a real attack.</p>
+        <p style="margin-top:34px">
+          <span class="chip">⏱ 3 hours</span>
+          <span class="chip green">👥 teams of 3</span>
+          <span class="chip pink">💻 laptops required</span>
+        </p>
+      </div>
+      <div style="display:flex; align-items:center; gap:18px; justify-content:center;">
+        <svg class="pixel" viewBox="0 0 240 240" aria-hidden="true">
+          <ellipse cx="120" cy="212" rx="62" ry="12" fill="rgba(0,0,0,.45)"/>
+          <ellipse class="ring" cx="120" cy="120" rx="104" ry="104" fill="none" stroke="rgba(35,255,155,.25)" stroke-width="3" stroke-dasharray="10 14"/>
+          <line x1="120" y1="36" x2="120" y2="16" stroke="#7fd8ff" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="120" cy="12" r="8" fill="#23ff9b"><animate attributeName="opacity" values="1;.4;1" dur="2.2s" repeatCount="indefinite"/></circle>
+          <rect x="62" y="38" width="116" height="84" rx="26" fill="#f5fbff" stroke="#9fd4ff" stroke-width="3"/>
+          <rect x="76" y="54" width="88" height="52" rx="16" fill="#0b1220"/>
+          <rect class="eye" x="96" y="68" width="16" height="24" rx="8" fill="#23ff9b"/>
+          <rect class="eye" x="128" y="68" width="16" height="24" rx="8" fill="#23ff9b"/>
+          <path d="M104 96 q16 12 32 0" stroke="#23ff9b" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <circle cx="84" cy="100" r="6" fill="#ff9fc2" opacity=".85"/>
+          <circle cx="156" cy="100" r="6" fill="#ff9fc2" opacity=".85"/>
+          <path d="M74 128 q46 26 92 0 l8 10 q-54 30 -108 0 z" fill="#16294d"/>
+          <rect x="70" y="132" width="100" height="64" rx="22" fill="#16294d" stroke="#37c8ff" stroke-width="3"/>
+          <text x="120" y="172" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="22" fill="#8fe9ff">IEEE</text>
+          <line x1="120" y1="140" x2="120" y2="192" stroke="#0b1220" stroke-width="4" stroke-linecap="round"/>
+          <g class="wave">
+            <rect x="160" y="96" width="18" height="52" rx="9" fill="#f5fbff" stroke="#9fd4ff" stroke-width="3" transform="rotate(24 168 118)"/>
+            <circle cx="186" cy="92" r="12" fill="#f5fbff" stroke="#9fd4ff" stroke-width="3"/>
+          </g>
+          <rect x="52" y="140" width="18" height="48" rx="9" fill="#f5fbff" stroke="#9fd4ff" stroke-width="3"/>
+          <rect x="94" y="196" width="22" height="16" rx="7" fill="#0b1220"/>
+          <rect x="124" y="196" width="22" height="16" rx="7" fill="#0b1220"/>
+        </svg>
+        <div class="bubble" data-step="1" data-tip="Glitch is the club's lab assistant. He asks the questions nobody wants to ask out loud.">
+          <span class="who">GLITCH · LAB ASSISTANT</span>
+          Hi! I'm Glitch. I'll be your lab partner today — try not to break <em>me</em>.
+        </div>
+      </div>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE</div>
+  </section>
+
+  <!-- ── 2 · Icebreaker ───────────────────────────────────────────────── -->
+  <section data-label="Icebreaker" data-speaker-notes="0:02. Quick hands-up poll, 90 seconds. Keep it light — nobody is judged. The point of Q3 lands right before the stats slide.">
+    <h2>Hands up if…</h2>
+    <div class="card" data-step="1"><h3>🖐 You've shipped a project with a <span class="cyan">login page</span></h3><p>PFE, club site, internship app — anything with accounts.</p></div>
+    <div class="card" data-step="2"><h3>🖐 You've used <span class="pink">AI</span> to write code for your PFE</h3><p>ChatGPT, Copilot, Perplexity — no judgement. Today it's a plot twist.</p></div>
+    <div class="card accent" data-step="3" data-tip='If you can't answer "it's salted bcrypt in a properly protected database", that's a finding.'>
+      <h3>🖐 You know <span class="green">exactly</span> where your passwords are stored</h3><p>File? Database? Hashed? Salted? Be honest with yourself.</p>
+    </div>
+    <p class="lead" style="margin-top:30px" data-step="4">By 15:00 you will be able to <b>answer</b> question 3 — with proof.</p>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE</div>
+  </section>
+
+  <!-- ── 3 · Rules ────────────────────────────────────────────────────── -->
+  <section data-label="Rules of engagement" data-speaker-notes="0:03. Read the three rules out loud. Hand out the printed rules-of-engagement sheet and collect signatures before anyone touches a keyboard.">
+    <h2>The one rule of hacking club</h2>
+    <div class="row">
+      <div class="card accent" data-step="1" data-tip="localhost = your machine only. The app is bound to 127.0.0.1 on purpose."><h3>1 · Attack <span class="green">only</span> your own copy</h3><p>Your CampusShop runs on <code class="cyan">localhost:3001</code>. That is the target. Nothing else.</p></div>
+      <div class="card" data-step="2"><h3>2 · Never touch</h3><p>The university network, other students' laptops, or any real website — not even "to test".</p></div>
+      <div class="card" data-step="3" data-tip="Rotating a leaked key is the only correct response. Telling me is step 1."><h3>3 · All secrets here are <span class="amber">fake</span></h3><p>Find a real key anywhere in your PFE? Stop, tell me, rotate it.</p></div>
+    </div>
+    <p class="lead" style="margin-top:30px" data-step="4">In Tunisia, unauthorized access to an information system is a criminal offence — <span class="mono amber">decree-law 2022-54, art. 16</span> — 3 months to 1 year and a 10,000-dinar fine. <span class="dim" data-tip="Information for awareness, not legal advice.">We practice on a target we own.</span></p>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE</div>
+  </section>
+
+  <!-- ── 4 · Hook ─────────────────────────────────────────────────────── -->
+  <section data-label="Hook: live demo" data-speaker-notes="0:05-0:10. LIVE DEMO on your machine (app already running). 1) curl -s -X POST localhost:3001/api/auth/login -H 'Content-Type: application/json' -d '{\"username\":\"admin'--\",\"password\":\"x\"}' → you get admin's token. 2) curl -s localhost:3001/api/orders/2 with alice's token → Bob's address + card. 3) Ask the question, let it hang.">
+    <h2>Your PFE <span class="red">vs</span> five minutes</h2>
+    <div class="split">
+      <div>
+        <div class="term diff" data-step="1">
+          <div class="term-bar"><i></i><i></i><i></i><span>step 1 · login as admin — without a password</span></div>
+          <pre><span class="c">POST /api/auth/login</span>
+{ "username": "<span class="r">admin'--</span>", "password": "x" }
+
+<span class="p">→ 200 OK · admin token issued 🚨</span></pre>
+        </div>
+        <div class="term diff" data-step="2" style="margin-top:20px">
+          <div class="term-bar"><i></i><i></i><i></i><span>step 2 · read someone else's order</span></div>
+          <pre><span class="c">GET /api/orders/2</span>   <span class="c">(as alice, change the id)</span>
+
+<span class="r">→ 200 OK · Bob's address + card ending 1881</span></pre>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:center; gap:20px;">
+        <div class="bubble" data-step="3" style="max-width:420px;"><span class="who">GLITCH · SHOCKED</span>Wait. That took 30 seconds. WHO WROTE THIS APP?!</div>
+        <svg class="pixel sm" viewBox="0 0 240 240" aria-hidden="true">
+          <ellipse cx="120" cy="212" rx="62" ry="12" fill="rgba(0,0,0,.45)"/>
+          <rect x="62" y="38" width="116" height="84" rx="26" fill="#f5fbff" stroke="#9fd4ff" stroke-width="3"/>
+          <rect x="76" y="54" width="88" height="52" rx="16" fill="#0b1220"/>
+          <rect x="96" y="72" width="16" height="20" rx="8" fill="#ff5c6c"/>
+          <rect x="128" y="72" width="16" height="20" rx="8" fill="#ff5c6c"/>
+          <ellipse cx="120" cy="100" rx="12" ry="8" fill="#ff5c6c" opacity=".9"/>
+          <text x="178" y="52" font-size="34">❗</text>
+          <rect x="70" y="132" width="100" height="64" rx="22" fill="#16294d" stroke="#37c8ff" stroke-width="3"/>
+          <text x="120" y="172" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="22" fill="#8fe9ff">IEEE</text>
+          <rect x="52" y="140" width="18" height="48" rx="9" fill="#f5fbff" stroke="#9fd4ff" stroke-width="3"/>
+          <rect x="170" y="140" width="18" height="48" rx="9" fill="#f5fbff" stroke="#9fd4ff" stroke-width="3"/>
+        </svg>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:26px" data-step="4"><b>Who thinks their PFE would survive this?</b> By the end, you'll know — and you'll have the proof.</p>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE</div>
+  </section>
+
+  <!-- ── 5 · Three numbers ────────────────────────────────────────────── -->
+  <section data-label="Three numbers" data-speaker-notes="0:10. Land one stat at a time. Every number was verified against its primary source before this workshop — that's the next slide.">
+    <h2>Why this matters — <span class="grad">verified</span> numbers</h2>
+    <div class="row">
+      <div class="card stat" data-step="1" data-tip="Verizon Data Breach Investigations Report 2026 — for the first time, exploitation overtook credential abuse.">
+        <p class="big">31%</p>
+        <h3>of breaches start by <span class="cyan">exploiting a vulnerability</span></h3>
+        <p>Now the #1 initial access vector — it overtook stolen passwords.</p>
+        <p class="stat-src">Verizon DBIR 2026</p>
+      </div>
+      <div class="card stat" data-step="2" data-tip="IBM Cost of a Data Breach Report 2026 — a record high, up 12% year over year.">
+        <p class="big">$4.99M</p>
+        <h3>average cost of one data breach</h3>
+        <p>A record high — and that's the <em>average</em>, not the worst case.</p>
+        <p class="stat-src">IBM, July 2026</p>
+      </div>
+      <div class="card stat" data-step="3" data-tip="Veracode 2025 GenAI Code Security Report — tested 100+ AI models on 80 coding tasks.">
+        <p class="big">45%</p>
+        <h3>of AI-generated code <span class="pink">fails</span> security tests</h3>
+        <p>XSS defenses fail 86% of the time. Newer models didn't fix it.</p>
+        <p class="stat-src">Veracode GenAI report 2025</p>
+      </div>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE</div>
+  </section>
+
+  <!-- ── 6 · AI claim check ───────────────────────────────────────────── -->
+  <section data-label="Can you trust AI?" data-speaker-notes="0:12. 3 minutes. This deck and the whole kit came from an AI assistant. Show the checks, then the question: what would change your mind? Full table in docs/08-ai-claim-check.md.">
+    <h2>This workshop was written by <span class="pink">AI</span>. Believe it?</h2>
+    <table class="mini">
+      <tr data-step="1"><td>OWASP Top 10:2025 — released, top five as quoted</td><td class="src">top10.owasp.org/2025</td><td class="ok">✓ checked</td></tr>
+      <tr data-step="2"><td>DBIR 2026 — exploitation is the #1 initial vector (~31%)</td><td class="src">verizon.com/business/resources/reports/dbir</td><td class="ok">✓ checked</td></tr>
+      <tr data-step="3"><td>IBM 2026 — $4.99M average breach cost</td><td class="src">ibm.com/reports/data-breach</td><td class="ok">✓ checked</td></tr>
+      <tr data-step="4"><td>Veracode — 45% of AI code fails, XSS 86%</td><td class="src">veracode.com/blog/genai-code-security-report</td><td class="ok">✓ checked</td></tr>
+    </table>
+    <div style="display:flex; align-items:center; gap:24px; margin-top:26px;">
+      <div class="bubble" data-step="5" data-tip="Exactly the point of the workshop: AI output is a claim to verify, not truth to absorb."><span class="who">GLITCH · HONEST</span>I'm 45% likely to hand you a bug. So we checked every claim — like you should check mine.</div>
+      <p class="lead">The lesson: <b class="green">verify, don't absorb.</b> Same rule for AI answers, scanner output, and "I fixed it" — proof, or it didn't happen.</p>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE</div>
+  </section>
+
+  <!-- ── 7 · Setup ────────────────────────────────────────────────────── -->
+  <section data-label="Setup" data-speaker-notes="0:15-0:30. Everyone runs the three commands. Helpers walk the room. When teams are green, they announce their team name — you add it on leaderboard.html.">
+    <h2>Get CampusShop running</h2>
+    <div class="split">
+      <div>
+        <div class="term" data-step="1">
+          <div class="term-bar"><i></i><i></i><i></i><span>terminal 1</span></div>
+          <pre><span class="p">$</span> cd app
+<span class="p">$</span> npm run install:all
+<span class="p">$</span> npm run build
+<span class="p">$</span> npm start        <span class="c"># → http://localhost:3001</span></pre>
+        </div>
+        <div class="term" data-step="2" style="margin-top:20px">
+          <div class="term-bar"><i></i><i></i><i></i><span>terminal 2 · the scoreboard</span></div>
+          <pre><span class="p">$</span> cd verify
+<span class="p">$</span> node verify.mjs
+
+<span class="r">Score: 0/18 vulnerabilities closed</span>  <span class="c"># ← red is good!</span></pre>
+        </div>
+      </div>
+      <div>
+        <div class="card accent" data-step="3">
+          <h3>Stuck? Run the preflight</h3>
+          <p><code class="cyan">node verify/preflight.mjs</code> tells you exactly which check failed — Node version, server not up, frontend not built.</p>
+        </div>
+        <div class="card" data-step="4" style="margin-top:22px">
+          <h3>Then register your team</h3>
+          <p>Team name goes up on the <b class="green">live leaderboard</b>. 18 planted vulnerabilities. Clock starts after the break.</p>
+        </div>
+      </div>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE</div>
+  </section>
+
+  <!-- ── 8 · Meet the target ──────────────────────────────────────────── -->
+  <section data-label="Meet the target" data-speaker-notes="0:28. Show the shop in the browser quickly. Plant the localStorage seed — it pays off in the XSS and JWT blocks.">
+    <h2>Meet <span class="grad">CampusShop</span></h2>
+    <div class="split">
+      <div>
+        <div class="card" data-step="1"><h3>🛍 A real little shop</h3><p>Express API + React single-page app + in-memory SQLite. Hoodies, Arduinos, rubber ducks.</p></div>
+        <div class="card" data-step="2" style="margin-top:22px"><h3>👥 Demo users</h3><p><code class="cyan">alice / alice123</code> · <code class="cyan">bob / bob123</code> — and the <b>admin</b> account is a secret you'll have to earn.</p></div>
+        <div class="card" data-step="3" style="margin-top:22px"><h3>♻ Untouchable</h3><p>The database resets on every restart. Break it, scan it, flood it — restart and it's reborn.</p></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:20px; align-items:center;">
+        <div class="bubble" data-step="4" style="max-width:460px;"><span class="who">GLITCH · WHISPERING</span>Psst — the login token lives in <b>localStorage</b>. Remember that around slide 15…</div>
+        <span class="chip green" data-step="5">localhost ONLY · never deploy this app</span>
+      </div>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE</div>
+  </section>
+
+  <!-- ── 9 · The method ───────────────────────────────────────────────── -->
+  <section data-label="The method" data-speaker-notes="0:30-0:40 mini-lecture. The cycle is the take-away: it's the same loop professionals run. Emphasize VERIFY — it's what separates a fix from an opinion.">
+    <h2>Five moves. Every time.</h2>
+    <div class="flow">
+      <div class="move" data-step="1"><b class="cyan">🔍 Recon</b><span>look at it like a user</span></div>
+      <span class="arrow" data-step="1">→</span>
+      <div class="move" data-step="2"><b class="cyan">🤖 Scan</b><span>let machines try</span></div>
+      <span class="arrow" data-step="2">→</span>
+      <div class="move" data-step="3"><b class="pink">💣 Exploit</b><span>prove it's real</span></div>
+      <span class="arrow" data-step="3">→</span>
+      <div class="move" data-step="4"><b class="amber">🔧 Fix</b><span>root cause, not symptom</span></div>
+      <span class="arrow" data-step="4">→</span>
+      <div class="move accent" data-step="5"><b class="green">✅ Verify</b><span>replay the attack</span></div>
+    </div>
+    <p class="lead" style="margin-top:36px" data-step="6">"I think it's fixed" is worth nothing. <b class="green">The attack either replays or it doesn't.</b> That's the workshop's whole philosophy — and it's the philosophy of your PFE defense too.</p>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE</div>
+  </section>
+
+  <!-- ── 10 · OWASP ───────────────────────────────────────────────────── -->
+  <section data-label="OWASP Top 10:2025" data-speaker-notes="0:33. One slide, no lecture. Every one of the top five is planted in CampusShop — the checkmarks land that point.">
+    <h2>The 2025 hit parade <span class="dim" style="font-size:36px">(top10.owasp.org/2025)</span></h2>
+    <div class="card" data-step="1"><h3><span class="mono cyan">A01</span> · Broken Access Control</h3><p>Reading other people's data, self-promoting to admin. <b class="green">✔ in CampusShop</b></p></div>
+    <div class="card" data-step="2" style="margin-top:14px"><h3><span class="mono cyan">A02</span> · Security Misconfiguration</h3><p>Open CORS, debug endpoints, missing headers, published secrets. <b class="green">✔</b></p></div>
+    <div class="card" data-step="3" style="margin-top:14px"><h3><span class="mono cyan">A03</span> · Software Supply Chain Failures</h3><p>Vulnerable libraries you never audited. <b class="green">✔</b></p></div>
+    <div class="card" data-step="4" style="margin-top:14px"><h3><span class="mono cyan">A04</span> · Cryptographic Failures</h3><p>MD5 passwords, weak JWT secrets. <b class="green">✔</b></p></div>
+    <div class="card" data-step="5" style="margin-top:14px"><h3><span class="mono cyan">A05</span> · Injection</h3><p>SQL injection, XSS. <b class="green">✔</b> — all five, in one little shop.</p></div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE</div>
+  </section>
+
+  <!-- ── 11 · Severity ────────────────────────────────────────────────── -->
+  <section data-label="Severity" data-speaker-notes="0:36. One multiplication, one warning. The warning sets up the entire break-out: don't trust the green.">
+    <h2>Severity = Impact <span class="pink">×</span> Likelihood</h2>
+    <div class="split">
+      <div class="card" data-step="1" data-tip="Impact: everyone's password hashes. Likelihood: one GET request. → HIGH.">
+        <h3>Worked example</h3>
+        <p><b>/api/admin/users reachable by any user</b></p>
+        <p style="margin-top:12px">Impact: <span class="red">every user's password hash</span> · Likelihood: <span class="red">one GET request</span> → <b class="red">HIGH</b></p>
+      </div>
+      <div class="card accent" data-step="2">
+        <h3>⚠ The trap</h3>
+        <p>A green scanner is <b>not</b> proof of safety. Absence of findings ≠ absence of vulnerabilities.</p>
+        <p style="margin-top:12px">You're about to watch that happen live.</p>
+      </div>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE</div>
+  </section>
+
+  <!-- ── 12 · Toolkit ─────────────────────────────────────────────────── -->
+  <section data-label="Your toolkit" data-speaker-notes="0:40-1:00. Teams run the FAST tools now (audit, gitleaks, semgrep). I project the pre-generated ZAP report. Each card also says what the tool MISSES — that's the lesson.">
+    <h2>Four scanners. Four blind spots.</h2>
+    <div class="row" style="margin-top:4px">
+      <div class="card" data-step="1" data-tip="ZAP sees what a browser sees. Authorization logic is invisible to it."><h3>🕷 <span class="cyan">ZAP</span> · DAST</h3><p>Headers, config, the API surface.</p><p style="margin-top:10px" class="dim">Misses → <span class="amber">logic, ownership</span></p></div>
+      <div class="card" data-step="2" data-tip="npm audit only knows published advisories. Your own bugs are invisible to it."><h3>📦 <span class="cyan">npm audit</span></h3><p>Known-vulnerable libraries.</p><p style="margin-top:10px" class="dim">Misses → <span class="amber">your code</span></p></div>
+    </div>
+    <div class="row" style="margin-top:24px">
+      <div class="card" data-step="3" data-tip="Gitleaks matches secret PATTERNS. A weak secret like 'secret123' looks like an ordinary string."><h3>🔑 <span class="cyan">Gitleaks</span></h3><p>Secrets with recognizable patterns.</p><p style="margin-top:10px" class="dim">Misses → <span class="amber">weak secrets</span></p></div>
+      <div class="card" data-step="4" data-tip="Semgrep only reports what its rules describe. Rules are code — you can write your own."><h3>🔬 <span class="cyan">Semgrep</span></h3><p>Patterns in your source code.</p><p style="margin-top:10px" class="dim">Misses → <span class="amber">anything the rules don't say</span></p></div>
+    </div>
+    <p class="lead" style="margin-top:30px" data-step="5">And the fifth scanner: <b class="green">you</b> — with two accounts and one question: <em>"can I reach data that isn't mine?"</em></p>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE</div>
+  </section>
+
+  <!-- ── 13 · Scanner commands ────────────────────────────────────────── -->
+  <section data-label="Scanner commands" data-speaker-notes="0:45. Students copy-paste from docs/03-tools-runbook-student.md. Fill the worksheet table: tool, command, count, most interesting finding, real or false positive?">
+    <h2>Copy. Paste. Fill the table.</h2>
+    <div class="term diff" data-step="1">
+      <div class="term-bar"><i></i><i></i><i></i><span>run against YOUR localhost only</span></div>
+      <pre><span class="p">$</span> npm audit                        <span class="c"># in app/backend and app/frontend</span>
+<span class="p">$</span> gitleaks dir app                 <span class="c"># secrets in files (and git history)</span>
+<span class="p">$</span> semgrep scan --config p/expressjs \
+    --config tools/semgrep/workshop-rules.yml --metrics=off app</pre>
+    </div>
+    <div class="term" data-step="2" style="margin-top:20px">
+      <div class="term-bar"><i></i><i></i><i></i><span>ZAP — projected by the instructor (pre-generated report)</span></div>
+      <pre><span class="p">$</span> zap-baseline.py -t http://localhost:3001   <span class="c"># safe passive scan</span>
+<span class="c"># the full authenticated ACTIVE scan — instructor only, on localhost</span></pre>
+    </div>
+    <p class="lead" style="margin-top:24px" data-step="3">Worksheet question, answered <b>after</b> the hunt: <b class="amber">"which obvious problems did the scanners NOT report?"</b></p>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE</div>
+  </section>
+
+  <!-- ── 14 · Break ───────────────────────────────────────────────────── -->
+  <section data-label="Break" data-speaker-notes="1:00-1:10 BREAK. Before the break, project the ZAP report. Let them read it. Do NOT reveal the misses yet. After the break, reveal slide 15.">
+    <div style="text-align:center">
+      <p class="kicker">10-minute break</p>
+      <h1 style="font-size:96px">What did the scanners<br><span class="red">not</span> find?</h1>
+      <p class="lead" style="margin:0 auto">Hint: the most dangerous one is something a scanner <b>cannot even see</b>.</p>
+      <p style="font-size:110px; margin-top:30px" >🤔☕</p>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE</div>
+  </section>
+
+  <!-- ── 15 · ZAP reveal ──────────────────────────────────────────────── -->
+  <section data-label="What ZAP missed" data-speaker-notes="1:10. Reveal one strike at a time and let it sink in. This is the most important insight of the day: scanners found path traversal + headers, and missed ALL of these.">
+    <h2>ZAP found <span class="green">path traversal + headers</span>… and missed:</h2>
+    <div class="split">
+      <div style="display:flex; flex-direction:column; gap:6px;">
+        <div><span class="strike" data-step="1">SQL injection — the classic</span></div>
+        <div><span class="strike" data-step="2">IDOR — read anyone's order</span></div>
+        <div><span class="strike" data-step="3">Admin API without a role check</span></div>
+        <div><span class="strike" data-step="4">Mass assignment — self-made admin</span></div>
+        <div><span class="strike" data-step="5">Weak JWT secret — forgeable tokens</span></div>
+        <div><span class="strike" data-step="6">Debug endpoint dumping the env</span></div>
+        <div><span class="strike" data-step="7">XSS — reflected AND stored</span></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:22px; align-items:center;">
+        <div class="card accent" data-step="8" style="width:100%">
+          <h3>The insight of the day</h3>
+          <p>Scanners see <b>symptoms</b>. Only a human sees <b class="green">logic</b>: who owns this data? who should be allowed here?</p>
+        </div>
+        <div class="bubble" data-step="9"><span class="who">GLITCH · SMUG</span>And that's why they pay security people. 🤖</div>
+      </div>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE</div>
+  </section>
+
+  <!-- ── 16 · CTF rules ───────────────────────────────────────────────── -->
+  <section data-label="CTF rules" data-speaker-notes="1:10-1:50. 40 minutes. Core set required: V01-V06, V08, V13. Stretch: the rest. Evidence + root cause = points. Rotate the keyboard every 10 minutes.">
+    <h2>Now break it — <span class="grad">the rules</span></h2>
+    <div class="row">
+      <div class="card" data-step="1"><h3>💎 Points</h3><p><span class="chip green">Easy · 5</span> <span class="chip">Medium · 10</span> <span class="chip pink">Hard · 15</span></p><p style="margin-top:14px">Claim it with <b>evidence</b>: the request and the response.</p></div>
+      <div class="card accent" data-step="2" data-tip="Core set: V01 SQLi login, V02 SQLi search, V03 IDOR, V04 admin API, V05 mass assignment, V06 JWT forge, V08 traversal, V13 XSS.">
+        <h3>🎯 Core set — everyone</h3><p><span class="mono cyan">V01–V06 · V08 · V13</span> — the eight that teach the most.</p><p style="margin-top:10px">The other ten are <b>stretch</b> goals for fast teams.</p></div>
+      <div class="card" data-step="3"><h3>🤝 Fair play</h3><p>Full points for <b>every</b> team that finds it with a one-sentence root cause.</p><p style="margin-top:10px"><span class="green">+5</span> for helping another team. Speed is celebrated, not hoarded.</p></div>
+    </div>
+    <p class="lead" style="margin-top:30px" data-step="4">You have hints on the worksheet. Ask questions — I answer with questions. 🧭</p>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE</div>
+  </section>
+
+  <!-- ── 17 · Leaderboard ─────────────────────────────────────────────── -->
+  <section data-label="Leaderboard" data-speaker-notes="Open leaderboard.html on the projector (double-click the file). It saves in the browser and sorts itself. Claim a vuln = evidence + root cause, one sentence each. Update scores as teams report.">
+    <h2>Watch the wall 📺</h2>
+    <div class="split">
+      <div>
+        <div class="card" data-step="1"><h3>🏆 Live CTF leaderboard</h3><p><code class="cyan">leaderboard.html</code> — fullscreen on the projector. It sorts itself and saves automatically.</p></div>
+        <div class="card" data-step="2" style="margin-top:22px"><h3>📣 To claim a vulnerability</h3><p>Call me over with: <b>1.</b> the evidence (request + response) · <b>2.</b> the root cause in one sentence.</p></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:24px; align-items:center;">
+        <div class="bubble" data-step="3"><span class="who">GLITCH · COMMENTATOR</span>Ooh, a scoreboard! I love a scoreboard. Try not to be last… 🫣</div>
+        <span class="chip green" data-step="4">first ⚡ claims get the applause</span>
+      </div>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE</div>
+  </section>
+
+  <!-- ── 18 · Hunt ────────────────────────────────────────────────────── -->
+  <section data-label="Hunt!" data-speaker-notes="Walk the room. Teach with questions: 'What happens if you put a quote there?' 'Is that page hidden, or is the API protected?' Keyboard rotation every 10 minutes.">
+    <h2>Phase B — <span class="grad">go hunt</span></h2>
+    <div class="split">
+      <div>
+        <div class="card" data-step="1"><h3>🧠 Ask better questions</h3><p>Not "where is the bug?" but <b class="green">"what happens if I put a quote in this field?"</b> · <b>"is the page hidden — or the API?"</b></p></div>
+        <div class="card" data-step="2" style="margin-top:22px"><h3>🧰 Tools of the trade</h3><p>Browser DevTools (Network · Storage · Sources) · <code class="cyan">curl</code> · jwt.io · sqlmap · your own two accounts.</p></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:22px;">
+        <div class="card accent" data-step="3"><h3>📸 Evidence = points</h3><p>Write the <b>request</b> you sent and the <b>response</b> you got. A screenshot works. "It looked weird" does not.</p></div>
+        <span class="chip amber" data-step="4" style="align-self:center">⏱ keyboard rotates every 10 min — everyone hacks</span>
+      </div>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE</div>
+  </section>
+
+  <!-- ── 19 · Fix demo: SQLi ──────────────────────────────────────────── -->
+  <section data-label="Fix: SQL injection" data-speaker-notes="1:50-1:55 live micro-demo. Show the diff in the editor (solution/backend/src/server.js is the reference). Keep it 5 minutes: one pattern, parameterize + compare hash in code.">
+    <h2>How a fix <span class="green">actually</span> looks · 1/2</h2>
+    <div class="split">
+      <div class="term diff" data-step="1">
+        <div class="term-bar"><i></i><i></i><i></i><span>before · string built from user input</span></div>
+        <pre>const sql =
+  `SELECT * FROM users
+   WHERE username = '<span class="r">${username}</span>'
+   AND password = '<span class="r">${md5(password)}</span>'`;
+
+<span class="c">// admin'-- → password check vanishes 💀</span></pre>
+      </div>
+      <div class="term diff good" data-step="2">
+        <div class="term-bar"><i></i><i></i><i></i><span>after · values travel separately</span></div>
+        <pre>const user = all(
+  "SELECT * FROM users <span class="p">WHERE username = ?</span>",
+  [username])[0];
+
+const ok = <span class="b">await bcrypt.compare</span>(password,
+  user ? user.password : DUMMY_HASH);</pre>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:26px" data-step="3">Same feature. Same speed. <b class="green">No injection.</b> — that's the whole trick.</p>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE</div>
+  </section>
+
+  <!-- ── 20 · Fix demo: IDOR ──────────────────────────────────────────── -->
+  <section data-label="Fix: IDOR" data-speaker-notes="Second half of the micro-demo. Ownership is a WHERE clause, not a hidden menu. 404 hides existence.">
+    <h2>How a fix <span class="green">actually</span> looks · 2/2</h2>
+    <div class="split">
+      <div class="term diff" data-step="1">
+        <div class="term-bar"><i></i><i></i><i></i><span>before · "any logged-in user can read any order"</span></div>
+        <pre>SELECT * FROM orders
+<span class="r">WHERE id = ?</span>
+
+<span class="c">// alice asks for id=2 → bob's order 😬</span></pre>
+      </div>
+      <div class="term diff good" data-step="2">
+        <div class="term-bar"><i></i><i></i><i></i><span>after · the owner rides in the query</span></div>
+        <pre>SELECT * FROM orders
+<span class="p">WHERE id = ? AND user_id = ?</span>
+      <span class="c">/* req.user.id */</span>
+
+<span class="p">→ 404</span>  <span class="c">// hides that the order exists</span></pre>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:26px" data-step="3">Ownership is a <b class="green">database question</b>, not a UI question. The admin link being hidden in React was never access control.</p>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE</div>
+  </section>
+
+  <!-- ── 21 · Recipes ─────────────────────────────────────────────────── -->
+  <section data-label="Fix recipes" data-speaker-notes="1:55-2:35. Fix a COPY of app/ (my-fix/). Recipes give patterns, never full answers. After 25 minutes, teams may trade a hint token for ONE solution file.">
+    <h2>Patterns, <span class="dim">not</span> answers</h2>
+    <div class="split">
+      <div>
+        <div class="card" data-step="1"><h3>📄 One card per vulnerability class</h3><p><code class="cyan">docs/05-fix-recipes.md</code> — the pattern, the common mistake, and what "closed" means.</p></div>
+        <div class="card" data-step="2" style="margin-top:22px"><h3>🎫 Hint tokens</h3><p>After 25 minutes you may trade one token for <b>one</b> solution file. Choose wisely.</p></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:22px; align-items:center;">
+        <div class="card accent" data-step="3"><h3>✍️ Order of operations</h3><p><b>1.</b> Root cause in one sentence → <b>2.</b> apply the pattern → <b>3.</b> rebuild + restart → <b>4.</b> verify.</p></div>
+        <div class="bubble" data-step="4"><span class="who">GLITCH · TOOLBELT</span>🔧 Work on a copy, <code>my-fix/</code> — you'll want the broken one intact for before/after.</div>
+      </div>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE</div>
+  </section>
+
+  <!-- ── 22 · Re-verify ───────────────────────────────────────────────── -->
+  <section data-label="Prove it" data-speaker-notes="2:35-2:50. The usual traps: forgot npm run build, wrong SRC, forgot to restart. Sanity checks must PASS — a fix that breaks the shop scores zero.">
+    <h2>Rebuild. Restart. <span class="green">Prove.</span></h2>
+    <div class="flow">
+      <div class="move" data-step="1"><b class="mono cyan">npm run build</b><span>if you touched frontend/src — V13–V17 read files</span></div>
+      <span class="arrow" data-step="1">→</span>
+      <div class="move" data-step="2"><b class="mono cyan">restart</b><span>Ctrl+C · npm start</span></div>
+      <span class="arrow" data-step="2">→</span>
+      <div class="move" data-step="3"><b class="mono green">SRC=../my-fix node verify.mjs</b><span>PowerShell: $env:SRC="../my-fix"</span></div>
+    </div>
+    <div class="card accent" data-step="4" style="margin-top:30px; max-width:1100px;">
+      <h3>Sanity checks must all PASS</h3>
+      <p>A fix that breaks login, search or invoices scores <b>zero</b>. The scoreboard watches both halves: <b class="green">security</b> and <b class="cyan">the app still works</b>.</p>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE</div>
+  </section>
+
+  <!-- ── 23 · Score reveal ────────────────────────────────────────────── -->
+  <section data-label="0 → 18" data-speaker-notes="Reveal: before, then after. Applause. Also call out Semgrep 12→0 and Gitleaks 4→0 with the combined configs.">
+    <div style="text-align:center">
+      <p class="kicker">The scoreboard, before and after</p>
+      <h1><span class="red" data-step="1">0/18</span>&nbsp;&nbsp;→&nbsp;&nbsp;<span class="green" data-step="2">18/18</span></h1>
+      <p class="lead" style="margin:10px auto" data-step="3">Semgrep <b class="green">12 → 0</b> · Gitleaks <b class="green">4 → 0</b> · npm audit <b class="green">9 → 0</b> (backend) · and the shop <b class="cyan">still works</b>.</p>
+      <div class="confetti on" data-step="2" aria-hidden="true">
+        <i style="left:8%;  background:#23ff9b; animation-delay:.05s"></i><i style="left:14%; background:#37c8ff; animation-delay:.22s"></i>
+        <i style="left:21%; background:#ff4fa0; animation-delay:.10s"></i><i style="left:28%; background:#ffc857; animation-delay:.34s"></i>
+        <i style="left:35%; background:#23ff9b; animation-delay:.18s"></i><i style="left:42%; background:#37c8ff; animation-delay:.40s"></i>
+        <i style="left:49%; background:#23ff9b; animation-delay:.12s"></i><i style="left:55%; background:#ff4fa0; animation-delay:.28s"></i>
+        <i style="left:62%; background:#37c8ff; animation-delay:.06s"></i><i style="left:69%; background:#23ff9b; animation-delay:.31s"></i>
+        <i style="left:76%; background:#ffc857; animation-delay:.16s"></i><i style="left:83%; background:#ff4fa0; animation-delay:.38s"></i>
+        <i style="left:90%; background:#37c8ff; animation-delay:.09s"></i><i style="left:96%; background:#23ff9b; animation-delay:.25s"></i>
+      </div>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE</div>
+  </section>
+
+  <!-- ── 24 · Still not secure ────────────────────────────────────────── -->
+  <section data-label="Still not secure" data-speaker-notes="2:48. The mature answer: name your residual risks. This is exactly what the PFE jury will respect.">
+    <h2>So… 18/18 means you're <span class="green">safe</span>?</h2>
+    <div class="row" style="margin-top:0">
+      <div class="card" data-step="1"><h3>🧮 Business logic</h3><p>Negative quantities, coupon abuse, refund tricks. Nothing in the 18 covers them.</p></div>
+      <div class="card" data-step="2"><h3>🍪 Session shape</h3><p>Token in <code>localStorage</code> + one XSS bug anywhere = theft. Cookies need CSRF care.</p></div>
+    </div>
+    <div class="row" style="margin-top:24px">
+      <div class="card" data-step="3"><h3>📎 File uploads</h3><p>Type confusion, size bombs, path tricks — a whole class the shop doesn't even have.</p></div>
+      <div class="card" data-step="4"><h3>🚢 Deployment</h3><p>TLS, secrets in CI, backups, monitoring. The 18 tests stop at <code>localhost</code>.</p></div>
+    </div>
+    <p class="lead" style="margin-top:28px" data-step="5"><b class="green">18/18 means: these 18 are closed.</b> Say that sentence in your PFE defense and you sound like a professional.</p>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE</div>
+  </section>
+
+  <!-- ── 25 · Checklist ───────────────────────────────────────────────── -->
+  <section data-label="Take it home" data-speaker-notes="The full checklist is on the worksheet — this is the trailer. Each item = one class of bug you met today.">
+    <h2>Your PFE <span class="grad">security checklist</span></h2>
+    <div class="split">
+      <div>
+        <div class="check on" data-step="1"><span class="box"></span><div><b>Passwords</b><span>bcrypt or argon2 — never MD5, never plain</span></div></div>
+        <div class="check on" data-step="2"><span class="box"></span><div><b>Tokens</b><span>expire in ~1h, long random secrets, algorithm pinned</span></div></div>
+        <div class="check on" data-step="3"><span class="box"></span><div><b>Authorization</b><span>checked on the server, on every endpoint, with two test accounts</span></div></div>
+      </div>
+      <div>
+        <div class="check on" data-step="4"><span class="box"></span><div><b>Input &amp; output</b><span>parameterized SQL · no <code>dangerouslySetInnerHTML</code> with user data</span></div></div>
+        <div class="check on" data-step="5"><span class="box"></span><div><b>Secrets</b><span>environment variables only · <code>.env</code> git-ignored · rotate what leaked</span></div></div>
+        <div class="check on" data-step="6"><span class="box"></span><div><b>Process</b><span><code>npm audit</code> · Gitleaks + Semgrep in CI before every merge</span></div></div>
+      </div>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE</div>
+  </section>
+
+  <!-- ── 26 · Clinic ──────────────────────────────────────────────────── -->
+  <section data-label="Next: PFE clinic" data-speaker-notes="Docs/09-pfe-clinic.md. Calendar invite + a shared repo channel for questions. The homework is deliberately small.">
+    <h2>Next up: the <span class="cyan">PFE clinic</span> · 30 min</h2>
+    <div class="split">
+      <div>
+        <div class="card" data-step="1"><h3>🩺 Bring one endpoint</h3><p>From your own PFE: anything that touches a user id, a role, or a file. We apply the checklist together.</p></div>
+        <div class="card" data-step="2" style="margin-top:22px"><h3>📌 Homework (small, real)</h3><p>Gitleaks + Semgrep in CI on every pull request · <code class="cyan">npm audit</code> weekly · one "Security" paragraph in your report.</p></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:22px; align-items:center;">
+        <div class="card accent" data-step="3" style="width:100%">
+          <h3>Why bother?</h3>
+          <p>Because 45% of AI-written code ships with a flaw — and "the AI wrote it" will not impress your jury. <b class="green">You</b> sign the report.</p>
+        </div>
+        <div class="bubble" data-step="4"><span class="who">GLITCH · PUMPED</span>Bring your scariest endpoint. I'll bring the popcorn. 🍿</div>
+      </div>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE</div>
+  </section>
+
+  <!-- ── 27 · Awards ──────────────────────────────────────────────────── -->
+  <section data-label="Awards" data-speaker-notes="2:50. Fun ceremony: pick winners from the leaderboard + worksheet sentences. Keep it 3 minutes, everyone claps.">
+    <div class="split">
+      <div>
+        <p class="kicker">The ceremony</p>
+        <h2>The prizes 🏆</h2>
+        <div class="card" data-step="1"><h3>🐛 Cutest bug</h3><p>Most creative finding of the day.</p></div>
+        <div class="card" data-step="2" style="margin-top:18px"><h3>✍️ Best root-cause sentence</h3><p>One sentence that would convince a jury.</p></div>
+        <div class="card" data-step="3" style="margin-top:18px"><h3>🧩 Cleanest fix</h3><p>Verified, and the app still works.</p></div>
+        <div class="card accent" data-step="4" style="margin-top:18px"><h3>🤝 Best teammate</h3><p>Helped another team. The +5 with a trophy.</p></div>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:center;">
+        <svg class="pixel" viewBox="0 0 240 240" aria-hidden="true">
+          <ellipse cx="120" cy="212" rx="62" ry="12" fill="rgba(0,0,0,.45)"/>
+          <circle cx="120" cy="96" r="64" fill="none" stroke="rgba(255,200,87,.35)" stroke-width="3" stroke-dasharray="8 12"/>
+          <rect x="62" y="38" width="116" height="84" rx="26" fill="#f5fbff" stroke="#9fd4ff" stroke-width="3"/>
+          <rect x="76" y="54" width="88" height="52" rx="16" fill="#0b1220"/>
+          <path class="eye" d="M94 74 q6 -8 12 0" stroke="#23ff9b" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path class="eye" d="M134 74 q6 -8 12 0" stroke="#23ff9b" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M100 92 q20 18 40 0" stroke="#23ff9b" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <circle cx="84" cy="100" r="6" fill="#ff9fc2" opacity=".85"/>
+          <circle cx="156" cy="100" r="6" fill="#ff9fc2" opacity=".85"/>
+          <rect x="70" y="132" width="100" height="64" rx="22" fill="#16294d" stroke="#37c8ff" stroke-width="3"/>
+          <text x="120" y="172" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="22" fill="#8fe9ff">IEEE</text>
+          <text x="186" y="60" font-size="40" text-anchor="middle">🏆</text>
+          <text x="52" y="66" font-size="30" text-anchor="middle">🎉</text>
+          <rect x="52" y="140" width="18" height="48" rx="9" fill="#f5fbff" stroke="#9fd4ff" stroke-width="3"/>
+          <rect x="170" y="140" width="18" height="48" rx="9" fill="#f5fbff" stroke="#9fd4ff" stroke-width="3"/>
+        </svg>
+      </div>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE</div>
+  </section>
+
+  <!-- ── 28 · Wrap ────────────────────────────────────────────────────── -->
+  <section data-label="Thank you" data-speaker-notes="Photo with Glitch on screen. QR points to the student kit — the URL is a placeholder; regenerate assets/qr-kit.png with make-qr.py before presenting.">
+    <div class="split">
+      <div>
+        <h1>Break it.<br><span class="grad">Fix it.</span> Prove it.</h1>
+        <p class="lead">The kit, the worksheet, the recipes and the clinic doc — all in the student package. Questions any time; the club channel is open.</p>
+        <p style="margin-top:30px"><span class="chip">📚 student-kit.zip</span> <span class="chip green">🗓 PFE clinic in 2 weeks</span> <span class="chip pink">🤖 Glitch approves</span></p>
+        <p class="lead" style="margin-top:26px" data-step="1" data-tip="Regenerate with make-qr.py if your link changes.">Scan for the student kit &amp; worksheet 👇</p>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:center; gap:26px;">
+        <div class="qr" data-step="1"><img src="assets/qr-kit.png" alt="QR code to the student kit"></div>
+        <svg class="pixel sm" viewBox="0 0 240 240" aria-hidden="true">
+          <ellipse cx="120" cy="212" rx="62" ry="12" fill="rgba(0,0,0,.45)"/>
+          <line x1="120" y1="36" x2="120" y2="16" stroke="#7fd8ff" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="120" cy="12" r="8" fill="#23ff9b"/>
+          <rect x="62" y="38" width="116" height="84" rx="26" fill="#f5fbff" stroke="#9fd4ff" stroke-width="3"/>
+          <rect x="76" y="54" width="88" height="52" rx="16" fill="#0b1220"/>
+          <path class="eye" d="M94 76 q6 -10 12 0" stroke="#23ff9b" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path class="eye" d="M134 76 q6 -10 12 0" stroke="#23ff9b" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M100 94 q20 16 40 0" stroke="#23ff9b" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <g class="wave">
+            <rect x="160" y="96" width="18" height="52" rx="9" fill="#f5fbff" stroke="#9fd4ff" stroke-width="3" transform="rotate(24 168 118)"/>
+            <circle cx="186" cy="92" r="12" fill="#f5fbff" stroke="#9fd4ff" stroke-width="3"/>
+          </g>
+          <rect x="70" y="132" width="100" height="64" rx="22" fill="#16294d" stroke="#37c8ff" stroke-width="3"/>
+          <text x="120" y="172" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="22" fill="#8fe9ff">IEEE</text>
+          <rect x="94" y="196" width="22" height="16" rx="7" fill="#0b1220"/>
+          <rect x="124" y="196" width="22" height="16" rx="7" fill="#0b1220"/>
+        </svg>
+      </div>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE</div>
+  </section>
+
+</deck-stage>
+
+<script src="deck-stage.js"></script>
+<script src="deck-enhance.js"></script>
+<script src="narration-script.js"></script>
+<!-- <script src="narration-audio.js"></script> -->
+<script src="deck-narration.js"></script>
+<script src="deck-export.js"></script>
+
+<!-- Engine-load watchdog (keep — it auto-clears when the engine loads) -->
+<script>
+(function () {
+  if (window.__deckWatchdog) return; window.__deckWatchdog = 1;
+  function defined() { return !!(window.customElements && customElements.get && customElements.get("deck-stage")); }
+  var box = null;
+  function clear() { if (box && box.parentNode) box.parentNode.removeChild(box); box = null; }
+  if (window.customElements && customElements.whenDefined) {
+    try { customElements.whenDefined("deck-stage").then(clear); } catch (e) {}
+  }
+  setTimeout(function () {
+    if (defined() || box) return;
+    box = document.createElement("div");
+    box.setAttribute("style", "position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:8vw;background:#070b14;color:#e8f0ff;font:500 16px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-align:center;");
+    var inner = document.createElement("div");
+    inner.style.maxWidth = "34em";
+    var h = document.createElement("div");
+    h.style.cssText = "font-size:22px;font-weight:700;margin-bottom:.55em;";
+    h.textContent = "Deck engine didn't load";
+    var p = document.createElement("div");
+    p.style.opacity = ".82";
+    p.textContent = "You're viewing this deck as a lone file without its companion scripts. Open ieee-w1-deck.standalone.html instead, or ask your agent to publish this deck.";
+    inner.appendChild(h); inner.appendChild(p); box.appendChild(inner);
+    (document.body || document.documentElement).appendChild(box);
+  }, 2200);
+})();
+</script>
+
+</body>
+</html>
