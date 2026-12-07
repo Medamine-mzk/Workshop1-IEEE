@@ -420,10 +420,11 @@ password: <span class="c">anything at all</span></pre>
   </section>
 
   <!-- ── 10 · Demo 2: SQLi via search ──────────────────────────────────── -->
-  <section data-label="Demo 2 · search box" data-speaker-notes="0:28-0:34 · TEACHER DEMO 2 · DO NOW on screen. Search box: ' OR 1=1-- → Search. Every product returns; the OR hijacked the query. Works from the PUBLIC search box, no login needed.">
+  <section data-label="Demo 2 · search box" data-speaker-notes="0:28-0:34 · TEACHER DEMO 2 · DO NOW on screen. Search box: ' OR 1=1-- → Search. Every product returns; the OR hijacked the query. Works from the PUBLIC search box, no login needed. On the internet copy, Render's edge protection blocks the 1=1 pattern (Blocked page = a real WAF moment: it stopped the symptom pattern); the sibling payload ' OR '1'='1 walks straight past it — teach that.">
     <span class="tchip">⏱ 0:28-0:34</span>
     <span class="chip pink" style="align-self:flex-start">🎬 TEACHER DEMO 2 · live</span>
     <span class="chip amber" style="align-self:flex-start; margin-top:12px">▶ DO NOW: search box → <b>' OR 1=1--</b> → Search</span>
+    <span class="chip green" style="align-self:flex-start; margin-top:12px">📱 sandbox: the platform WAF blocks this payload → use <b>' OR '1'='1</b></span>
     <h2 style="margin-top:22px">The search box talks to the database</h2>
     <div class="split">
       <div>

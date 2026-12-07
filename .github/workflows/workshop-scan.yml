@@ -12,6 +12,10 @@ on:
 jobs:
   scan:
     runs-on: ubuntu-latest
+    env:
+      # the live CampusShop sandbox (deleted after the talk). Override in repo
+      # Variables (SANDBOX_URL) if the URL ever changes.
+      SANDBOX_URL: ${{ vars.SANDBOX_URL || 'https://campusshop-sandbox.onrender.com' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -44,10 +48,8 @@ jobs:
             2>&1 | tee semgrep-log.txt | tail -40 || true
 
       # ---------- 4. ZAP baseline scan against the LIVE sandbox ----------
-      # Skipped until the repo variable SANDBOX_URL is set
-      # (Settings → Secrets and variables → Actions → Variables → SANDBOX_URL).
       - name: ZAP baseline scan (live sandbox)
-        if: ${{ vars.SANDBOX_URL != '' }}
+        if: ${{ env.SANDBOX_URL != '' }}
         run: |
           docker pull ghcr.io/zaproxy/zaproxy:stable
           docker run --rm -v "$PWD:/zap/wrk" ghcr.io/zaproxy/zaproxy:stable \
@@ -80,12 +82,12 @@ jobs:
             grep -E "(scm|SEVERITY|MATCH)" semgrep-log.txt 2>/dev/null | head -25 || echo "(no findings shown)"
             echo '```'
             if [ -f zap-log.txt ]; then
-              echo "### ZAP baseline · live sandbox (${{ vars.SANDBOX_URL }})"
+              echo "### ZAP baseline · live sandbox ($SANDBOX_URL)"
               echo '```'
               tail -40 zap-log.txt
               echo '```'
             else
               echo "### ZAP baseline"
-              echo "skipped: set the repo variable SANDBOX_URL to scan the live sandbox."
+              echo "skipped: no SANDBOX_URL."
             fi
           } >> "$GITHUB_STEP_SUMMARY"

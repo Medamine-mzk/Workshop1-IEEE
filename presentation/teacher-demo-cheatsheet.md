@@ -15,8 +15,7 @@ Rehearse once end-to-end with a stopwatch; the deck's speaker notes carry the ti
 
 The sandbox is a Render.com copy of this app, deployed **only for the workshop window**:
 
-- Deploy: render.com → **New → Blueprint** → pick this repo → Apply (`render.yaml` does the rest, ~5 min first build).
-- URL: print it on the whiteboard, never on slides. **Delete the service after the talk.**
+- Sandbox URL: **https://campusshop-sandbox.onrender.com** (teacher only; print it on the whiteboard during the talk, never on slides). **Delete the service after the talk.**
 - Wake it before you start: open the URL once (free tier sleeps after ~15 min idle; first load ~40 s). Keep it awake with any traffic — the phones-out beats usually do it, or a free cron-job.org ping every 5 min.
 - Students may repeat **Demo 1 (SQLi login)** and **Demo 3 (IDOR)** on their own phones; in **Demo 5** every phone in the room pops the alert. Demo 4 works browser-only via jwt.io (Method A above).
 - Vandalism is a non-issue: the SQLite database **re-seeds itself on every boot** — restart the service and the sandbox is clean again. The app also carries a fixed "SANDBOX · fake data" banner and `noindex`.
@@ -34,6 +33,7 @@ The sandbox is a Render.com copy of this app, deployed **only for the workshop w
 
 - In the public search box type: **`' OR 1=1--`** → all products return.
 - Point out: no login required; the quote changed the query, `--` deleted the rest.
+- **On the sandbox only:** Render's edge protection blocks the `1=1` pattern (a real WAF "Blocked" page — great teaching moment: it blocked the symptom pattern). Type **`' OR '1'='1`** instead: the sibling payload walks straight past it. Same attack, no filter stops it.
 
 ## Demo 3 · 0:35 — IDOR, two users (UI, 60 s)
 
