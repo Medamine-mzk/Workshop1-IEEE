@@ -150,6 +150,7 @@
   .split > * { flex: 1; }
   .qr { background: #fff; border-radius: 18px; padding: 16px; width: 240px; height: 240px; display: grid; place-items: center; }
   .qr img { width: 208px; height: 208px; image-rendering: pixelated; }
+  .qr-mini { width: 150px; height: 150px; background: #fff; border-radius: 12px; padding: 12px; box-sizing: border-box; }
   .qr-pending { width: 240px; height: 240px; padding: 18px; box-sizing: border-box;
                 display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
                 border: 2px dashed rgba(55,200,255,.55); border-radius: 18px;
@@ -238,18 +239,22 @@
   </section>
 
   <!-- ── 3 · Today, in one picture ────────────────────────────────────── -->
-  <section data-label="Today's plan" data-speaker-notes="0:07-0:08. The whole session in one picture: walk the five acts fast, no questions yet. If running late, this slide shrinks to 20 seconds. Act 5 is the hook: it is about THEIR app.">
+  <section data-label="Today's plan" data-speaker-notes="0:07-0:08. The whole session in one picture: walk the five acts fast, no questions yet. Each card says what happens AND what the students do. If running late, this slide shrinks to 20 seconds. Act 5 is the hook: it is about THEIR app.">
     <span class="tchip">⏱ 0:07-0:08</span>
     <p class="kicker">Today, in one picture</p>
     <h2>Five acts. <span class="grad">One little shop.</span></h2>
     <div class="row" style="margin-top:6px">
-      <div class="card"><h3><span class="mono cyan">ACT 1</span> · 🎬 watch me break it</h3><p>Five live demos on CampusShop. No password, no mercy.</p></div>
-      <div class="card"><h3><span class="mono cyan">ACT 2</span> · 📊 why it matters</h3><p>Three verified numbers, two true stories. Not "somewhere else".</p></div>
-      <div class="card"><h3><span class="mono cyan">ACT 3</span> · ☕ your turn</h3><p>A 3-minute research mission on your phone, then a 5-minute break.</p></div>
+      <div class="card"><h3><span class="mono cyan">ACT 1</span> · 🎬 the break-in</h3><p>I hack my own shop live: admin with no password, someone else's order, a forged token, a key in plain sight. <b class="green">You:</b> predict out loud before each reveal.</p></div>
+      <div class="card"><h3><span class="mono cyan">ACT 2</span> · 📊 the wake-up</h3><p>Three verified numbers, two true stories (Equifax, Uber, Tunisia). <b class="green">You:</b> listen — hacked apps are not "somewhere else".</p></div>
+      <div class="card"><h3><span class="mono cyan">ACT 3</span> · ☕ your turn</h3><p>A 3-minute research mission, then <b>your phone becomes the attacker</b> in demos 3 and 5. <b class="green">You:</b> phones out.</p></div>
     </div>
     <div class="row" style="margin-top:24px">
-      <div class="card"><h3><span class="mono cyan">ACT 4</span> · 🤖 machines try</h3><p>Four automatic scanners attack the same app… and miss the worst bugs.</p></div>
-      <div class="card accent" style="flex:1.4"><h3><span class="mono cyan">ACT 5</span> · 🧑‍💻 the human job</h3><p>Four habits, one real fix, proof it works, plus a checklist for <b class="green">your</b> app. Stay for this one.</p></div>
+      <div class="card"><h3><span class="mono cyan">ACT 4</span> · 🤖 the toolbox</h3><p>Eight real tools (nmap, gobuster, sqlmap, ZAP…) fired live and online. <b class="green">You:</b> watch what they catch… and what they miss.</p></div>
+      <div class="card accent" style="flex:1.4"><h3><span class="mono cyan">ACT 5</span> · 🧑‍💻 the human job</h3><p>The four habits, a real fix, proof it is closed, and a checklist for <b class="green">your</b> app. <b class="green">You:</b> take everything home.</p></div>
+    </div>
+    <div style="display:flex; align-items:center; justify-content:center; gap:16px; margin-top:20px">
+      <img class="qr-mini" src="assets/qr-repo.png" alt="QR to the workshop hub on GitHub">
+      <p class="mono dim" style="font-size:21px; margin:0">scan = today's hub: the app, the tools, the docs</p>
     </div>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
   </section>
@@ -328,6 +333,10 @@ password: <span class="c">anything at all</span></pre>
 
 <span class="c">// everything after -- is a comment →</span>
 <span class="p">→ password check: GONE. Admin session. 💀</span></pre>
+        </div>
+        <div style="display:flex; align-items:center; gap:14px; margin-top:20px">
+          <img class="qr-mini" src="assets/qr-sandbox.png" alt="QR: open the CampusShop sandbox on your phone">
+          <p class="mono dim" style="font-size:21px; margin:0">scan = the sandbox<br>on YOUR phone</p>
         </div>
       </div>
       <div style="display:flex; flex-direction:column; gap:22px; justify-content:center;">
@@ -518,6 +527,10 @@ WHERE name LIKE '%<span class="r">' OR 1=1--</span>%'
           <div class="term-bar"><i></i><i></i><i></i><span>the response</span></div>
           <pre><span class="r">→ 200 OK · Bob's home address
     · card ending 1881</span></pre>
+        </div>
+        <div style="display:flex; align-items:center; gap:14px; margin-top:20px">
+          <img class="qr-mini" src="assets/qr-sandbox.png" alt="QR: open the CampusShop sandbox on your phone">
+          <p class="mono dim" style="font-size:21px; margin:0">scan = the sandbox<br>on YOUR phone</p>
         </div>
       </div>
       <div style="display:flex; flex-direction:column; gap:22px; justify-content:center;">
@@ -749,6 +762,10 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
           <div class="term-bar"><i></i><i></i><i></i><span>every visitor who opens that product…</span></div>
           <pre><span class="p">→ their browser executes MY code
 → their login token: mine. 🍪</span></pre>
+        </div>
+        <div style="display:flex; align-items:center; gap:14px; margin-top:20px">
+          <img class="qr-mini" src="assets/qr-sandbox.png" alt="QR: open the CampusShop sandbox on your phone">
+          <p class="mono dim" style="font-size:21px; margin:0">scan = the sandbox<br>on YOUR phone</p>
         </div>
       </div>
       <div style="display:flex; flex-direction:column; gap:22px; justify-content:center;">
@@ -1005,7 +1022,7 @@ after:   <span class="p">18/18</span> <span class="c">· app still works</span>
   </section>
 
   <!-- ── 33 · Closing ─────────────────────────────────────────────────── -->
-  <section data-label="Thank you" data-speaker-notes="1:49-1:53. Clinic invite (docs/09): bring any app you're building (PFE, Horizon-UP pitch, club project) and we apply the checklist together. QR slot = placeholder until the real student-kit link exists; then run python presentation/make-qr.py <link> and swap the qr-pending box back to the QR image. Photo with Glitch on screen.">
+  <section data-label="Thank you" data-speaker-notes="1:49-1:53. Clinic invite (docs/09): bring any app you're building (PFE, Horizon-UP pitch, club project) and we apply the checklist together. QR = the student kit on GitHub (the repo). Regenerate all deck QRs with python presentation/make-qrs.py. Photo with Glitch on screen.">
     <span class="tchip">⏱ 1:49-1:53</span>
     <div class="split">
       <div>
@@ -1018,12 +1035,8 @@ after:   <span class="p">18/18</span> <span class="c">· app still works</span>
         </div>
       </div>
       <div style="display:flex; flex-direction:column; align-items:center; gap:24px;">
-        <div class="qr-pending" data-step="2" role="note" aria-label="Student resource link to be added">
-          <span class="qr-mark" aria-hidden="true">↗</span>
-          <strong>RESOURCE LINK<br>COMING SOON</strong>
-          <small>Student kit + sources</small>
-        </div>
-        <p class="mono dim" style="font-size:23px; margin:0">The working link will be shared after the session.</p>
+        <div class="qr" data-step="2"><img src="assets/qr-repo.png" alt="QR to the student kit (GitHub repo)"></div>
+        <p class="mono dim" style="font-size:23px; margin:0">scan = student kit + sources</p>
       </div>
     </div>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>

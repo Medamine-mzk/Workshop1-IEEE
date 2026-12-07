@@ -20,6 +20,7 @@ The sandbox is a Render.com copy of this app, deployed **only for the workshop w
 - Students may repeat **Demo 1 (SQLi login)** and **Demo 3 (IDOR)** on their own phones; in **Demo 5** every phone in the room pops the alert. Demo 4 works browser-only via jwt.io (Method A above).
 - Vandalism is a non-issue: the SQLite database **re-seeds itself on every boot** — restart the service and the sandbox is clean again. The app also carries a fixed "SANDBOX · fake data" banner and `noindex`.
 - **Fallback:** if the venue Wi-Fi dies → Plan A, `npm start` on localhost:3001. The deck and every DO NOW chip work identically in both modes.
+- **QR codes:** the deck shows the sandbox QR on demos 1/3/5 — safe to project only because the sandbox is fake-data, self-healing and deleted after the talk. All deck QRs regenerate with `python presentation\make-qrs.py`.
 
 ## Toolbox (the tools the students learn)
 
