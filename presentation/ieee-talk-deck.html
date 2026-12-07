@@ -288,28 +288,29 @@
 
   <!-- ── 5 · Theory: when text becomes code ──────────────────────────── -->
   <!-- ── 6 · Demo 1: admin login ──────────────────────────────────────── -->
-  <section data-label="Theory 1 · text becomes code" data-speaker-notes="0:10-0:11. The one idea behind demos 1 and 2: the app glues user text into a SQL string, so text becomes code. Click through the diagram: input, glue, the quote that wins. Hover any part for a slower explanation.">
+  <section data-label="Theory 1 · text becomes code" data-speaker-notes="0:10-0:11. Bridge first (the green question), then the diagram: input, glue, the quote that wins. Hover any part for a slower explanation. The one idea behind demos 1 and 2: the app glues user text into a SQL string, so text becomes code.">
     <span class="tchip">⏱ 0:10-0:11</span>
-    <p class="kicker">Theory · 60 seconds</p>
+    <p class="kicker">PART 1 starts here</p>
     <h2>When <span class="red">text</span> becomes <span class="red">code</span></h2>
+    <p class="lead" style="margin-top:2px; font-size:34px" data-step="1">One question before the code: what does the app <b>do</b> with what you type?</p>
     <div class="diagram">
       <svg viewBox="0 0 1560 380" role="img" aria-label="Diagram: typed text is glued into an SQL query; one quote plus two dashes comment out the password check">
         <defs>
           <marker id="t1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ffc857"/></marker>
         </defs>
-        <g data-step="1" data-tip="Whatever the user types arrives as plain TEXT. The app cannot know yet that it will be dangerous.">
+        <g data-step="2" data-tip="Whatever the user types arrives as plain TEXT. The app cannot know yet that it will be dangerous.">
           <rect x="30" y="70" width="500" height="210" rx="18" fill="#0e1626" stroke="#2a3c5e" stroke-width="2"/>
           <text x="60" y="112" font-family="JetBrains Mono, monospace" font-size="21" fill="#8aa0bf" letter-spacing="2">WHAT THE USER TYPES</text>
           <text x="60" y="165" font-family="JetBrains Mono, monospace" font-size="30" fill="#e8f0ff">username: <tspan fill="#ff5c6c" font-weight="800">admin'--</tspan></text>
           <text x="60" y="215" font-family="JetBrains Mono, monospace" font-size="30" fill="#e8f0ff">password: <tspan fill="#8aa0bf">any password</tspan></text>
           <text x="60" y="258" font-family="Space Grotesk, sans-serif" font-size="21" fill="#8aa0bf">normal text: letters, quotes, dashes.</text>
         </g>
-        <g data-step="2" data-tip="The app GLUES that text into one SQL string. The user's words land inside the code.">
+        <g data-step="3" data-tip="The app GLUES that text into one SQL string. The user's words land inside the code.">
           <path d="M 550 175 L 660 175" stroke="#ffc857" stroke-width="5" marker-end="url(#t1a)"/>
           <text x="605" y="138" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="24" fill="#ffc857">glued</text>
           <text x="605" y="166" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="24" fill="#ffc857">as ONE text</text>
         </g>
-        <g data-step="3" data-tip="The single quote closes the string early. The two dashes comment out the rest: the password check is ignored.">
+        <g data-step="4" data-tip="The single quote closes the string early. The two dashes comment out the rest: the password check is ignored.">
           <rect x="690" y="46" width="840" height="238" rx="18" fill="#0e1626" stroke="#2a3c5e" stroke-width="2"/>
           <text x="720" y="88" font-family="JetBrains Mono, monospace" font-size="21" fill="#8aa0bf" letter-spacing="2">WHAT THE DATABASE RECEIVES</text>
           <text x="720" y="140" font-family="JetBrains Mono, monospace" font-size="30" fill="#cfe3ff">SELECT * FROM users WHERE username = '</text>
@@ -317,14 +318,14 @@
           <line x1="915" y1="181" x2="1300" y2="181" stroke="#ff5c6c" stroke-width="4" stroke-linecap="round"/>
           <text x="720" y="252" font-family="Space Grotesk, sans-serif" font-size="23" fill="#ff5c6c">everything after -- is a comment: the database ignores it</text>
         </g>
-        <g data-step="4" data-tip="Text became code: the query now does what the user wrote.">
+        <g data-step="5" data-tip="Text became code: the query now does what the user wrote.">
           <rect x="905" y="312" width="500" height="56" rx="14" fill="#0b111f" stroke="#23ff9b" stroke-width="2"/>
           <text x="1155" y="349" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800" fill="#23ff9b">→ the query obeys the user</text>
         </g>
       </svg>
     </div>
-    <div class="bubble" style="align-self:center; margin-top:16px" data-step="4" data-voice="Look! The password check did not break. It became a comment. Text became code."><span class="who">GLITCH · POINTING AT THE SCREEN</span>Look: the password check did not <b>break</b>. It became a <b>comment</b>. Text became <b>code</b>.</div>
-    <span class="chip amber" data-step="4" style="align-self:center">next: I break the login, live →</span>
+    <div class="bubble" style="align-self:center; margin-top:16px" data-step="5" data-voice="Look! The password check did not break. It became a comment. Text became code."><span class="who">GLITCH · POINTING AT THE SCREEN</span>Look: the password check did not <b>break</b>. It became a <b>comment</b>. Text became <b>code</b>.</div>
+    <span class="chip amber" data-step="5" style="align-self:center">next: I break the login, live →</span>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
   </section>
 

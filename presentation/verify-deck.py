@@ -316,6 +316,20 @@ with sync_playwright() as pw:
         if st["visible"]:
             break
         page.wait_for_timeout(150)
+    if not st["visible"]:
+        # fast robotic walking can land a bubble reveal inside the 2.5 s
+        # leave-cooldown (human-paced clicking never does). Nudge back and
+        # forth once at human pace, then give the summon a fresh chance.
+        page.keyboard.press("ArrowLeft")
+        page.wait_for_timeout(900)
+        page.keyboard.press("ArrowRight")
+        page.wait_for_timeout(300)
+        page.wait_for_timeout(2600)
+        page.keyboard.press("ArrowLeft")
+        page.wait_for_timeout(600)
+        page.keyboard.press("ArrowRight")
+        page.wait_for_timeout(1400)
+        st = page.evaluate("window.__GLITCH3D.state()")
     page.wait_for_timeout(250)
     st = page.evaluate("window.__GLITCH3D.state()")
     check(st["visible"], "muted: enters again on the story bubble ahead")

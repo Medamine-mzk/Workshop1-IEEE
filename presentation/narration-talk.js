@@ -20,7 +20,7 @@ window.__NARRATION = {
     /* 02 Poll          */ { lines: ["", "", "", "", "It works... and it's safe... are two different sentences. Today is about the second one."] },
     /* 03 Today's plan  */ { lines: [""] },
     /* 04 Rules         */ { lines: ["", "Teacher, may I? Here is the serious part: today, only I hack... and only my own laptop. Never try this on systems you don't own.", "", ""] },
-    /* 05 Theory 1      */ { lines: ["", "", "", "", "Look! The password check did not break. It became a comment. Text became code."] },
+    /* 05 Theory 1      */ { lines: ["", "", "", "", "", "Look! The password check did not break. It became a comment. Text became code."] },
     /* 06 Demo 1        */ { lines: ["", "", "", "Wait, teacher... One quote. The password check just disappeared... And no, your project is not different."] },
     /* 07 Numbers       */ { lines: ["", "", ""] },
     /* 08 AI check      */ { lines: ["", "", "", "", "", "Fine, I'll say it myself: I am an A.I... and in one benchmark, roughly forty-five percent of A.I. code had a flaw... So check my work. Always.", ""] },
