@@ -164,6 +164,8 @@
   .qr-pending small { font-size: 16px; line-height: 1.3; color: var(--dim); }
   table.mini { border-collapse: collapse; width: 100%; }
   table.mini td { border-bottom: 1px solid var(--line); padding: 15px 12px; font-size: 32px; }
+  table.mini.big td { font-size: 36px; }
+  table.mini.big td.src { font-size: 25px; }
   table.mini td.src { font-family: "JetBrains Mono", monospace; font-size: 23px; color: var(--faint); }
   .ok { color: var(--green); font-weight: 700; }
 
@@ -389,14 +391,14 @@ password: <span class="c">anything at all</span></pre>
   <section data-label="Can you trust AI?" data-speaker-notes="0:21-0:24. This talk and its kit were produced with an AI assistant, and every claim was checked against the primary source before today. Ask: what would change your mind? Full table: docs/08-ai-claim-check.md.">
     <span class="tchip">⏱ 0:21-0:24</span>
     <h2>This talk was written by <span class="pink">AI</span>. Believe it?</h2>
-    <table class="mini">
+    <table class="mini big">
       <tr data-step="1"><td>OWASP Top 10:2025 (released, top five as quoted)</td><td class="src">top10.owasp.org/2025</td><td class="ok">✓ checked</td></tr>
       <tr data-step="2"><td>DBIR 2026: exploitation is the #1 way in (≈3 in 10 breaches)</td><td class="src">verizon.com/business/resources/reports/dbir</td><td class="ok">✓ checked</td></tr>
       <tr data-step="3"><td>IBM 2026: $4.99M average breach cost</td><td class="src">ibm.com/reports/data-breach</td><td class="ok">✓ checked</td></tr>
       <tr data-step="4"><td>Veracode benchmark: 45% of AI-written samples fail · XSS 86%</td><td class="src">veracode.com/blog/genai-code-security-report</td><td class="ok">✓ checked</td></tr>
     </table>
     <div class="bubble" style="margin-top:26px" data-step="5" data-voice="Fine, I'll say it myself: I am an A.I... and in one benchmark, roughly forty-five percent of A.I. code had a flaw... So check my work. Always."><span class="who">GLITCH · HONEST</span>I'm an AI, and in one benchmark, 45% of AI-written code had a flaw. So check my work. <b>Always.</b></div>
-    <p class="lead" style="margin-top:24px" data-step="6">Verify, don't absorb.<br>Same rule for AI answers, scanner output, and <b class="green">"I fixed it"</b>:<br>proof, or it didn't happen.</p>
+    <p class="lead" style="margin-top:24px" data-step="6">Don't just believe. Check.<br>AI answers, scanner results, "I fixed it": everything needs <b class="green">proof, or it didn't happen</b>.</p>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
   </section>
 
@@ -477,15 +479,16 @@ WHERE name LIKE '%<span class="r">' OR 1=1--</span>%'
   <!-- ── 12 · Demo 3: IDOR ─────────────────────────────────────────────── -->
   <section data-label="Theory 2 · who may see what" data-speaker-notes="0:34-0:35. The one idea behind demo 3: two different questions. Authentication: who are you? Authorization: what may you open? The server answered the first and skipped the second. Click through, hover for details.">
     <span class="tchip">⏱ 0:34-0:35</span>
-    <p class="kicker">Theory · 60 seconds</p>
+    <p class="kicker">PART 1 continues</p>
     <h2>Two <span class="cyan">different questions</span> per request</h2>
+    <p class="lead" style="margin-top:2px; font-size:34px" data-step="1">One question first: when you open a page, who <b>decides</b> what you may see?</p>
     <div class="diagram">
       <svg viewBox="0 0 1560 380" role="img" aria-label="Diagram: alice sends GET /orders/2; the server checks who she is but never asks whether she may open order 2; Bob's data returns">
         <defs>
           <marker id="t2c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#37c8ff"/></marker>
           <marker id="t2r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ff5c6c"/></marker>
         </defs>
-        <g data-step="1" data-tip="Alice is a normal customer. She logs in, opens her orders, and edits ONE number in the URL.">
+        <g data-step="2" data-tip="Alice is a normal customer. She logs in, opens her orders, and edits ONE number in the URL.">
           <circle cx="150" cy="150" r="56" fill="#16294d" stroke="#37c8ff" stroke-width="3"/>
           <text x="150" y="168" text-anchor="middle" font-size="52">👩</text>
           <text x="150" y="248" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="23" fill="#8aa0bf">alice · a customer</text>
@@ -494,7 +497,7 @@ WHERE name LIKE '%<span class="r">' OR 1=1--</span>%'
           <path d="M 570 150 L 655 150" stroke="#37c8ff" stroke-width="5" marker-end="url(#t2c)"/>
           <text x="612" y="120" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="22" fill="#8aa0bf">one normal click</text>
         </g>
-        <g data-step="2" data-tip="Question 1: authentication. Who are you? The server answers correctly: you are alice.">
+        <g data-step="3" data-tip="Question 1: authentication. Who are you? The server answers correctly: you are alice.">
           <rect x="670" y="40" width="500" height="280" rx="18" fill="#0e1626" stroke="#2a3c5e" stroke-width="2"/>
           <text x="700" y="78" font-family="JetBrains Mono, monospace" font-size="21" fill="#8aa0bf" letter-spacing="2">THE SERVER, FOR EVERY REQUEST</text>
           <circle cx="742" cy="130" r="21" fill="none" stroke="#23ff9b" stroke-width="3"/>
@@ -502,12 +505,12 @@ WHERE name LIKE '%<span class="r">' OR 1=1--</span>%'
           <text x="785" y="124" font-family="Space Grotesk, sans-serif" font-size="24" fill="#cfe3ff">authentication · who are you?</text>
           <text x="785" y="156" font-family="JetBrains Mono, monospace" font-size="25" fill="#23ff9b" font-weight="700">→ alice, logged in ✓</text>
         </g>
-        <g data-step="3" data-tip="Question 2: authorization. What may this user open? The server never asks. This missing gate is the whole bug.">
+        <g data-step="4" data-tip="Question 2: authorization. What may this user open? The server never asks. This missing gate is the whole bug.">
           <rect x="700" y="190" width="460" height="108" rx="12" fill="none" stroke="#ff5c6c" stroke-width="3" stroke-dasharray="9 7"/>
           <text x="718" y="230" font-family="Space Grotesk, sans-serif" font-size="22" fill="#cfe3ff">authorization · may she open order 2?</text>
           <text x="722" y="268" font-family="JetBrains Mono, monospace" font-size="27" font-weight="800" fill="#ff5c6c">✗ never asked</text>
         </g>
-        <g data-step="4" data-tip="Because the second gate is missing, the server hands over order 2: Bob's address and card.">
+        <g data-step="5" data-tip="Because the second gate is missing, the server hands over order 2: Bob's address and card.">
           <path d="M 1180 150 L 1270 150" stroke="#ff5c6c" stroke-width="5" marker-end="url(#t2r)"/>
           <text x="1225" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="24" fill="#ff5c6c">200 OK</text>
           <rect x="1285" y="60" width="250" height="180" rx="18" fill="#0e1626" stroke="#ff5c6c" stroke-width="2"/>
@@ -518,8 +521,8 @@ WHERE name LIKE '%<span class="r">' OR 1=1--</span>%'
         </g>
       </svg>
     </div>
-    <div class="bubble" style="align-self:center; margin-top:16px" data-step="4" data-voice="The server knew WHO she was... It never asked WHAT she may open."><span class="who">GLITCH · ONE FINGER UP</span>The server knew <b>who</b> she was. It never asked <b>what</b> she may open.</div>
-    <span class="chip amber" data-step="4" style="align-self:center">next: watch alice read Bob's order, live →</span>
+    <div class="bubble" style="align-self:center; margin-top:16px" data-step="5" data-voice="The server knew WHO she was... It never asked WHAT she may open."><span class="who">GLITCH · ONE FINGER UP</span>The server knew <b>who</b> she was. It never asked <b>what</b> she may open.</div>
+    <span class="chip amber" data-step="5" style="align-self:center">next: watch alice read Bob's order, live →</span>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
   </section>
 
@@ -642,14 +645,15 @@ WHERE name LIKE '%<span class="r">' OR 1=1--</span>%'
   <!-- ── 19 · Demo 4: weak JWT ────────────────────────────────────────── -->
   <section data-label="Theory 3 · who holds the stamp" data-speaker-notes="0:56-0:57. The one idea behind demo 4: a token is three readable parts, and the signature is only trust because it is stamped with a server secret. Weak secret means anyone can stamp. Click through, hover for details.">
     <span class="tchip">⏱ 0:56-0:57</span>
-    <p class="kicker">Theory · 60 seconds</p>
+    <p class="kicker">PART 1 continues</p>
     <h2>The login card is a <span class="cyan">JWT</span></h2>
+    <p class="lead" style="margin-top:2px; font-size:34px" data-step="1">One question first: after you log in, how does the app <b>remember</b> it's you?</p>
     <div class="diagram">
       <svg viewBox="0 0 1560 380" role="img" aria-label="Diagram: a JWT has three readable parts; the server signs part 3 with its secret; a weak secret means anyone can stamp role admin">
         <defs>
           <marker id="t3r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ff5c6c"/></marker>
         </defs>
-        <g data-step="1" data-tip="One JWT = three text parts. All are readable; only part 3 carries trust.">
+        <g data-step="2" data-tip="One JWT = three text parts. All are readable; only part 3 carries trust.">
           <rect x="60" y="60" width="400" height="120" rx="16" fill="#0e1626" stroke="#2a3c5e" stroke-width="2"/>
           <text x="260" y="105" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="27" fill="#37c8ff">eyJhbGci…</text>
           <text x="260" y="150" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" fill="#8aa0bf" letter-spacing="3">HEADER</text>
@@ -662,10 +666,10 @@ WHERE name LIKE '%<span class="r">' OR 1=1--</span>%'
           <text x="1260" y="105" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="27" fill="#23ff9b">SflKxwRJS…</text>
           <text x="1260" y="150" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" fill="#8aa0bf" letter-spacing="3">SIGNATURE</text>
         </g>
-        <g data-step="2" data-tip="The server computes part 3 with a SECRET only it knows. That stamp is the only reason to believe the payload.">
+        <g data-step="3" data-tip="The server computes part 3 with a SECRET only it knows. That stamp is the only reason to believe the payload.">
           <text x="780" y="238" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="27" fill="#ffc857">part 3 = the stamp: the server signs it with a SECRET 🔒</text>
         </g>
-        <g data-step="3" data-tip="secret123 is easy to guess. Anyone can compute the same stamp and sign their own admin card.">
+        <g data-step="4" data-tip="secret123 is easy to guess. Anyone can compute the same stamp and sign their own admin card.">
           <rect x="150" y="285" width="480" height="64" rx="12" fill="#0b111f" stroke="#ff5c6c" stroke-width="2"/>
           <text x="390" y="326" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="28" fill="#ff5c6c">server's secret: <tspan font-weight="800">secret123</tspan></text>
           <path d="M 655 317 L 750 317" stroke="#ff5c6c" stroke-width="5" marker-end="url(#t3r)"/>
@@ -674,8 +678,8 @@ WHERE name LIKE '%<span class="r">' OR 1=1--</span>%'
         </g>
       </svg>
     </div>
-    <div class="bubble" style="align-self:center; margin-top:16px" data-step="4" data-voice="This card is a JWT. The stamp is safe only if the secret is hard to guess. And secret123 is not."><span class="who">GLITCH · DEADPAN</span>This card is a <b>JWT</b>. The stamp is safe only if the secret is hard to guess. <code class="mono">secret123</code> is not.</div>
-    <span class="chip amber" data-step="4" style="align-self:center">next: I forge one, live →</span>
+    <div class="bubble" style="align-self:center; margin-top:16px" data-step="5" data-voice="This card is a JWT. The stamp is safe only if the secret is hard to guess. And secret123 is not."><span class="who">GLITCH · DEADPAN</span>This card is a <b>JWT</b>. The stamp is safe only if the secret is hard to guess. <code class="mono">secret123</code> is not.</div>
+    <span class="chip amber" data-step="5" style="align-self:center">next: I forge one, live →</span>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
   </section>
 
@@ -714,21 +718,22 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
   <!-- ── 21 · Demo 5: XSS ─────────────────────────────────────────────── -->
   <section data-label="Theory 4 · the browser runs it" data-speaker-notes="1:02-1:03. The one idea behind demo 5: text that looks harmless gets served to other visitors, and their browser runs it as code. Stored means one post, every future visitor. Click through, hover for details.">
     <span class="tchip">⏱ 1:02-1:03</span>
-    <p class="kicker">Theory · 60 seconds</p>
+    <p class="kicker">PART 1 continues</p>
     <h2>Text the browser <span class="red">executes</span></h2>
+    <p class="lead" style="margin-top:2px; font-size:34px" data-step="1">One question first: what happens to the text people type on <b>your</b> site?</p>
     <div class="diagram">
       <svg viewBox="0 0 1560 380" role="img" aria-label="Diagram: a review that is really code is stored as-is in the database, then served to every visitor, whose browser runs it and leaks their token">
         <defs>
           <marker id="t4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ffc857"/></marker>
           <marker id="t4c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#37c8ff"/></marker>
         </defs>
-        <g data-step="1" data-tip="A 'review' someone posts. To the app it is just text: no quotes to glue, no SQL. So it feels safe to store.">
+        <g data-step="2" data-tip="A 'review' someone posts. To the app it is just text: no quotes to glue, no SQL. So it feels safe to store.">
           <rect x="40" y="60" width="480" height="160" rx="16" fill="#0e1626" stroke="#2a3c5e" stroke-width="2"/>
           <text x="70" y="100" font-family="JetBrains Mono, monospace" font-size="21" fill="#8aa0bf" letter-spacing="2">A POSTED 'REVIEW'</text>
           <text x="70" y="152" font-family="JetBrains Mono, monospace" font-size="28" fill="#ff5c6c">&lt;img src=x onerror=…&gt;</text>
           <text x="70" y="196" font-family="Space Grotesk, sans-serif" font-size="22" fill="#8aa0bf">to the app it is just harmless text</text>
         </g>
-        <g data-step="2" data-tip="The app stores it AS-IS. Filtering user content before serving it is the missing step.">
+        <g data-step="3" data-tip="The app stores it AS-IS. Filtering user content before serving it is the missing step.">
           <path d="M 540 140 L 655 140" stroke="#ffc857" stroke-width="5" marker-end="url(#t4a)"/>
           <text x="597" y="110" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="23" fill="#ffc857">stored AS-IS</text>
           <ellipse cx="780" cy="98" rx="120" ry="28" fill="#0e1626" stroke="#2a3c5e" stroke-width="2"/>
@@ -738,7 +743,7 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
           <path d="M 660 98 L 660 208 M 900 98 L 900 208" stroke="#2a3c5e" stroke-width="2"/>
           <text x="780" y="162" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="23" fill="#8aa0bf" letter-spacing="3">DATABASE</text>
         </g>
-        <g data-step="3" data-tip="Every future visitor of that product receives the review. Their browser cannot tell data from code, so it runs it.">
+        <g data-step="4" data-tip="Every future visitor of that product receives the review. Their browser cannot tell data from code, so it runs it.">
           <path d="M 915 140 L 1035 140" stroke="#37c8ff" stroke-width="5" marker-end="url(#t4c)"/>
           <text x="975" y="110" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="23" fill="#37c8ff">served to EVERY visitor</text>
           <rect x="1050" y="55" width="480" height="175" rx="14" fill="#0e1626" stroke="#2a3c5e" stroke-width="2"/>
@@ -747,14 +752,14 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
           <text x="1080" y="140" font-family="JetBrains Mono, monospace" font-size="28" font-weight="800" fill="#ff5c6c">⚡ the text RUNS as code</text>
           <text x="1080" y="182" font-family="Space Grotesk, sans-serif" font-size="24" fill="#ffc857">the visitor's token: stolen 🍪</text>
         </g>
-        <g data-step="4" data-tip="Stored XSS: the payload is not a one-off. It fires for every visitor until someone cleans the data.">
+        <g data-step="5" data-tip="Stored XSS: the payload is not a one-off. It fires for every visitor until someone cleans the data.">
           <rect x="1050" y="255" width="480" height="56" rx="14" fill="#0b111f" stroke="#ffc857" stroke-width="2"/>
           <text x="1290" y="291" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="25" fill="#ffc857">one post today, <b>every visitor</b> this week</text>
         </g>
       </svg>
     </div>
-    <div class="bubble" style="align-self:center; margin-top:16px" data-step="4" data-voice="The browser cannot tell your text from real code. That is the whole problem."><span class="who">GLITCH · NERVOUS</span>The browser cannot tell your <b>text</b> from real <b>code</b>. That is the whole problem.</div>
-    <span class="chip amber" data-step="4" style="align-self:center">next: I post one, live →</span>
+    <div class="bubble" style="align-self:center; margin-top:16px" data-step="5" data-voice="The browser cannot tell your text from real code. That is the whole problem."><span class="who">GLITCH · NERVOUS</span>The browser cannot tell your <b>text</b> from real <b>code</b>. That is the whole problem.</div>
+    <span class="chip amber" data-step="5" style="align-self:center">next: I post one, live →</span>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
   </section>
 
