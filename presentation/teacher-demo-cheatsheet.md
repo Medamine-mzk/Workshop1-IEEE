@@ -21,6 +21,16 @@ The sandbox is a Render.com copy of this app, deployed **only for the workshop w
 - Vandalism is a non-issue: the SQLite database **re-seeds itself on every boot** — restart the service and the sandbox is clean again. The app also carries a fixed "SANDBOX · fake data" banner and `noindex`.
 - **Fallback:** if the venue Wi-Fi dies → Plan A, `npm start` on localhost:3001. The deck and every DO NOW chip work identically in both modes.
 
+## Toolbox (the tools the students learn)
+
+Everything runs online in the scan: repo → **Actions → "Workshop scan"** → the summary shows npm audit, gitleaks, semgrep, nmap, gobuster (finds the hidden endpoints), sqlmap (**live users-table dump**), nikto and ZAP — each section opens with the command and "what it looks for".
+
+**Student hands-on, zero install:** repo → **Code → Codespaces → Create** → every tool preinstalled → commands in **TOOLBOX.md**.
+
+**On stage during the toolbox slide:** open YOUR Codespace on the projector (repo → Code → Codespaces), run the two TOOLBOX.md commands — nmap (~30 s: ports closed → "the battlefield is the app"), then gobuster (~20 s: it finds `/api/debug/env` and `/api/files` → sets up the ZAP-reveal twist).
+
+**Clinic tie-in:** in 2 weeks, students drive the whole toolbox against their own PFEs (TOOLBOX.md has the full map).
+
 ## Demo 1 · 0:11 — Admin login without a password (UI, 30 s)
 
 - On the login page: username **`admin'--`**, password **anything**, Login.

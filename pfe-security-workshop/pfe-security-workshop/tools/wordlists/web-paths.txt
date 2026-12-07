@@ -1,0 +1,32 @@
+# web-paths.txt — the vocabulary for the gobuster demo (keep it small and readable:
+# the point is "a wordlist is our vocabulary; the tool is the brute force", not a real
+# multi-thousand-word scan). Used by the CI gobuster step and TOOLBOX.md.
+api
+api/products
+api/products/1
+api/orders
+api/admin
+api/admin/users
+api/debug
+api/debug/env
+api/files
+admin
+debug
+env
+files
+orders
+products
+login
+register
+.env
+config
+backup
+backups
+db
+database
+.git
+.git/config
+robots.txt
+uploads
+static
+assets

@@ -1,7 +1,8 @@
-# Workshop scan — every scanner the talk shows, run ONLINE (no installation).
+# Workshop scan — every tool the talk teaches, run ONLINE (no installation).
 # Trigger: manual button (workflow_dispatch) or every push to main.
-# All steps are non-blocking (|| true): the run always completes so the
-# audience sees EVERY tool's findings side by side in the job summary.
+# All steps are non-blocking: the run always completes so the audience sees
+# every tool's findings side by side in the job summary (a mini-lesson:
+# command → what it looks for → key findings → try it yourself).
 name: Workshop scan
 
 on:
@@ -23,7 +24,7 @@ jobs:
         with:
           node-version: "20"
 
-      # ---------- 1. npm audit (backend + frontend) ----------
+      # ---------- 1-2 · npm audit (known-vulnerable libraries) ----------
       - name: npm audit · backend
         working-directory: pfe-security-workshop/pfe-security-workshop/app/backend
         run: npm audit 2>&1 | tee "$GITHUB_WORKSPACE/audit-backend.txt" || true
@@ -32,14 +33,14 @@ jobs:
         working-directory: pfe-security-workshop/pfe-security-workshop/app/frontend
         run: npm audit 2>&1 | tee "$GITHUB_WORKSPACE/audit-frontend.txt" || true
 
-      # ---------- 2. gitleaks (finds the planted fake secrets) ----------
+      # ---------- 3 · gitleaks (finds the planted fake secrets) ----------
       - name: gitleaks
         run: |
           curl -sSL -o gitleaks.tgz https://github.com/gitleaks/gitleaks/releases/download/v8.21.2/gitleaks_8.21.2_linux_x64.tar.gz
           tar xzf gitleaks.tgz gitleaks
           ./gitleaks dir . --no-banner --report-path gitleaks-report.txt --report-format text 2>&1 | tee gitleaks-log.txt || true
 
-      # ---------- 3. semgrep (express rules, like the talk) ----------
+      # ---------- 4 · semgrep (dangerous code patterns) ----------
       - name: semgrep
         run: |
           pip install semgrep --quiet
@@ -47,47 +48,104 @@ jobs:
             pfe-security-workshop/pfe-security-workshop/app/backend \
             2>&1 | tee semgrep-log.txt | tail -40 || true
 
-      # ---------- 4. ZAP baseline scan against the LIVE sandbox ----------
+      # ---------- 5 · nmap (discovery: what is exposed?) ----------
+      - name: nmap · discovery
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq nmap >/dev/null
+          HOSTU="${SANDBOX_URL#*//}"
+          { echo "\$ nmap -Pn -sV --script http-title,http-methods -p 80,443 $HOSTU"
+            nmap -Pn -sV --script http-title,http-methods -p 80,443 "$HOSTU" ; } \
+            2>&1 | tee nmap-log.txt || true
+
+      # ---------- 6 · gobuster (finds the hidden endpoints) ----------
+      - name: gobuster · hidden endpoints
+        run: |
+          curl -sSL -o gobuster.tgz https://github.com/OJ/gobuster/releases/download/v3.6.0/gobuster_3.6.0_linux_amd64.tar.gz
+          tar xzf gobuster.tgz gobuster
+          { echo "\$ gobuster dir -u \$URL -w tools/wordlists/web-paths.txt -t 20 --no-error"
+            ./gobuster dir -u "$SANDBOX_URL" \
+              -w pfe-security-workshop/pfe-security-workshop/tools/wordlists/web-paths.txt \
+              -t 20 --no-error ; } 2>&1 | tee gobuster-log.txt || true
+
+      # ---------- 7 · sqlmap (automates demo 1-2, dumps the users table) ----------
+      - name: sqlmap · live dump
+        run: |
+          pip install sqlmap --quiet
+          { echo "\$ sqlmap -u \"\$URL/api/products?q=lamp\" --batch --technique=UE --dump -T users"
+            sqlmap -u "${SANDBOX_URL}/api/products?q=lamp" --batch --threads=2 \
+              --technique=UE --dump -T users 2>&1 | tee sqlmap-log.txt | tail -70 ; } || true
+
+      # ---------- 8 · nikto (known server/config issues) ----------
+      - name: nikto
+        run: |
+          sudo apt-get install -y -qq nikto >/dev/null
+          timeout 240 nikto -h "$SANDBOX_URL" -o nikto-report.txt 2>&1 | tee nikto-log.txt | tail -50 || true
+
+      # ---------- 9 · ZAP baseline scan against the LIVE sandbox ----------
       - name: ZAP baseline scan (live sandbox)
         if: ${{ env.SANDBOX_URL != '' }}
         run: |
           docker pull ghcr.io/zaproxy/zaproxy:stable
           docker run --rm -v "$PWD:/zap/wrk" ghcr.io/zaproxy/zaproxy:stable \
-            zap-baseline.py -t "${{ vars.SANDBOX_URL }}" -a -I -r zap-report.html \
+            zap-baseline.py -t "${{ env.SANDBOX_URL }}" -a -I -r zap-report.html \
             2>&1 | tee zap-log.txt | tail -60 || true
 
-      # ---------- 5. the projector-ready summary ----------
+      # ---------- 10 · the projector-ready summary (a mini-lesson per tool) ----------
       - name: Write job summary
         if: always()
         run: |
           {
             echo "## 🛡 Workshop scan · CampusShop sandbox"
             echo ""
-            echo "Every scanner the talk demonstrates, run on this repository. All findings are expected: the app is deliberately vulnerable and every secret in it is fake."
+            echo "The talk's toolbox, fired against the live sandbox. Every finding is expected — the app is deliberately vulnerable and every secret in it is fake."
             echo ""
-            echo "### npm audit · backend"
+            echo "> 🎓 **Try it yourself:** repo page → **Code → Codespaces → Create codespace** → every tool below is preinstalled. Copy-paste commands live in **TOOLBOX.md**."
+            echo ""
+            echo "### 1 · npm audit · backend"
+            echo "*Command:* \`npm audit\` · *Looks for:* libraries with published CVEs."
             echo '```'
-            head -30 audit-backend.txt 2>/dev/null || echo "(no output)"
+            head -22 audit-backend.txt 2>/dev/null || echo "(no output)"
             echo '```'
-            echo "### npm audit · frontend"
+            echo "### 2 · npm audit · frontend"
+            echo "*Looks for:* the same, in the React app."
             echo '```'
-            head -20 audit-frontend.txt 2>/dev/null || echo "(no output)"
+            head -18 audit-frontend.txt 2>/dev/null || echo "(no output)"
             echo '```'
-            echo "### gitleaks"
+            echo "### 3 · gitleaks"
+            echo "*Command:* \`gitleaks dir .\` · *Looks for:* committed secrets. Found: the planted FAKE demo keys — exactly what demo 6 shows live."
             echo '```'
-            head -30 gitleaks-report.txt 2>/dev/null || echo "(no report)"
+            head -26 gitleaks-report.txt 2>/dev/null || echo "(no report)"
             echo '```'
-            echo "### semgrep"
+            echo "### 4 · semgrep"
+            echo "*Command:* \`semgrep scan --config p/expressjs\` · *Looks for:* dangerous code patterns."
             echo '```'
-            grep -E "(scm|SEVERITY|MATCH)" semgrep-log.txt 2>/dev/null | head -25 || echo "(no findings shown)"
+            grep -iE "(sev|match|rule)" semgrep-log.txt 2>/dev/null | head -20 || echo "(no findings shown)"
             echo '```'
-            if [ -f zap-log.txt ]; then
-              echo "### ZAP baseline · live sandbox ($SANDBOX_URL)"
-              echo '```'
-              tail -40 zap-log.txt
-              echo '```'
-            else
-              echo "### ZAP baseline"
-              echo "skipped: no SANDBOX_URL."
-            fi
+            echo "### 5 · nmap"
+            echo "*Looks for:* open ports and server banners. Expected here: the cloud hides everything but 80/443 — so the battlefield is the web app itself."
+            echo '```'
+            cat nmap-log.txt 2>/dev/null || echo "(no output)"
+            echo '```'
+            echo "### 6 · gobuster"
+            echo "*Looks for:* hidden endpoints. Found: /api/debug/env and /api/files — the same bugs the humans found by logic."
+            echo '```'
+            grep -E "^/" gobuster-log.txt 2>/dev/null | head -30 || echo "(no output)"
+            echo '```'
+            echo "### 7 · sqlmap"
+            echo "*Looks for:* injectable parameters. It automated what you typed by hand in demo 1-2 and dumped the users table:"
+            echo '```'
+            tail -55 sqlmap-log.txt 2>/dev/null || echo "(no output)"
+            echo '```'
+            echo "### 8 · nikto"
+            echo "*Looks for:* known server and configuration issues."
+            echo '```'
+            tail -28 nikto-log.txt 2>/dev/null || echo "(no output)"
+            echo '```'
+            echo "### 9 · ZAP baseline"
+            echo "*Looks for:* the whole OWASP surface of the live sandbox."
+            echo '```'
+            tail -32 zap-log.txt 2>/dev/null || echo "(no output)"
+            echo '```'
+            echo ""
+            echo "*Machines found the surface. The humans (you) found the logic. That is the talk.*"
           } >> "$GITHUB_STEP_SUMMARY"

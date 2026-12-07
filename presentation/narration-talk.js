@@ -40,13 +40,14 @@ window.__NARRATION = {
     /* 22 Secrets       */ { lines: ["", "", "", "A secret in the browser is not a secret... It's a gift with a bow on it."] },
     /* 23 Tunisia       */ { lines: ["", "", "", "", "", "This is not somewhere else... This is here... And the law is here too."] },
     /* 24 Who+aftermath */ { lines: ["", "", "", "", "Nobody is too small to be scanned... Bots do not check your age, your grade, or your prize list."] },
-    /* 25 Scanners      */ { lines: ["", "", "", "", "", ""] },
-    /* 26 Live scans    */ { lines: ["", "", "", "Impressive, right? Wait for it... Now count what they did not say."] },
-    /* 27 ZAP reveal    */ { lines: ["", "", "", "", "", "", "", "", "", "And that, students... is why they pay security people. Robots help... Humans decide."] },
-    /* 28 Human job     */ { lines: ["", "", "", "", ""] },
-    /* 29 Fix           */ { lines: ["", "", "", ""] },
-    /* 30 Verify        */ { lines: ["", "", "", "", ""] },
-    /* 31 Checklist     */ { lines: ["", "", "", "", "", "", ""] },
-    /* 32 Closing       */ { lines: ["", "Thanks everyone! And remember: I can help you build fast... but only you can make it safe. See you at the clinic!", ""] }
+    /* 25 Toolbox       */ { lines: ["", "", "", "", "", "These are the real tools... They find the surface. You will find the logic."] },
+    /* 26 Scanners      */ { lines: ["", "", "", "", "", ""] },
+    /* 27 Live scans    */ { lines: ["", "", "", "Impressive, right? Wait for it... Now count what they did not say."] },
+    /* 28 ZAP reveal    */ { lines: ["", "", "", "", "", "", "", "", "", "And that, students... is why they pay security people. Robots help... Humans decide."] },
+    /* 29 Human job     */ { lines: ["", "", "", "", ""] },
+    /* 30 Fix           */ { lines: ["", "", "", ""] },
+    /* 31 Verify        */ { lines: ["", "", "", "", ""] },
+    /* 32 Checklist     */ { lines: ["", "", "", "", "", "", ""] },
+    /* 33 Closing       */ { lines: ["", "Thanks everyone! And remember: I can help you build fast... but only you can make it safe. See you at the clinic!", ""] }
   ]
 };
