@@ -37,6 +37,10 @@ export default function Login({ onLogin }) {
       <button>Login</button>
       <button type="button" onClick={register}>Register</button>
       {msg && <p className="err">{msg}</p>}
+      <div style={{ marginTop: 14, padding: "10px 12px", border: "1px dashed #4a5f85", borderRadius: 10, fontSize: 13, color: "#9fb4d8", lineHeight: 1.5 }}>
+        <b style={{ color: "#dfe9ff" }}>Workshop demo accounts</b> (all fake, for the workshop only):<br />
+        alice / alice123 · bob / bob123 — or register your own.
+      </div>
     </form>
   );
 }

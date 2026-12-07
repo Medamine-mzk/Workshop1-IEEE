@@ -530,7 +530,7 @@ WHERE name LIKE '%<span class="r">' OR 1=1--</span>%'
     <span class="tchip">⏱ 0:35-0:40</span>
     <span class="chip pink" style="align-self:flex-start">🎬 TEACHER DEMO 3 · live</span>
     <span class="chip amber" style="align-self:flex-start; margin-top:12px">▶ DO NOW: login <b>alice</b> → My orders → change URL to <b>/orders/2</b></span>
-    <span class="chip green" style="align-self:flex-start; margin-top:12px">📱 YOUR TURN on the sandbox: login alice → change the URL to /orders/2</span>
+    <span class="chip green" style="align-self:flex-start; margin-top:12px">📱 YOUR TURN on the sandbox: login <b>alice / alice123</b> → change the URL to /orders/2</span>
     <h2 style="margin-top:22px">Alice reads <span class="red">Bob's</span> order</h2>
     <div class="split">
       <div>
@@ -686,7 +686,7 @@ WHERE name LIKE '%<span class="r">' OR 1=1--</span>%'
   <section data-label="Demo 4 · forge a token" data-speaker-notes="0:57-1:02 · TEACHER DEMO 4 · DO NOW on screen. Login as alice → copy token from DevTools → jwt.io → show payload. Forge on jwt.io itself: set the secret to secret123, flip role to admin, copy the re-signed token (node one-liner = fallback, cheatsheet) → paste into localStorage → reload → Admin UI.">
     <span class="tchip">⏱ 0:57-1:02</span>
     <span class="chip pink" style="align-self:flex-start">🎬 TEACHER DEMO 4 · live</span>
-    <span class="chip amber" style="align-self:flex-start; margin-top:12px">▶ DO NOW: login <b>alice</b> → copy token (DevTools → Application → Local Storage) → decode on <b>jwt.io</b></span>
+    <span class="chip amber" style="align-self:flex-start; margin-top:12px">▶ DO NOW: login <b>alice / alice123</b> → copy token (DevTools → Application → Local Storage) → decode on <b>jwt.io</b></span>
     <h2 style="margin-top:22px">Forge your own <span class="red">admin pass</span></h2>
     <div class="split">
       <div>
@@ -766,7 +766,7 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
   <section data-label="Demo 5 · XSS" data-speaker-notes="1:03-1:08 · TEACHER DEMO 5 · DO NOW on screen. Post the review payload as alice, open the product page as any visitor: alert fires with the real token. Then every phone: students open the same product page on their own phones and the alert fires there too. One stored XSS, the whole room. Reflected variant: /?q=<img …>.">
     <span class="tchip">⏱ 1:03-1:08</span>
     <span class="chip pink" style="align-self:flex-start">🎬 TEACHER DEMO 5 · live</span>
-    <span class="chip amber" style="align-self:flex-start; margin-top:12px">▶ DO NOW: post the review below as <b>alice</b> → open the product page → the alert fires</span>
+    <span class="chip amber" style="align-self:flex-start; margin-top:12px">▶ DO NOW: post the review below as <b>alice / alice123</b> → open the product page → the alert fires</span>
     <span class="chip green" style="align-self:flex-start; margin-top:12px">📱 everyone: open that product page on YOUR phone → the alert fires there too</span>
     <h2 style="margin-top:22px">A product review that <span class="red">steals sessions</span></h2>
     <div class="split">
