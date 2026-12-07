@@ -239,18 +239,18 @@
   </section>
 
   <!-- ── 3 · Today, in one picture ────────────────────────────────────── -->
-  <section data-label="Today's plan" data-speaker-notes="0:07-0:08. The whole session in one picture: walk the five acts fast, no questions yet. Each card says what happens AND what the students do. If running late, this slide shrinks to 20 seconds. Act 5 is the hook: it is about THEIR app.">
+  <section data-label="Today's plan" data-speaker-notes="0:07-0:08. The whole session in one picture: walk the five parts fast, no questions yet. Each card says what happens AND what the students do (the green You line). If running late, this slide shrinks to 20 seconds. Part 5 is the hook: it is about THEIR app.">
     <span class="tchip">⏱ 0:07-0:08</span>
     <p class="kicker">Today, in one picture</p>
-    <h2>Five acts. <span class="grad">One little shop.</span></h2>
+    <h2>Five parts. <span class="grad">One little shop.</span></h2>
     <div class="row" style="margin-top:6px">
-      <div class="card"><h3><span class="mono cyan">ACT 1</span> · 🎬 the break-in</h3><p>I hack my own shop live: admin with no password, someone else's order, a forged token, a key in plain sight. <b class="green">You:</b> predict out loud before each reveal.</p></div>
-      <div class="card"><h3><span class="mono cyan">ACT 2</span> · 📊 the wake-up</h3><p>Three verified numbers, two true stories (Equifax, Uber, Tunisia). <b class="green">You:</b> listen — hacked apps are not "somewhere else".</p></div>
-      <div class="card"><h3><span class="mono cyan">ACT 3</span> · ☕ your turn</h3><p>A 3-minute research mission, then <b>your phone becomes the attacker</b> in demos 3 and 5. <b class="green">You:</b> phones out.</p></div>
+      <div class="card"><h3><span class="mono cyan">PART 1</span> · 🎬 the break-in</h3><p>I hack my own shop live: admin with no password, someone else's order, a forged token, a key in plain sight.<br><b class="green">🙋 You →</b> predict out loud before each reveal.</p></div>
+      <div class="card"><h3><span class="mono cyan">PART 2</span> · 📊 the wake-up</h3><p>Three verified numbers, two true stories (Equifax, Uber, Tunisia). Hacked apps are not "somewhere else".<br><b class="green">🙋 You →</b> listen and react.</p></div>
+      <div class="card"><h3><span class="mono cyan">PART 3</span> · ☕ your turn</h3><p>A 3-minute research mission, then <b>your phone becomes the attacker</b> in demos 3 and 5.<br><b class="green">🙋 You →</b> phones out.</p></div>
     </div>
     <div class="row" style="margin-top:24px">
-      <div class="card"><h3><span class="mono cyan">ACT 4</span> · 🤖 the toolbox</h3><p>Eight real tools (nmap, gobuster, sqlmap, ZAP…) fired live and online. <b class="green">You:</b> watch what they catch… and what they miss.</p></div>
-      <div class="card accent" style="flex:1.4"><h3><span class="mono cyan">ACT 5</span> · 🧑‍💻 the human job</h3><p>The four habits, a real fix, proof it is closed, and a checklist for <b class="green">your</b> app. <b class="green">You:</b> take everything home.</p></div>
+      <div class="card"><h3><span class="mono cyan">PART 4</span> · 🤖 the toolbox</h3><p>Eight real tools (nmap, gobuster, sqlmap, ZAP…) fired live and online.<br><b class="green">🙋 You →</b> watch what they catch… and what they miss.</p></div>
+      <div class="card accent" style="flex:1.4"><h3><span class="mono cyan">PART 5</span> · 🧑‍💻 the human job</h3><p>The four habits, a real fix, proof it is closed, and a checklist for your app.<br><b class="green">🙋 You →</b> take everything home.</p></div>
     </div>
     <div style="display:flex; align-items:center; justify-content:center; gap:16px; margin-top:20px">
       <img class="qr-mini" src="assets/qr-repo.png" alt="QR to the workshop hub on GitHub">
@@ -266,7 +266,7 @@
     <div class="bubble" data-step="1" data-voice="Teacher, may I? Here is the serious part: today, only I hack, and only my own laptop. Never try this on systems you don't own."><span class="who">GLITCH · SERIOUS FOR A SECOND</span>Teacher, may I? Here is the serious part: today, only I hack, and only my own laptop. You must never try this on systems you don't own.</div>
     <p class="lead" style="margin-top:26px" data-step="2">In Tunisia, unauthorized access to a system is a crime:<br><span class="mono amber">decree-law 2022-54, art. 16</span>: up to 1 year and a 10,000-dinar fine.</p>
     <div class="row" style="margin-top:24px">
-      <div class="card accent" data-step="3"><h3>🎯 The target is <span class="green">mine</span></h3><p>A tiny shop called CampusShop. Today it runs in two places: my laptop, and a <b>sandbox copy on the internet</b> — mine, all data fake, deleted after the talk.</p></div>
+      <div class="card accent" data-step="3"><h3>🎯 The target is <span class="green">mine</span></h3><p>A tiny shop called CampusShop. Today it runs in two places: my laptop, and a <b>sandbox copy on the internet</b> (mine, all data fake, deleted after the talk).</p></div>
       <div class="card" data-step="4"><h3>🔑 All secrets here are <span class="amber">fake</span></h3><p>If you ever find a real key in your own project: stop, rotate it, tell your supervisor.</p></div>
     </div>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
@@ -429,7 +429,7 @@ password: <span class="c">anything at all</span></pre>
   </section>
 
   <!-- ── 10 · Demo 2: SQLi via search ──────────────────────────────────── -->
-  <section data-label="Demo 2 · search box" data-speaker-notes="0:28-0:34 · TEACHER DEMO 2 · DO NOW on screen. Search box: ' OR 1=1-- → Search. Every product returns; the OR hijacked the query. Works from the PUBLIC search box, no login needed. On the internet copy, Render's edge protection blocks the 1=1 pattern (Blocked page = a real WAF moment: it stopped the symptom pattern); the sibling payload ' OR '1'='1 walks straight past it — teach that.">
+  <section data-label="Demo 2 · search box" data-speaker-notes="0:28-0:34 · TEACHER DEMO 2 · DO NOW on screen. Search box: ' OR 1=1-- → Search. Every product returns; the OR hijacked the query. Works from the PUBLIC search box, no login needed. On the internet copy, Render's edge protection blocks the 1=1 pattern (Blocked page = a real WAF moment: it stopped the symptom pattern); the sibling payload ' OR '1'='1 walks straight past it. Teach that.">
     <span class="tchip">⏱ 0:28-0:34</span>
     <span class="chip pink" style="align-self:flex-start">🎬 TEACHER DEMO 2 · live</span>
     <span class="chip amber" style="align-self:flex-start; margin-top:12px">▶ DO NOW: search box → <b>' OR 1=1--</b> → Search</span>
@@ -743,7 +743,7 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
   </section>
 
-  <section data-label="Demo 5 · XSS" data-speaker-notes="1:03-1:08 · TEACHER DEMO 5 · DO NOW on screen. Post the review payload as alice, open the product page as any visitor: alert fires with the real token. Then every phone: students open the same product page on their own phones and the alert fires there too — one stored XSS, the whole room. Reflected variant: /?q=<img …>.">
+  <section data-label="Demo 5 · XSS" data-speaker-notes="1:03-1:08 · TEACHER DEMO 5 · DO NOW on screen. Post the review payload as alice, open the product page as any visitor: alert fires with the real token. Then every phone: students open the same product page on their own phones and the alert fires there too. One stored XSS, the whole room. Reflected variant: /?q=<img …>.">
     <span class="tchip">⏱ 1:03-1:08</span>
     <span class="chip pink" style="align-self:flex-start">🎬 TEACHER DEMO 5 · live</span>
     <span class="chip amber" style="align-self:flex-start; margin-top:12px">▶ DO NOW: post the review below as <b>alice</b> → open the product page → the alert fires</span>
@@ -849,7 +849,7 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
 
   <!-- ── 25 · The pentester's toolbox ─────────────────────────────────── -->
   <!-- ── 26 · The scanners ────────────────────────────────────────────── -->
-  <section data-label="The pentester's toolbox" data-speaker-notes="1:20-1:21. Name the tools per phase, one sentence each. Prediction prompt first, then Codespaces live on the projector: repo → Code → Codespaces → run nmap, then gobuster from TOOLBOX.md (~40 s). gobuster finds /api/debug/env and /api/files — say it now, it sets up the ZAP-reveal twist (the smart scanner missed what the brute-forcer found). Everything also ran online: Actions → Workshop scan summary.">
+  <section data-label="The pentester's toolbox" data-speaker-notes="1:20-1:21. Name the tools per phase, one sentence each. Prediction prompt first, then Codespaces live on the projector: repo → Code → Codespaces → run nmap, then gobuster from TOOLBOX.md (~40 s). gobuster finds /api/debug/env and /api/files; say it now, it sets up the ZAP-reveal twist (the smart scanner missed what the brute-forcer found). Everything also ran online: Actions → Workshop scan summary.">
     <span class="tchip">⏱ 1:20-1:21</span>
     <p class="kicker">The pentester's toolbox</p>
     <h2>Four phases. <span class="grad">Real tools.</span></h2>
