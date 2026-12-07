@@ -11,6 +11,17 @@ Rehearse once end-to-end with a stopwatch; the deck's speaker notes carry the ti
 4. Gitleaks path: `pfe-security-workshop\tools-bin\gitleaks.exe`.
 5. Fallbacks: if the app dies → Ctrl+C, `npm start` (DB re-seeds). If the projector fails → `presentation\export\ieee-talk-deck.pdf`. If Glitch's voice misbehaves → click **Narrate** OFF in the control bar and keep presenting (the text bubbles carry everything).
 
+## Deployed mode (Plan B · online sandbox)
+
+The sandbox is a Render.com copy of this app, deployed **only for the workshop window**:
+
+- Deploy: render.com → **New → Blueprint** → pick this repo → Apply (`render.yaml` does the rest, ~5 min first build).
+- URL: print it on the whiteboard, never on slides. **Delete the service after the talk.**
+- Wake it before you start: open the URL once (free tier sleeps after ~15 min idle; first load ~40 s). Keep it awake with any traffic — the phones-out beats usually do it, or a free cron-job.org ping every 5 min.
+- Students may repeat **Demo 1 (SQLi login)** and **Demo 3 (IDOR)** on their own phones; in **Demo 5** every phone in the room pops the alert. Demo 4 works browser-only via jwt.io (Method A above).
+- Vandalism is a non-issue: the SQLite database **re-seeds itself on every boot** — restart the service and the sandbox is clean again. The app also carries a fixed "SANDBOX · fake data" banner and `noindex`.
+- **Fallback:** if the venue Wi-Fi dies → Plan A, `npm start` on localhost:3001. The deck and every DO NOW chip work identically in both modes.
+
 ## Demo 1 · 0:11 — Admin login without a password (UI, 30 s)
 
 - On the login page: username **`admin'--`**, password **anything**, Login.
@@ -32,11 +43,18 @@ Rehearse once end-to-end with a stopwatch; the deck's speaker notes carry the ti
 
 ## Demo 4 · 0:57 — Forge an admin token (60 s)
 
+**Method A · in the browser only (no install, works anywhere):**
+
 1. Login as alice → DevTools (F12) → Application → Local Storage → copy `token`.
 2. Paste into **jwt.io** — show header/payload/signature; payload has `id` and `role`.
-3. Forge (from `app\backend`, where jsonwebtoken is installed):
+3. In jwt.io's secret box type **`secret123`** → the signature turns valid. Edit the payload to
+   `{ "id": 1, "username": "admin", "role": "admin" }` → jwt.io re-signs the token live.
+4. Copy the re-signed token → back in the app: set `token` to the forged value and `user` to
+   `{"id":1,"username":"admin","role":"admin"}`, reload → **Admin UI opens**.
+
+**Method B · node one-liner (localhost mode, from `app\backend`):**
    `node -e "const j=require('jsonwebtoken');console.log(j.sign({id:1,username:'admin',role:'admin'},'secret123'))"`
-4. Back in the browser: set `token` to the forged value and `user` to `{"id":1,"username":"admin","role":"admin"}`, reload → **Admin UI opens**.
+
 - Also point out: no `exp` in the payload → the token never expires.
 
 ## Demo 5 · 1:03 — Stored XSS steals the session (60 s)

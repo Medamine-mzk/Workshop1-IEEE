@@ -213,7 +213,7 @@
     <p class="lead" style="margin-top:12px">In five minutes, I'll prove it live on a demo app made to be broken. Then we fix the habit.</p>
     <p style="margin-top:34px">
       <span class="chip">⏱ 2 hours</span>
-      <span class="chip green">🎬 demos: teacher only</span>
+      <span class="chip green">🎬 demos: teacher + 📱 your phone</span>
       <span class="chip pink">📱 phones welcome</span>
     </p>
     <p class="credit"><b>Mohamed Amine Marzouk</b> · Med.amine.mzk@horizon-tech.tn · IEEE Student Branch</p>
@@ -261,7 +261,7 @@
     <div class="bubble" data-step="1" data-voice="Teacher, may I? Here is the serious part: today, only I hack, and only my own laptop. Never try this on systems you don't own."><span class="who">GLITCH · SERIOUS FOR A SECOND</span>Teacher, may I? Here is the serious part: today, only I hack, and only my own laptop. You must never try this on systems you don't own.</div>
     <p class="lead" style="margin-top:26px" data-step="2">In Tunisia, unauthorized access to a system is a crime:<br><span class="mono amber">decree-law 2022-54, art. 16</span>: up to 1 year and a 10,000-dinar fine.</p>
     <div class="row" style="margin-top:24px">
-      <div class="card accent" data-step="3"><h3>🎯 The target is <span class="green">mine</span></h3><p>A tiny shop called CampusShop, running only on <code class="cyan">localhost</code>: my machine, wired to this projector.</p></div>
+      <div class="card accent" data-step="3"><h3>🎯 The target is <span class="green">mine</span></h3><p>A tiny shop called CampusShop. Today it runs in two places: my laptop, and a <b>sandbox copy on the internet</b> — mine, all data fake, deleted after the talk.</p></div>
       <div class="card" data-step="4"><h3>🔑 All secrets here are <span class="amber">fake</span></h3><p>If you ever find a real key in your own project: stop, rotate it, tell your supervisor.</p></div>
     </div>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
@@ -498,10 +498,11 @@ WHERE name LIKE '%<span class="r">' OR 1=1--</span>%'
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
   </section>
 
-  <section data-label="Demo 3 · someone else's order" data-speaker-notes="0:35-0:40 · TEACHER DEMO 3 · DO NOW on screen. Login as alice (alice/alice123). My orders → edit URL to /orders/2. Bob's address and card appear. Emphasize: alice is a NORMAL customer, she just edited a number in the URL.">
+  <section data-label="Demo 3 · someone else's order" data-speaker-notes="0:35-0:40 · TEACHER DEMO 3 · DO NOW on screen. Login as alice (alice/alice123). My orders → edit URL to /orders/2. Bob's address and card appear. Emphasize: alice is a NORMAL customer, she just edited a number in the URL. Then phones out: students repeat the attack on the sandbox copy with their own phones (URL on the whiteboard).">
     <span class="tchip">⏱ 0:35-0:40</span>
     <span class="chip pink" style="align-self:flex-start">🎬 TEACHER DEMO 3 · live</span>
     <span class="chip amber" style="align-self:flex-start; margin-top:12px">▶ DO NOW: login <b>alice</b> → My orders → change URL to <b>/orders/2</b></span>
+    <span class="chip green" style="align-self:flex-start; margin-top:12px">📱 YOUR TURN on the sandbox: login alice → change the URL to /orders/2</span>
     <h2 style="margin-top:22px">Alice reads <span class="red">Bob's</span> order</h2>
     <div class="split">
       <div>
@@ -649,7 +650,7 @@ WHERE name LIKE '%<span class="r">' OR 1=1--</span>%'
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
   </section>
 
-  <section data-label="Demo 4 · forge a token" data-speaker-notes="0:57-1:02 · TEACHER DEMO 4 · DO NOW on screen. Login as alice → copy token from DevTools → jwt.io → show payload. Forge with the node one-liner (cheatsheet) → paste into localStorage → reload → Admin UI.">
+  <section data-label="Demo 4 · forge a token" data-speaker-notes="0:57-1:02 · TEACHER DEMO 4 · DO NOW on screen. Login as alice → copy token from DevTools → jwt.io → show payload. Forge on jwt.io itself: set the secret to secret123, flip role to admin, copy the re-signed token (node one-liner = fallback, cheatsheet) → paste into localStorage → reload → Admin UI.">
     <span class="tchip">⏱ 0:57-1:02</span>
     <span class="chip pink" style="align-self:flex-start">🎬 TEACHER DEMO 4 · live</span>
     <span class="chip amber" style="align-self:flex-start; margin-top:12px">▶ DO NOW: login <b>alice</b> → copy token (DevTools → Application → Local Storage) → decode on <b>jwt.io</b></span>
@@ -727,10 +728,11 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
   </section>
 
-  <section data-label="Demo 5 · XSS" data-speaker-notes="1:03-1:08 · TEACHER DEMO 5 · DO NOW on screen. Post the review payload as alice, open the product page as any visitor: alert fires with the real token. Reflected variant: /?q=<img …>.">
+  <section data-label="Demo 5 · XSS" data-speaker-notes="1:03-1:08 · TEACHER DEMO 5 · DO NOW on screen. Post the review payload as alice, open the product page as any visitor: alert fires with the real token. Then every phone: students open the same product page on their own phones and the alert fires there too — one stored XSS, the whole room. Reflected variant: /?q=<img …>.">
     <span class="tchip">⏱ 1:03-1:08</span>
     <span class="chip pink" style="align-self:flex-start">🎬 TEACHER DEMO 5 · live</span>
     <span class="chip amber" style="align-self:flex-start; margin-top:12px">▶ DO NOW: post the review below as <b>alice</b> → open the product page → the alert fires</span>
+    <span class="chip green" style="align-self:flex-start; margin-top:12px">📱 everyone: open that product page on YOUR phone → the alert fires there too</span>
     <h2 style="margin-top:22px">A product review that <span class="red">steals sessions</span></h2>
     <div class="split">
       <div>

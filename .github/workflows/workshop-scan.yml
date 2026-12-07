@@ -1,0 +1,91 @@
+# Workshop scan — every scanner the talk shows, run ONLINE (no installation).
+# Trigger: manual button (workflow_dispatch) or every push to main.
+# All steps are non-blocking (|| true): the run always completes so the
+# audience sees EVERY tool's findings side by side in the job summary.
+name: Workshop scan
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      # ---------- 1. npm audit (backend + frontend) ----------
+      - name: npm audit · backend
+        working-directory: pfe-security-workshop/pfe-security-workshop/app/backend
+        run: npm audit 2>&1 | tee "$GITHUB_WORKSPACE/audit-backend.txt" || true
+
+      - name: npm audit · frontend
+        working-directory: pfe-security-workshop/pfe-security-workshop/app/frontend
+        run: npm audit 2>&1 | tee "$GITHUB_WORKSPACE/audit-frontend.txt" || true
+
+      # ---------- 2. gitleaks (finds the planted fake secrets) ----------
+      - name: gitleaks
+        run: |
+          curl -sSL -o gitleaks.tgz https://github.com/gitleaks/gitleaks/releases/download/v8.21.2/gitleaks_8.21.2_linux_x64.tar.gz
+          tar xzf gitleaks.tgz gitleaks
+          ./gitleaks dir . --no-banner --report-path gitleaks-report.txt --report-format text 2>&1 | tee gitleaks-log.txt || true
+
+      # ---------- 3. semgrep (express rules, like the talk) ----------
+      - name: semgrep
+        run: |
+          pip install semgrep --quiet
+          semgrep scan --config p/expressjs --metrics=off \
+            pfe-security-workshop/pfe-security-workshop/app/backend \
+            2>&1 | tee semgrep-log.txt | tail -40 || true
+
+      # ---------- 4. ZAP baseline scan against the LIVE sandbox ----------
+      # Skipped until the repo variable SANDBOX_URL is set
+      # (Settings → Secrets and variables → Actions → Variables → SANDBOX_URL).
+      - name: ZAP baseline scan (live sandbox)
+        if: ${{ vars.SANDBOX_URL != '' }}
+        run: |
+          docker pull ghcr.io/zaproxy/zaproxy:stable
+          docker run --rm -v "$PWD:/zap/wrk" ghcr.io/zaproxy/zaproxy:stable \
+            zap-baseline.py -t "${{ vars.SANDBOX_URL }}" -a -I -r zap-report.html \
+            2>&1 | tee zap-log.txt | tail -60 || true
+
+      # ---------- 5. the projector-ready summary ----------
+      - name: Write job summary
+        if: always()
+        run: |
+          {
+            echo "## 🛡 Workshop scan · CampusShop sandbox"
+            echo ""
+            echo "Every scanner the talk demonstrates, run on this repository. All findings are expected: the app is deliberately vulnerable and every secret in it is fake."
+            echo ""
+            echo "### npm audit · backend"
+            echo '```'
+            head -30 audit-backend.txt 2>/dev/null || echo "(no output)"
+            echo '```'
+            echo "### npm audit · frontend"
+            echo '```'
+            head -20 audit-frontend.txt 2>/dev/null || echo "(no output)"
+            echo '```'
+            echo "### gitleaks"
+            echo '```'
+            head -30 gitleaks-report.txt 2>/dev/null || echo "(no report)"
+            echo '```'
+            echo "### semgrep"
+            echo '```'
+            grep -E "(scm|SEVERITY|MATCH)" semgrep-log.txt 2>/dev/null | head -25 || echo "(no findings shown)"
+            echo '```'
+            if [ -f zap-log.txt ]; then
+              echo "### ZAP baseline · live sandbox (${{ vars.SANDBOX_URL }})"
+              echo '```'
+              tail -40 zap-log.txt
+              echo '```'
+            else
+              echo "### ZAP baseline"
+              echo "skipped: set the repo variable SANDBOX_URL to scan the live sandbox."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

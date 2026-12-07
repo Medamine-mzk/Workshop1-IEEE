@@ -1,0 +1,20 @@
+# Render.com blueprint — CampusShop SANDBOX for the IEEE W1 workshop.
+# Deploy ONLY for the workshop window, then delete the service.
+# The app is INTENTIONALLY vulnerable; all data and secrets are fake,
+# and the SQLite database re-seeds itself on every boot (self-healing).
+services:
+  - type: web
+    name: campusshop-sandbox
+    runtime: node
+    plan: free
+    rootDir: pfe-security-workshop/pfe-security-workshop/app
+    buildCommand: npm run install:all && npm run build --prefix frontend
+    startCommand: node backend/src/server.js
+    healthCheckPath: /
+    envVars:
+      - key: HOST                    # the code defaults to 127.0.0.1; the sandbox must listen on all interfaces
+        value: 0.0.0.0
+      - key: JWT_SECRET              # fake on purpose - the whole demo depends on it being guessable
+        value: secret123
+      - key: NODE_VERSION
+        value: "20"

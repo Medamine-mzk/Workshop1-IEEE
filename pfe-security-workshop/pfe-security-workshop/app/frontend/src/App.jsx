@@ -41,6 +41,9 @@ export default function App() {
           <Route path="/admin" element={<Admin />} />
         </Routes>
       </main>
+      <div style={{ position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 50, background: "#101828", color: "#ffd24a", fontSize: "12px", textAlign: "center", padding: "4px 10px", fontFamily: "monospace" }}>
+        ⚠ SANDBOX · deliberately vulnerable training app · all data is fake · IEEE workshop use only · will be deleted after the talk
+      </div>
     </>
   );
 }
