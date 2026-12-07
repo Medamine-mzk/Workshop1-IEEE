@@ -98,6 +98,10 @@
   .cvss svg { width: 100%; height: auto; display: block; }
   .nvd { display: block; max-height: 140px; width: auto; max-width: 100%; margin: 12px auto 0; border-radius: 10px; background: #fff; }
   .nvd-cap { font-family: "JetBrains Mono", monospace; font-size: 19px; color: var(--faint); margin: 10px 0 0; }
+  .penalty { display: inline-block; margin-top: 14px; padding: 12px 22px; border-radius: 14px;
+             background: rgba(255,92,108,.12); border: 1px solid rgba(255,92,108,.45);
+             font-size: 34px; line-height: 1.4; color: #ffe3e6; }
+  .penalty b { color: var(--red); }
 
   /* Image lightbox: click any slide image -> fullscreen; click or Esc -> restore */
   deck-stage img { cursor: zoom-in; }
@@ -260,11 +264,21 @@
   </section>
 
   <!-- ── 4 · Rules ────────────────────────────────────────────────────── -->
-  <section data-label="Ground rules" data-speaker-notes="0:08-0:10. Talk format: I hack only my own laptop, live. Students must never try this on systems they don't own. Cite the Tunisian law once, clearly, without drama.">
+  <section data-label="Ground rules" data-speaker-notes="0:08-0:10. Talk format: I hack only my own laptop, live; a sandbox copy runs online, deleted after the talk. Students must never try this on systems they don't own. Cite the law once, clearly: article 16 = 3 months to 1 year + 10,000 DT. The screenshot is the article's own words in Arabic, from legislation-securite.tn; click it to read fullscreen.">
     <span class="tchip">⏱ 0:08-0:10</span>
     <h2>The one rule of hacking club</h2>
-    <div class="bubble" data-step="1" data-voice="Teacher, may I? Here is the serious part: today, only I hack, and only my own laptop. Never try this on systems you don't own."><span class="who">GLITCH · SERIOUS FOR A SECOND</span>Teacher, may I? Here is the serious part: today, only I hack, and only my own laptop. You must never try this on systems you don't own.</div>
-    <p class="lead" style="margin-top:26px" data-step="2">In Tunisia, unauthorized access to a system is a crime:<br><span class="mono amber">decree-law 2022-54, art. 16</span>: up to 1 year and a 10,000-dinar fine.</p>
+    <div class="split">
+      <div>
+        <div class="bubble" data-step="1" data-voice="Teacher, may I? Here is the serious part: today, only I hack, and only my own laptop. Never try this on systems you don't own."><span class="who">GLITCH · SERIOUS FOR A SECOND</span>Teacher, may I? Here is the serious part: today, only I hack, and only my own laptop. You must never try this on systems you don't own.</div>
+        <p class="lead" style="margin-top:22px; font-size:34px" data-step="2">In Tunisia, unauthorized access to a system is a crime:<br><span class="mono amber">decree-law 2022-54, art. 16</span></p>
+        <div class="penalty" data-step="2">⛔ <b>3 months → 1 year</b> in prison<br><b>+ 10,000 DT</b> fine</div>
+        <p class="nvd-cap" style="margin-top:10px" data-step="2">source: the law's full text, legislation-securite.tn (published in JORT)</p>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:center; gap:12px">
+        <img class="nvd" data-step="2" src="assets/law-art16.png" alt="Article 16 of decree-law 2022-54, in Arabic, as published" style="max-height:330px">
+        <p class="nvd-cap" data-step="2">الفصل 16 · art. 16 · click to read fullscreen</p>
+      </div>
+    </div>
     <div class="row" style="margin-top:24px">
       <div class="card accent" data-step="3"><h3>🎯 The target is <span class="green">mine</span></h3><p>A tiny shop called CampusShop. Today it runs in two places: my laptop, and a <b>sandbox copy on the internet</b> (mine, all data fake, deleted after the talk).</p></div>
       <div class="card" data-step="4"><h3>🔑 All secrets here are <span class="amber">fake</span></h3><p>If you ever find a real key in your own project: stop, rotate it, tell your supervisor.</p></div>
