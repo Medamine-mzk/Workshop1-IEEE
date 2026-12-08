@@ -102,6 +102,22 @@ with sync_playwright() as pw:
     check(TITLE_HAS_CHATBAR, "title slide: Glitch's chat bar present")
     check(TITLE_HAS_CREDIT, "title slide: presenter credit line present")
     check(HAS_PRESENTER, "presenter name + email on slides")
+
+    # ---- key content markers (guards against silent content loss) ----
+    src_markers = [
+        ("toolbox phases", "PART 4 starts here"),
+        ("toolbox tool icons", "📡 nmap"),
+        ("toolbox catch/blind teaching", "Blind to:"),
+        ("tunisia gray zone card", "Not every leak is an attack"),
+        ("theory bridges", "One question first"),
+        ("roadmap acts", "🧑‍💻 the human job"),
+        ("law screenshot panel", "law-art16.png"),
+        ("sandbox QR", "qr-sandbox.png"),
+        ("slide 24 question", "does being small protect you"),
+        ("demo 6 animated flow", "demo6-keys.svg"),
+    ]
+    missing = [label for label, marker in src_markers if marker not in src]
+    check(len(missing) == 0, "key content markers present: " + ("missing " + ", ".join(missing) if missing else "all " + str(len(src_markers))))
     check(HAS_3D and page.evaluate("!!window.THREE"), "three.js loaded")
     check(page.evaluate("!!document.querySelector('#glitch3d canvas')"), "3D layer renders a canvas")
     check(page.evaluate("(window.__GLITCH3D && window.__GLITCH3D.state().ready) === true"),
