@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" role="img" aria-label="Animated flow: DevTools search finds the analytics key in the browser bundle; backend/.env carries committed secrets">
+  <style>
+    .mono { font-family: "JetBrains Mono", Consolas, monospace; }
+    .lab  { font-family: "Space Grotesk", "Segoe UI", sans-serif; }
+    .q, .res, .glowA, .hl1, .hl2, .stamp { opacity: 0; }
+    .q            { animation: qA 9s linear infinite; }
+    .res, .glowA  { animation: rA 9s linear infinite; }
+    .hl1, .hl2    { animation: hA 9s linear infinite; }
+    .stamp        { animation: sA 9s linear infinite; }
+    .caret        { animation: blink 0.9s steps(1) infinite; }
+    @keyframes qA { 0%,4% {opacity:0} 8%,30% {opacity:1} 36%,100% {opacity:0} }
+    @keyframes rA { 0%,12% {opacity:0} 16%,32% {opacity:1} 38%,100% {opacity:0} }
+    @keyframes hA { 0%,40% {opacity:0} 46%,68% {opacity:1} 74%,100% {opacity:0} }
+    @keyframes sA { 0%,52% {opacity:0} 58%,76% {opacity:1} 82%,100% {opacity:0} }
+    @keyframes blink { 50% {opacity:0} }
+  </style>
+
+  <!-- ══ window A · DevTools ══ -->
+  <rect x="8" y="10" width="784" height="252" rx="14" fill="#0b111f" stroke="#2a3c5e" stroke-width="2"/>
+  <rect x="8" y="10" width="784" height="40" rx="14" fill="#101a2e"/>
+  <circle cx="36" cy="30" r="7" fill="#ff5f57"/><circle cx="60" cy="30" r="7" fill="#febc2e"/><circle cx="84" cy="30" r="7" fill="#28c840"/>
+  <text x="104" y="36" class="lab" font-size="20" fill="#8aa0bf">DevTools · Sources</text>
+
+  <rect x="28" y="62" width="470" height="46" rx="8" fill="#0b111f" stroke="#37c8ff" stroke-width="1.5"/>
+  <circle cx="52" cy="85" r="7" fill="none" stroke="#8aa0bf" stroke-width="2"/>
+  <line x1="57" y1="90" x2="64" y2="97" stroke="#8aa0bf" stroke-width="2"/>
+  <g class="q">
+    <text x="74" y="94" class="mono" font-size="26" fill="#ffd6da" font-weight="700">sk_live</text>
+    <rect x="188" y="72" width="3" height="30" fill="#37c8ff" class="caret"/>
+  </g>
+  <rect x="600" y="66" width="168" height="38" rx="8" fill="#0e1626" stroke="#2a3c5e"/>
+  <text x="684" y="92" text-anchor="middle" class="mono" font-size="19" fill="#8aa0bf">Ctrl+Shift+F</text>
+
+  <text x="28" y="140" class="mono res" font-size="21" fill="#37c8ff">1 match in index-B4PVwY4S.js</text>
+  <rect x="426" y="162" width="222" height="34" rx="6" fill="rgba(255,200,87,.22)" class="glowA"/>
+  <text x="28" y="186" class="mono" font-size="24"><tspan fill="#cfe3ff">VITE_ANALYTICS_SECRET_KEY = </tspan><tspan fill="#ffd6da" font-weight="800">sk_live_51FAKE…</tspan></text>
+  <text x="28" y="226" class="mono res" font-size="20" fill="#8aa0bf">// anything prefixed VITE_ ships to EVERY visitor</text>
+
+  <text x="400" y="286" text-anchor="middle" class="lab" font-size="22" fill="#8aa0bf">the browser: this key ships to <tspan fill="#ffc857" font-weight="700">EVERY visitor</tspan></text>
+
+  <!-- ══ window B · the repo ══ -->
+  <rect x="8" y="316" width="784" height="204" rx="14" fill="#0b111f" stroke="#2a3c5e" stroke-width="2"/>
+  <rect x="8" y="316" width="784" height="36" rx="14" fill="#101a2e"/>
+  <rect x="24" y="318" width="190" height="34" rx="6" fill="#0b111f" stroke="#37c8ff" stroke-width="1"/>
+  <text x="40" y="341" class="mono" font-size="19" fill="#dfe9ff">backend/.env</text>
+
+  <rect x="322" y="360" width="378" height="32" fill="rgba(255,92,108,.20)" class="hl1"/>
+  <text x="36" y="384" class="mono" font-size="22" fill="#cfe3ff">AWS_SECRET_ACCESS_KEY=<tspan fill="#ff5c6c" font-weight="800">Zq3LrN8w+X1vT6yUo9PbK2sJdHfE</tspan></text>
+  <rect x="176" y="396" width="128" height="32" fill="rgba(255,92,108,.20)" class="hl2"/>
+  <text x="36" y="420" class="mono" font-size="22" fill="#cfe3ff">JWT_SECRET=<tspan fill="#ff5c6c" font-weight="800">secret123</tspan></text>
+
+  <g class="stamp">
+    <rect x="36" y="448" width="560" height="58" rx="12" fill="rgba(255,200,87,.08)" stroke="#ffc857" stroke-width="1.5"/>
+    <text x="52" y="474" class="lab" font-size="20" fill="#ffd6da">🔖 committed to git · history keeps everything</text>
+    <text x="52" y="497" class="lab" font-size="17" fill="#8aa0bf">deleting the file does NOT remove it from history</text>
+  </g>
+
+  <text x="400" y="546" text-anchor="middle" class="lab" font-size="22" fill="#8aa0bf">the repo: git history keeps it <tspan fill="#ff9e42" font-weight="700">forever</tspan></text>
+</svg>

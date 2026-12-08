@@ -37,7 +37,7 @@ window.__NARRATION = {
     /* 19 Demo 4        */ { lines: ["", "", "", "I copied the card... and signed it myself... The secret was secret123."] },
     /* 20 Theory 4      */ { lines: ["", "", "", "", "", "The browser cannot tell your text from real code. That is the whole problem."] },
     /* 21 Demo 5        */ { lines: ["", "", "", "It's called X.S.S., cross-site scripting... And it's stored: every future visitor runs it, not just the first one."] },
-    /* 22 Secrets       */ { lines: ["", "", "", "A secret in the browser is not a secret... It's a gift with a bow on it."] },
+    /* 22 Secrets       */ { lines: ["", "", "A secret in the browser is not a secret... It's a gift with a bow on it."] },
     /* 23 Tunisia       */ { lines: ["", "", "", "", "", "This is not somewhere else... This is here... And the law is here too."] },
     /* 24 Who+aftermath */ { lines: ["", "", "", "", "Nobody is too small to be scanned... Bots do not check your age, your grade, or your prize list."] },
     /* 25 Toolbox       */ { lines: ["", "", "", "", "", "These are the real tools... They find the surface. You will find the logic."] },

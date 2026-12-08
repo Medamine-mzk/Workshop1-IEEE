@@ -798,32 +798,22 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
   </section>
 
   <!-- ── 22 · Secrets ─────────────────────────────────────────────────── -->
-  <section data-label="Secrets in the open" data-speaker-notes="1:08-1:11 · TEACHER DEMO 6 (quick) · DO NOW on screen. DevTools, Sources, Ctrl+Shift+F, search sk_live. Then show backend/.env in the editor. Gitleaks finds all of it automatically.">
+  <section data-label="Secrets in the open" data-speaker-notes="1:08-1:11 · TEACHER DEMO 6 (quick) · DO NOW on screen: DevTools, Sources, Ctrl+Shift+F, search sk_live (the live half). The animated flow then shows the repo half: backend/.env with committed secrets and the git-history punchline, looping ~9 s. Click the panel to read it fullscreen. Gitleaks finds all of it automatically.">
     <span class="tchip">⏱ 1:08-1:11</span>
     <span class="chip pink" style="align-self:flex-start">🎬 TEACHER DEMO 6 · quick</span>
-    <span class="chip amber" style="align-self:flex-start; margin-top:12px">▶ DO NOW: DevTools → Sources → <b>Ctrl+Shift+F</b> → search <b>sk_live</b> · then show <b>backend/.env</b></span>
+    <span class="chip amber" style="align-self:flex-start; margin-top:12px">▶ DO NOW: DevTools → Sources → <b>Ctrl+Shift+F</b> → search <b>sk_live</b></span>
     <h2 style="margin-top:22px">While I'm here… <span class="amber">the keys were in the window</span></h2>
     <div class="split">
       <div>
-        <div class="term diff" data-step="1">
-          <div class="term-bar"><i></i><i></i><i></i><span>DevTools → Sources → search "sk_live"</span></div>
-          <pre><span class="r">VITE_ANALYTICS_SECRET_KEY = sk_live_51FAKE…</span>
-
-<span class="c">// anything prefixed VITE_ ships to EVERY visitor</span></pre>
-        </div>
-        <div class="term diff" data-step="2" style="margin-top:20px">
-          <div class="term-bar"><i></i><i></i><i></i><span>the backend folder, committed to git</span></div>
-          <pre><span class="r">AWS_SECRET_ACCESS_KEY=Zq3LrN8w+X1vT6yU…</span>
-<span class="r">JWT_SECRET=secret123</span>
-
-<span class="c">// deleting the file does NOT remove it from history</span></pre>
+        <div class="diagram" data-step="1">
+          <img src="assets/demo6-keys.svg" alt="Animated flow: DevTools search finds the analytics key in the browser bundle; backend/.env carries committed secrets" style="width:100%; height:auto; display:block; border-radius:16px">
         </div>
       </div>
       <div style="display:flex; flex-direction:column; gap:22px; justify-content:center;">
-        <div class="bubble" data-step="3" data-voice="A secret in the browser is not a secret... It's a gift with a bow on it."><span class="who">GLITCH · DEADPAN</span>A secret in the browser is not a secret. It's a gift with a bow on it.</div>
-        <span class="chip green" data-step="4" style="align-self:center">rule: secrets live in environment variables · rotate anything that ever leaked</span>
-        <div class="card" data-step="5"><h3>🔍 Catch it yourself</h3><p>Search your own repo for <code class="cyan">key</code>, <code class="cyan">secret</code>, <code class="cyan">sk_live</code>. Every hit: move it to <code>.env</code> (git-ignored) and rotate it.</p></div>
-        <span class="chip" data-step="5" style="align-self:center">tool of the trade: <b>gitleaks</b> · ran online → GitHub Actions</span>
+        <div class="bubble" data-step="2" data-voice="A secret in the browser is not a secret... It's a gift with a bow on it."><span class="who">GLITCH · DEADPAN</span>A secret in the browser is not a secret. It's a gift with a bow on it.</div>
+        <span class="chip green" data-step="3" style="align-self:center">rule: secrets live in environment variables · rotate anything that ever leaked</span>
+        <div class="card" data-step="4"><h3>🔍 Catch it yourself</h3><p>Search your own repo for <code class="cyan">key</code>, <code class="cyan">secret</code>, <code class="cyan">sk_live</code>. Every hit: move it to <code>.env</code> (git-ignored) and rotate it.</p></div>
+        <span class="chip" data-step="4" style="align-self:center">tool of the trade: <b>gitleaks</b> · ran online → GitHub Actions</span>
       </div>
     </div>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
