@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -98,8 +98,6 @@
   .cvss svg { width: 100%; height: auto; display: block; }
   .nvd { display: block; max-height: 140px; width: auto; max-width: 100%; margin: 12px auto 0; border-radius: 10px; background: #fff; }
   .nvd-cap { font-family: "JetBrains Mono", monospace; font-size: 19px; color: var(--faint); margin: 10px 0 0; }
-  .proof { width: 150px; height: 84px; object-fit: cover; object-position: left top;
-           border-radius: 8px; background: #fff; }
   .penalty { display: inline-block; margin-top: 14px; padding: 12px 22px; border-radius: 14px;
              background: rgba(255,92,108,.12); border: 1px solid rgba(255,92,108,.45);
              font-size: 34px; line-height: 1.4; color: #ffe3e6; }
@@ -827,54 +825,39 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
   <section data-label="Tunisia spotlight" data-speaker-notes="1:11-1:22. Five verified local cases, 2021 to 2025, each with a clickable proof (lightbox). 2021: INPDP warns students' data is violated daily across 300+ universities (webdo.tn). 2022: gang arrested selling 600k+ records for 15,000 DT (docs/08 claim check); ISIE publishes 9.2M voters' data, legally required per INPDP, not a hack (Mosaique FM). 2024: tunCERT, 23M threats blocked, 617,779 successful intrusions, ransomware +140% (elair-avocat.com). 2025: Crit Tunisie breach (entreprises-magazine.com). Decree-law 2022-54 art. 16: 3 months to 1 year + 10,000 DT. Report: ANSI / CERT.tn.">
     <span class="tchip">⏱ 1:11-1:17</span>
     <span class="chip red" style="align-self:flex-start">🇹🇳 TUNISIA SPOTLIGHT · verified cases · 2021-2025</span>
-    <h2 style="margin-top:16px">This is not <span class="red">"somewhere else"</span></h2>
+    <h2 style="margin-top:8px">This is not <span class="red">"somewhere else"</span></h2>
     <div class="row">
-      <div class="card" data-step="1" style="padding:18px 22px">
+      <div class="card" data-step="1" data-tip="INPDP = the national authority that protects personal data in Tunisia (Instance Nationale de la Protection des Donn&eacute;es Personnelles). It checks, warns, and can sanction institutions.">
         <h3>🪪 2021 · students' data</h3>
-        <p>The data authority (INPDP): students' personal data <b>violated daily</b> across 300+ universities.</p>
-        <div style="display:flex; align-items:center; gap:10px; margin-top:8px">
-          <img class="proof" src="assets/proof-inpdp-students.png" alt="INPDP warning screenshot (webdo.tn)">
-          <p class="nvd-cap" style="font-size:16px; margin:0">INPDP · webdo.tn · click</p>
-        </div>
+        <p>The data authority (INPDP): students' personal data <b>violated every day</b> in 300+ universities.</p>
+        <p class="nvd-cap" style="margin-top:8px">source: webdo.tn · Oct 2021</p>
       </div>
-      <div class="card" data-step="2" style="padding:18px 22px">
+      <div class="card" data-step="2" data-tip="Selling stolen data is itself a crime: decree-law 2022-54 punishes it with up to 3 years in prison.">
         <h3>👮 2022 · the arrest</h3>
-        <p>Police arrest a gang selling <b>600,000+ Tunisians' data</b> for 15,000 dinars.</p>
-        <div style="display:flex; align-items:center; gap:10px; margin-top:8px">
-          <img class="proof" src="assets/proof-claimcheck.png" alt="The kit's claim check (docs/08)">
-          <p class="nvd-cap" style="font-size:16px; margin:0">claim check · docs/08 · click</p>
-        </div>
+        <p>Police arrested a <b>group</b> that sold the data of <b>600,000+ Tunisians</b> for 15,000 dinars.</p>
+        <p class="nvd-cap" style="margin-top:8px">source: docs/08 claim check · tunisnow.tn · March 2022</p>
       </div>
-      <div class="card" data-step="3" style="padding:18px 22px">
+      <div class="card" data-step="3" data-tip="ISIE = the Independent High Authority for Elections. It runs elections and keeps the voter list; the law requires that list to be public.">
         <h3>🗳 2022 · the voter list</h3>
-        <p>The elections authority publishes <b>9.2M voters' data</b>. Legally required, so not a hack.</p>
-        <div style="display:flex; align-items:center; gap:10px; margin-top:8px">
-          <img class="proof" src="assets/proof-isie-inpdp.png" alt="INPDP: the publication is legal (Mosaique FM)">
-          <p class="nvd-cap" style="font-size:16px; margin:0">INPDP · Mosaique FM · click</p>
-        </div>
+        <p>The elections authority published <b>9.2 million voters' data</b> online. Legal, yes. Dangerous, also.</p>
+        <p class="nvd-cap" style="margin-top:8px">source: INPDP via Mosaique FM · Oct 2022</p>
       </div>
     </div>
-    <div class="row" style="margin-top:20px">
-      <div class="card accent" data-step="4" style="padding:18px 22px">
+    <div class="row" style="margin-top:12px">
+      <div class="card accent" data-step="4" data-tip="tunCERT = Tunisia's national CERT (Computer Emergency Response Team), part of ANCS, the national cybersecurity agency. It watches attacks nationwide.">
         <h3>🤖 2024 · the national CERT</h3>
-        <p>tunCERT: <b>23M threats blocked</b>, 617,779 successful intrusions, ransomware up 140%.</p>
-        <div style="display:flex; align-items:center; gap:10px; margin-top:8px">
-          <img class="proof" src="assets/proof-tuncert-2024.png" alt="tunCERT 2024 figures (elair-avocat.com)">
-          <p class="nvd-cap" style="font-size:16px; margin:0">tunCERT · elair-avocat.com · click</p>
-        </div>
+        <p>tunCERT 2024: <b>23 million threats blocked</b>, 617,779 successful intrusions. Ransomware: up 140%.</p>
+        <p class="nvd-cap" style="margin-top:8px">source: tunCERT annual report · via elair-avocat.com</p>
       </div>
-      <div class="card" data-step="5" style="padding:18px 22px">
+      <div class="card" data-step="5" data-tip="Crit is a large French recruitment group; Crit Tunisie and Crit RH are its Tunisian branches. The 2025 cyberattack leaked their data.">
         <h3>🏢 2025 · a company breach</h3>
-        <p>Crit Tunisie: a cyberattack leaks employee data. Companies too, not only states.</p>
-        <div style="display:flex; align-items:center; gap:10px; margin-top:8px">
-          <img class="proof" src="assets/proof-crit-2025.png" alt="Crit Tunisie breach (entreprises-magazine.com)">
-          <p class="nvd-cap" style="font-size:16px; margin:0">Crit · entreprises-magazine.com · click</p>
-        </div>
+        <p>A cyberattack leaked data at Crit Tunisie. It happens to companies too, not only to states.</p>
+        <p class="nvd-cap" style="margin-top:8px">source: entreprises-magazine.com · 2025</p>
       </div>
     </div>
-    <div class="row" style="margin-top:20px; align-items:stretch" data-step="5">
+    <div class="row" style="margin-top:12px; align-items:stretch" data-step="5">
       <span class="chip amber" style="flex:1; align-items:center; white-space:normal">⚖ decree-law 2022-54 art. 16: 3 months to 1 year + 10,000 DT · report incidents: ANSI / CERT.tn</span>
-      <div class="bubble" data-step="5" data-voice="This is not somewhere else... This is here... And the law is here too." style="align-self:center"><span class="who">GLITCH · SOBER</span>This is not somewhere else. <b>This is here.</b> And the law is here too.</div>
+      <div class="bubble" data-step="5" data-voice="This is here... And the law is here too." style="align-self:center"><span class="who">GLITCH · SOBER</span>This is here. <b>And the law is here too.</b></div>
     </div>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
   </section>
