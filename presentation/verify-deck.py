@@ -306,6 +306,9 @@ with sync_playwright() as pw:
         page.keyboard.press("ArrowRight")
         page.wait_for_timeout(120)
     check(label.startswith("Real story"), f"walk reached the story slide (label='{label}')")
+    # the fast walk keeps landing reveals inside the 2.5 s leave-cooldown;
+    # wait it out BEFORE revealing the story bubble, so the summon fires cleanly
+    page.wait_for_timeout(2700)
     for _ in range(10):
         if bubble_visible(page):
             break
