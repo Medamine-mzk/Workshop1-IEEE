@@ -25,7 +25,7 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-DECK_NAME = sys.argv[1] if len(sys.argv) > 1 else "ieee-w1-deck.html"
+DECK_NAME = sys.argv[1] if len(sys.argv) > 1 else "ieee-talk-deck.html"
 DECK = HERE / DECK_NAME
 STEM = DECK.stem
 OUT = HERE / "export"
@@ -39,7 +39,10 @@ chunks = src.split("<section")[1:]
 slides = []  # number of data-step elements per slide
 for c in chunks:
     body = c.split("</section>")[0]
-    slides.append(len(re.findall(r'data-step="', body)))
+    # effective steps = the MAX step value (several elements may share one step;
+    # counting occurrences would over-press and desync the walk)
+    vals = [int(v) for v in re.findall(r'data-step="(\d+)"', body)]
+    slides.append(max(vals) if vals else 0)
 print(f"Deck: {len(slides)} slides, steps per slide: {slides}")
 
 # ── 2. serve the folder ──────────────────────────────────────────────────────
