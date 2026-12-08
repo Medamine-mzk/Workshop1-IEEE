@@ -882,27 +882,6 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
   </section>
 
   <!-- ── 25 · The pentester's toolbox ─────────────────────────────────── -->
-  <!-- ── 26 · The scanners ────────────────────────────────────────────── -->
-  <section data-label="The pentester's toolbox" data-speaker-notes="1:20-1:21. Name the tools per phase, one sentence each. Prediction prompt first, then Codespaces live on the projector: repo → Code → Codespaces → run nmap, then gobuster from TOOLBOX.md (~40 s). gobuster finds /api/debug/env and /api/files; say it now, it sets up the ZAP-reveal twist (the smart scanner missed what the brute-forcer found). Everything also ran online: Actions → Workshop scan summary.">
-    <span class="tchip">⏱ 1:20-1:21</span>
-    <p class="kicker">The pentester's toolbox</p>
-    <h2>Four phases. <span class="grad">Real tools.</span></h2>
-    <div class="row">
-      <div class="card" data-step="1"><h3>🔍 Discover</h3><p><b class="cyan">nmap</b> ports &amp; banners · <b class="cyan">gobuster</b> hidden paths.</p></div>
-      <div class="card" data-step="2"><h3>🤖 Scan</h3><p><b class="cyan">ZAP</b> full web scan · <b class="cyan">nikto</b> known issues.</p></div>
-    </div>
-    <div class="row" style="margin-top:24px">
-      <div class="card" data-step="3"><h3>🎯 Exploit</h3><p><b class="cyan">sqlmap</b> dumps the users table · <b class="cyan">jwt.io</b> forges the token.</p></div>
-      <div class="card" data-step="4"><h3>🔑 Secrets &amp; code</h3><p><b class="cyan">gitleaks</b> committed keys · <b class="cyan">semgrep</b> bad patterns.</p></div>
-    </div>
-    <p class="audience-prompt" style="margin-top:24px" data-step="5">🙋 Prediction: what will <b>gobuster</b> discover that we never showed you?</p>
-    <div class="row" style="margin-top:18px; align-items:stretch">
-      <span class="chip" data-step="5" style="flex:1; align-items:center; white-space:normal">🖥 they all ran online: <b>GitHub → Actions → Workshop scan</b></span>
-      <span class="chip green" data-step="5" style="flex:1; align-items:center; white-space:normal">📱 yours, zero install: <b>Code → Codespaces</b> → commands in <b>TOOLBOX.md</b></span>
-    </div>
-    <div class="bubble" style="align-self:center; margin-top:16px" data-step="5" data-voice="These are the real tools... They find the surface. You will find the logic."><span class="who">GLITCH · HANDING OVER THE KEYS</span>These are the <b>real</b> tools. They find the <b>surface</b>. You will find the <b>logic</b>.</div>
-    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
-  </section>
 
   <section data-label="The scanners" data-speaker-notes="1:21-1:26. Good news part 1: you don't do this by hand. Machines help. Each card also names what the machine CANNOT see. That's the cliffhanger for the reveal.">
     <span class="tchip">⏱ 1:21-1:26</span>
@@ -919,7 +898,7 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
   </section>
 
-  <!-- ── 27 · Live scans ──────────────────────────────────────────────── -->
+  <!-- ── 26 · Live scans ──────────────────────────────────────────────── -->
   <section data-label="Live scan" data-speaker-notes="1:26-1:31 · TEACHER DEMO 7 · DO NOW on screen. npm audit in app/backend (9 advisories), gitleaks dir app (4 leaks). Optional semgrep combined command. Keep it brisk; the punchline is the NEXT slide.">
     <span class="tchip">⏱ 1:26-1:31</span>
     <span class="chip pink" style="align-self:flex-start">🎬 TEACHER DEMO 7 · live</span>
@@ -946,7 +925,7 @@ aws-style key in .env</span></pre>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
   </section>
 
-  <!-- ── 28 · ZAP reveal ──────────────────────────────────────────────── -->
+  <!-- ── 27 · ZAP reveal ──────────────────────────────────────────────── -->
   <section data-label="What the robots missed" data-speaker-notes="1:31-1:36. The core insight of the day, one strike at a time. ZAP (full authenticated active scan) found path traversal + headers, and missed ALL of this. Here is the human's job description.">
     <span class="tchip">⏱ 1:31-1:36</span>
     <h2>What the robots <span class="red">did not see</span></h2>
@@ -972,7 +951,7 @@ aws-style key in .env</span></pre>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
   </section>
 
-  <!-- ── 29 · The human job ───────────────────────────────────────────── -->
+  <!-- ── 28 · The human job ───────────────────────────────────────────── -->
   <section data-label="The human job" data-speaker-notes="1:36-1:39. The four habits that found everything the robots missed. Anyone can learn them. That's the hopeful message.">
     <span class="tchip">⏱ 1:36-1:39</span>
     <h2>The human's job: <span class="grad">four habits</span></h2>
@@ -987,7 +966,7 @@ aws-style key in .env</span></pre>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
   </section>
 
-  <!-- ── 30 · How a fix looks ─────────────────────────────────────────── -->
+  <!-- ── 29 · How a fix looks ─────────────────────────────────────────── -->
   <section data-label="How a fix looks" data-speaker-notes="1:39-1:43. Show the diff in the editor after this slide if time allows. The ownership one-liner is the transferable pattern. Say it out loud twice.">
     <span class="tchip">⏱ 1:39-1:43</span>
     <h2>How a fix <span class="green">actually</span> looks</h2>
@@ -1012,7 +991,7 @@ aws-style key in .env</span></pre>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
   </section>
 
-  <!-- ── 31 · Verify + residual ───────────────────────────────────────── -->
+  <!-- ── 30 · Verify + residual ───────────────────────────────────────── -->
   <section data-label="Verify · and what's left" data-speaker-notes="1:43-1:46. I ran the scoreboard: 18 planted flaws, replayable attacks, 18/18 closed after fixing, sanity checks green. And that still doesn't mean 'secure'. Name residual risks; that maturity earns respect.">
     <span class="tchip">⏱ 1:43-1:46</span>
     <h2>Proof, and <span class="amber">humility</span></h2>
@@ -1036,7 +1015,7 @@ after:   <span class="p">18/18</span> <span class="c">· app still works</span>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
   </section>
 
-  <!-- ── 32 · Take-home checklist ─────────────────────────────────────── -->
+  <!-- ── 31 · Take-home checklist ─────────────────────────────────────── -->
   <section data-label="Take it home" data-speaker-notes="1:46-1:49. Full checklist lives on the student worksheet. Six lines here; each one is a disease we saw today. Read the last line slowly: AI wrote this talk; you verify it.">
     <span class="tchip">⏱ 1:46-1:49</span>
     <h2>Your <span class="grad">app security checklist</span></h2>
@@ -1055,7 +1034,7 @@ after:   <span class="p">18/18</span> <span class="c">· app still works</span>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
   </section>
 
-  <!-- ── 33 · Closing ─────────────────────────────────────────────────── -->
+  <!-- ── 32 · Closing ─────────────────────────────────────────────────── -->
   <section data-label="Thank you" data-speaker-notes="1:49-1:53. Clinic invite (docs/09): bring any app you're building (PFE, Horizon-UP pitch, club project) and we apply the checklist together. QR = the student kit on GitHub (the repo). Regenerate all deck QRs with python presentation/make-qrs.py. Photo with Glitch on screen.">
     <span class="tchip">⏱ 1:49-1:53</span>
     <div class="split">
