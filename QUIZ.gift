@@ -1,5 +1,5 @@
 // IEEE W1 · "Is Your App Really Safe?" — understanding quiz
-// 10 questions: 6 multiple choice, 2 true/false, 2 short answer.
+// 10 questions: 6 multiple choice (MCQ), 2 true/false (T/F), 2 single answer (SAQ: the student types one answer; the = lines are synonyms Moodle accepts for it).
 // Every question tests a concept the students watched live on CampusShop.
 // Import in Moodle: course > Question bank > Import > GIFT format.
 // Correct answer positions already vary in this file; you can also tick "shuffle answers" per question.
@@ -15,7 +15,7 @@ $CATEGORY: $course$/IEEE W1
 
 ::Stored review::Alice posts a review that contains a hidden &lt;img&gt; tag wired to run script the moment it fails to load. True or False: days later, a visitor who never logged in opens that product page and the payload runs in their browser, because it was stored with the review. {TRUE#Correct: the payload is saved with the review, so every future visitor executes it. That is why the fix renders reviews as plain text, never as HTML.}
 
-::Deleted key::A developer finds the AWS-style key committed in backend/.env. She deletes the file and pushes. One minute later, a student still finds the same key. Where is the student looking? (short answer) {
+::Deleted key::A developer finds the AWS-style key committed in backend/.env. She deletes the file and pushes. One minute later, a student still finds the same key. Where is the student looking? (single answer) {
 =in the git history #Correct: old commits still carry the file. Deleting hides the key from the future, not from the past. The key must be rotated.
 =git history
 =the git history
@@ -49,7 +49,7 @@ $CATEGORY: $course$/IEEE W1
 ~An attacker added that route during the scan #Nobody modified the server. The route shipped with the app.
 }
 
-::The safe query::After the fix, the login reads: WHERE username \= ? AND password \= ? , and the values travel separately from the SQL text. What is this technique called? (one or two words) {
+::The safe query::After the fix, the login reads: WHERE username \= ? AND password \= ? , and the values travel separately from the SQL text. What is this technique called? (single answer, one or two words) {
 =parameterized query #Correct: the database treats the values as data, never as code. Also called prepared statements or placeholders.
 =parameterized queries
 =prepared statement
