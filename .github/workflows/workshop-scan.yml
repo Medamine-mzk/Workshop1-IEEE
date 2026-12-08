@@ -36,14 +36,14 @@ jobs:
       # ---------- 3 · gitleaks (finds the planted fake secrets) ----------
       - name: gitleaks
         run: |
-          curl -sSL -o gitleaks.tgz https://github.com/gitleaks/gitleaks/releases/download/v8.21.2/gitleaks_8.21.2_linux_x64.tar.gz
-          tar xzf gitleaks.tgz gitleaks
+          curl -fsSL -o gitleaks.tgz https://github.com/gitleaks/gitleaks/releases/download/v8.21.2/gitleaks_8.21.2_linux_x64.tar.gz || echo "download failed"
+          tar xzf gitleaks.tgz gitleaks || echo "extract failed"
           ./gitleaks dir . --no-banner --report-path gitleaks-report.txt --report-format text 2>&1 | tee gitleaks-log.txt || true
 
       # ---------- 4 · semgrep (dangerous code patterns) ----------
       - name: semgrep
         run: |
-          pip install semgrep --quiet
+          python3 -m pip install --quiet --break-system-packages semgrep || python3 -m pip install --quiet semgrep || echo "semgrep install failed"
           semgrep scan --config p/expressjs --metrics=off \
             pfe-security-workshop/pfe-security-workshop/app/backend \
             2>&1 | tee semgrep-log.txt | tail -40 || true
@@ -51,7 +51,7 @@ jobs:
       # ---------- 5 · nmap (discovery: what is exposed?) ----------
       - name: nmap · discovery
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq nmap >/dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq nmap >/dev/null || true
           HOSTU="${SANDBOX_URL#*//}"
           { echo "\$ nmap -Pn -sV --script http-title,http-methods -p 80,443 $HOSTU"
             nmap -Pn -sV --script http-title,http-methods -p 80,443 "$HOSTU" ; } \
@@ -60,8 +60,8 @@ jobs:
       # ---------- 6 · gobuster (finds the hidden endpoints) ----------
       - name: gobuster · hidden endpoints
         run: |
-          curl -sSL -o gobuster.tgz https://github.com/OJ/gobuster/releases/download/v3.6.0/gobuster_3.6.0_linux_amd64.tar.gz
-          tar xzf gobuster.tgz gobuster
+          curl -fsSL -o gobuster.tgz https://github.com/OJ/gobuster/releases/download/v3.8.2/gobuster_Linux_x86_64.tar.gz || echo "download failed"
+          tar xzf gobuster.tgz gobuster || echo "extract failed"
           { echo "\$ gobuster dir -u \$URL -w tools/wordlists/web-paths.txt -t 20 --no-error"
             ./gobuster dir -u "$SANDBOX_URL" \
               -w pfe-security-workshop/pfe-security-workshop/tools/wordlists/web-paths.txt \
@@ -70,7 +70,7 @@ jobs:
       # ---------- 7 · sqlmap (automates demo 1-2, dumps the users table) ----------
       - name: sqlmap · live dump
         run: |
-          pip install sqlmap --quiet
+          python3 -m pip install --quiet --break-system-packages sqlmap || python3 -m pip install --quiet sqlmap || echo "sqlmap install failed"
           { echo "\$ sqlmap -u \"\$URL/api/products?q=lamp\" --batch --technique=UE --dump -T users"
             sqlmap -u "${SANDBOX_URL}/api/products?q=lamp" --batch --threads=2 \
               --technique=UE --dump -T users 2>&1 | tee sqlmap-log.txt | tail -70 ; } || true
@@ -78,14 +78,14 @@ jobs:
       # ---------- 8 · nikto (known server/config issues) ----------
       - name: nikto
         run: |
-          sudo apt-get install -y -qq nikto >/dev/null
+          sudo apt-get install -y -qq nikto >/dev/null || true
           timeout 240 nikto -h "$SANDBOX_URL" -o nikto-report.txt 2>&1 | tee nikto-log.txt | tail -50 || true
 
       # ---------- 9 · ZAP baseline scan against the LIVE sandbox ----------
       - name: ZAP baseline scan (live sandbox)
         if: ${{ env.SANDBOX_URL != '' }}
         run: |
-          docker pull ghcr.io/zaproxy/zaproxy:stable
+          docker pull ghcr.io/zaproxy/zaproxy:stable || true
           docker run --rm -v "$PWD:/zap/wrk" ghcr.io/zaproxy/zaproxy:stable \
             zap-baseline.py -t "${{ env.SANDBOX_URL }}" -a -I -r zap-report.html \
             2>&1 | tee zap-log.txt | tail -60 || true
