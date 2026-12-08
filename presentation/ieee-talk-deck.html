@@ -881,43 +881,85 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.6</div>
   </section>
 
-  <!-- ── 25 · The pentester's toolbox ─────────────────────────────────── -->
-
-  <section data-label="The pentester's toolbox" data-speaker-notes="1:20-1:26. PART 4 starts here. Bridge: the machines are ready. Four phases with icons, each card teaching what the tools catch AND what they are blind to. Prediction first, then Codespaces live: nmap + gobuster (~40 s). Everything also ran online: Actions → Workshop scan summary.">
-    <span class="tchip">⏱ 1:20-1:26</span>
+  <!-- ── 25 · The pentester's toolbox · opener ────────────────────────── -->
+  <section data-label="The pentester's toolbox" data-speaker-notes="1:20-1:22. PART 4 starts here. Question first: which tool finds the most, and which misses the worst bug? Then the four-phase map. Each phase gets its own slide next; Codespaces live on the phase slides. Everything ran online: Actions → Workshop scan summary.">
+    <span class="tchip">⏱ 1:20-1:22</span>
     <p class="kicker">PART 4 starts here</p>
     <h2 style="margin-top:4px">The pentester's <span class="grad">toolbox</span></h2>
-    <p class="lead" style="margin-top:2px; font-size:34px" data-step="1">The machines are ready. Watch what they catch… and what they <b>cannot</b>.</p>
-    <div class="row" style="margin-top:8px">
-      <div class="card" data-step="2" data-tip="nmap = network discovery (ports, services, banners). gobuster = directory brute-force with a wordlist. Both preinstalled in Codespaces; commands in TOOLBOX.md." style="padding:18px 22px"
-        <h3>🔍 Discover</h3>
-        <p><b>📡 nmap</b> + <b>🚪 gobuster</b>: ports and hidden paths.<br><span class="green">Catches:</span> the hidden /api/debug/env<br><span class="red">Blind to:</span> everything behind logic.</p>
-      </div>
-      <div class="card" data-step="3" data-tip="ZAP = full web scanner (OWASP project). nikto = known server and configuration issues. The CI runs both against the live sandbox." style="padding:18px 22px"
-        <h3>🤖 Scan</h3>
-        <p><b>🕷 ZAP</b> + <b>🧯 nikto</b>: full web scan, known issues.<br><span class="green">Catches:</span> missing security headers<br><span class="red">Blind to:</span> the SQL injection you watched live.</p>
-      </div>
+    <p class="lead" style="margin-top:2px; font-size:34px" data-step="1">The machines are ready. Two questions before they start: which tool finds the <b>most</b>… and which misses the <b>worst</b> bug?</p>
+    <div class="row" style="margin-top:14px">
+      <div class="card" data-step="2" style="padding:16px 20px"><h3>🔍 Discover</h3><p>📡 nmap + 🚪 gobuster: what is running, what is hidden.</p></div>
+      <div class="card" data-step="2" style="padding:16px 20px"><h3>🤖 Scan</h3><p>🕷 ZAP + 🧯 nikto: the full web surface, automatically.</p></div>
     </div>
-    <div class="row" style="margin-top:20px">
-      <div class="card" data-step="4" data-tip="sqlmap = automated SQL injection with data extraction. jwt.io = decode tokens and re-sign them with a known secret." style="padding:18px 22px"
-        <h3>🎯 Exploit</h3>
-        <p><b>🐍 sqlmap</b> + <b>🎟 jwt.io</b>: dump tables, forge tokens.<br><span class="green">Catches:</span> what you typed by hand<br><span class="red">Blind to:</span> brand-new ideas.</p>
-      </div>
-      <div class="card" data-step="5" data-tip="gitleaks = committed secrets. semgrep = dangerous code patterns. npm audit = published library CVEs. All three run in CI on every push." style="padding:18px 22px"
-        <h3>🔑 Secrets &amp; code</h3>
-        <p><b>🔑 gitleaks</b> + <b>🔬 semgrep</b> + <b>📦 npm audit</b>: keys, patterns, old libraries.<br><span class="green">Catches:</span> the planted keys<br><span class="red">Blind to:</span> weak secrets like secret123.</p>
-      </div>
+    <div class="row" style="margin-top:16px">
+      <div class="card" data-step="3" style="padding:16px 20px"><h3>🎯 Exploit</h3><p>🐍 sqlmap + 🎟 jwt.io: turn findings into access.</p></div>
+      <div class="card" data-step="3" style="padding:16px 20px"><h3>🔑 Secrets &amp; code</h3><p>🔑 gitleaks + 🔬 semgrep + 📦 npm audit: keys and patterns.</p></div>
     </div>
-    <p class="audience-prompt" style="margin-top:10px" data-step="6">🙋 Prediction: which tool finds the most — and which misses the worst bug?</p>
-    <div class="row" style="margin-top:10px" data-step="6">
-      <span class="chip" style="flex:1; align-items:center; white-space:normal">🖥 they all ran online: <b>GitHub → Actions → Workshop scan</b></span>
-      <span class="chip green" style="flex:1; align-items:center; white-space:normal">📱 yours, zero install: <b>Code → Codespaces</b> → commands in <b>TOOLBOX.md</b></span>
+    <div class="row" style="margin-top:16px" data-step="4">
+      <span class="chip" style="flex:1; align-items:center; white-space:normal">🖥 ran online: <b>Actions → Workshop scan</b></span>
+      <span class="chip green" style="flex:1; align-items:center; white-space:normal">📱 yours: <b>Codespaces → TOOLBOX.md</b></span>
     </div>
-    <div class="bubble" style="align-self:center; margin-top:8px" data-step="6" data-voice="These are the real tools... They find the surface. You will find the logic."><span class="who">GLITCH · HANDING OVER THE KEYS</span>These are the <b>real</b> tools. They find the <b>surface</b>. You will find the <b>logic</b>.</div>
+    <div class="bubble" style="align-self:center; margin-top:14px" data-step="4" data-voice="These are the real tools... They find the surface. You will find the logic."><span class="who">GLITCH · HANDING OVER THE KEYS</span>These are the <b>real</b> tools. They find the <b>surface</b>. You will find the <b>logic</b>.</div>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.6</div>
   </section>
 
-  <!-- ── 26 · Live scans ──────────────────────────────────────────────── -->
+  <!-- ── 26 · Toolbox 1/4 · Discover ──────────────────────────────────── -->
+  <section data-label="Toolbox 1 · discover" data-speaker-notes="1:22-1:23. Phase 1 of 4: discovery. nmap shows open ports and service banners; gobuster finds pages and endpoints nobody linked. Together they draw the map of what is running. Sees: open ports, hidden pages. Misses: who owns what. Next: the full web scan.">
+    <span class="tchip">⏱ 1:22-1:23</span>
+    <p class="kicker">PART 4 · the toolbox (1/4)</p>
+    <h2 style="margin-top:4px">🔍 Discover — <span class="cyan">what is running?</span></h2>
+    <div class="card" data-step="1" style="padding:26px 30px" data-tip="nmap = network discovery: open ports, services, banners. gobuster = directory brute-force with a wordlist. Both preinstalled in Codespaces; commands in TOOLBOX.md.">
+      <h3 style="font-size:44px">📡 nmap <span class="dim" style="font-size:24px">+ 🚪 gobuster</span></h3>
+      <p style="font-size:33px">nmap: every open port and service banner.<br>gobuster: pages and endpoints nobody linked.</p>
+      <p style="font-size:31px; margin-top:16px"><span class="green">✅ Sees:</span> open ports, hidden pages<br><span class="red">🚫 Misses:</span> who owns what</p>
+    </div>
+    <div class="bubble" data-step="2" data-voice="nmap and gobuster knock on every door... Whatever answers, they note it." style="align-self:center; margin-top:16px"><span class="who">GLITCH · KNOCKING</span>nmap and gobuster knock on <b>every door</b>. Whatever answers, they note it.</div>
+    <span class="chip amber" data-step="2" style="align-self:center">next: the full web scan →</span>
+  </section>
+
+  <!-- ── 27 · Toolbox 2/4 · Scan ──────────────────────────────────────── -->
+  <section data-label="Toolbox 2 · scan" data-speaker-notes="1:23-1:24. Phase 2 of 4: scanning. ZAP crawls and attacks every page, form and header of the web app; nikto checks known server and configuration issues. Sees: missing security headers. Misses: the login hack from demo 1. Next: the automated injection.">
+    <span class="tchip">⏱ 1:23-1:24</span>
+    <p class="kicker">PART 4 · the toolbox (2/4)</p>
+    <h2 style="margin-top:4px">🤖 Scan — <span class="cyan">the full surface, automatically</span></h2>
+    <div class="card" data-step="1" style="padding:26px 30px" data-tip="ZAP = the OWASP Zed Attack Proxy: crawls the app, attacks every page, form and header. nikto = known server and configuration issues. The CI runs both against the live sandbox.">
+      <h3 style="font-size:44px">🕷 ZAP <span class="dim" style="font-size:24px">+ 🧯 nikto</span></h3>
+      <p style="font-size:33px">ZAP: every page, form and header, attacked automatically.<br>nikto: known server and configuration issues.</p>
+      <p style="font-size:31px; margin-top:16px"><span class="green">✅ Sees:</span> missing security headers<br><span class="red">🚫 Misses:</span> the login hack you watched (demo 1)</p>
+    </div>
+    <div class="bubble" data-step="2" data-voice="Z.A.P. reads every page you serve... But it cannot think like you." style="align-self:center; margin-top:16px"><span class="who">GLITCH · READING</span>ZAP reads <b>every page you serve</b>. But it cannot <b>think like you</b>.</div>
+    <span class="chip amber" data-step="2" style="align-self:center">next: the automated injection →</span>
+  </section>
+
+  <!-- ── 28 · Toolbox 3/4 · Exploit ───────────────────────────────────── -->
+  <section data-label="Toolbox 3 · exploit" data-speaker-notes="1:24-1:25. Phase 3 of 4: exploitation. sqlmap automates the injection from demos 1-2 and can dump the users table; jwt.io forges admin tokens with a known secret. Sees: the bugs you found by hand, faster. Misses: ideas nobody wrote a rule for. Next: the secrets hunt.">
+    <span class="tchip">⏱ 1:24-1:25</span>
+    <p class="kicker">PART 4 · the toolbox (3/4)</p>
+    <h2 style="margin-top:4px">🎯 Exploit — <span class="cyan">turn findings into access</span></h2>
+    <div class="card" data-step="1" style="padding:26px 30px" data-tip="sqlmap = automated SQL injection with data extraction. jwt.io = decode tokens and re-sign them with a known secret. sqlmap runs in CI against the live sandbox.">
+      <h3 style="font-size:44px">🐍 sqlmap <span class="dim" style="font-size:24px">+ 🎟 jwt.io</span></h3>
+      <p style="font-size:33px">sqlmap: the injection from demo 1, automated, dumping the users table.<br>jwt.io: forge an admin token with a known secret.</p>
+      <p style="font-size:31px; margin-top:16px"><span class="green">✅ Sees:</span> the bugs you found by hand, faster<br><span class="red">🚫 Misses:</span> ideas nobody wrote a rule for</p>
+    </div>
+    <div class="bubble" data-step="2" data-voice="sqlmap does in one minute what took you five... Machines repeat, humans invent." style="align-self:center; margin-top:16px"><span class="who">GLITCH · EFFICIENT</span>sqlmap does in <b>one minute</b> what took you <b>five</b>. Machines repeat, humans invent.</div>
+    <span class="chip amber" data-step="2" style="align-self:center">next: the secrets hunt →</span>
+  </section>
+
+  <!-- ── 29 · Toolbox 4/4 · Secrets ───────────────────────────────────── -->
+  <section data-label="Toolbox 4 · secrets" data-speaker-notes="1:25-1:26. Phase 4 of 4: secrets and code. gitleaks finds committed keys in code and git history; semgrep finds dangerous code patterns; npm audit lists vulnerable libraries. Sees: the fake keys in the repo. Misses: weak secrets like secret123. Next: watch them work live.">
+    <span class="tchip">⏱ 1:25-1:26</span>
+    <p class="kicker">PART 4 · the toolbox (4/4)</p>
+    <h2 style="margin-top:4px">🔑 Secrets &amp; code — <span class="cyan">what should never be public</span></h2>
+    <div class="card" data-step="1" style="padding:26px 30px" data-tip="gitleaks = committed secrets in code and git history. semgrep = dangerous code patterns. npm audit = published library CVEs. All three run in CI on every push.">
+      <h3 style="font-size:44px">🔑 gitleaks <span class="dim" style="font-size:24px">+ 🔬 semgrep + 📦 npm audit</span></h3>
+      <p style="font-size:33px">gitleaks: keys committed in code and git history.<br>semgrep: dangerous patterns. npm audit: old libraries.</p>
+      <p style="font-size:31px; margin-top:16px"><span class="green">✅ Sees:</span> the fake keys in the repo<br><span class="red">🚫 Misses:</span> weak secrets like secret123</p>
+    </div>
+    <div class="bubble" data-step="2" data-voice="gitleaks reads your history like a detective... Nothing you committed stays hidden." style="align-self:center; margin-top:16px"><span class="who">GLITCH · DETECTIVE</span>gitleaks reads your history like a <b>detective</b>. Nothing you committed stays hidden.</div>
+    <span class="chip amber" data-step="2" style="align-self:center">next: watch them work, live →</span>
+  </section>
+
+  <!-- ── 30 · Live scans ──────────────────────────────────────────────── -->
   <section data-label="Live scan" data-speaker-notes="1:26-1:31 · TEACHER DEMO 7 · DO NOW on screen. npm audit in app/backend (9 advisories), gitleaks dir app (4 leaks). Optional semgrep combined command. Keep it brisk; the punchline is the NEXT slide.">
     <span class="tchip">⏱ 1:26-1:31</span>
     <span class="chip pink" style="align-self:flex-start">🎬 TEACHER DEMO 7 · live</span>
@@ -944,7 +986,7 @@ aws-style key in .env</span></pre>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.6</div>
   </section>
 
-  <!-- ── 27 · ZAP reveal ──────────────────────────────────────────────── -->
+  <!-- ── 31 · ZAP reveal ──────────────────────────────────────────────── -->
   <section data-label="What the robots missed" data-speaker-notes="1:31-1:36. The core insight of the day, one strike at a time. ZAP (full authenticated active scan) found path traversal + headers, and missed ALL of this. Here is the human's job description.">
     <span class="tchip">⏱ 1:31-1:36</span>
     <h2>What the robots <span class="red">did not see</span></h2>
@@ -970,7 +1012,7 @@ aws-style key in .env</span></pre>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.6</div>
   </section>
 
-  <!-- ── 28 · The human job ───────────────────────────────────────────── -->
+  <!-- ── 32 · The human job ───────────────────────────────────────────── -->
   <section data-label="The human job" data-speaker-notes="1:36-1:39. The four habits that found everything the robots missed. Anyone can learn them. That's the hopeful message.">
     <span class="tchip">⏱ 1:36-1:39</span>
     <h2>The human's job: <span class="grad">four habits</span></h2>
@@ -985,7 +1027,7 @@ aws-style key in .env</span></pre>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.6</div>
   </section>
 
-  <!-- ── 29 · How a fix looks ─────────────────────────────────────────── -->
+  <!-- ── 33 · How a fix looks ─────────────────────────────────────────── -->
   <section data-label="How a fix looks" data-speaker-notes="1:39-1:43. Show the diff in the editor after this slide if time allows. The ownership one-liner is the transferable pattern. Say it out loud twice.">
     <span class="tchip">⏱ 1:39-1:43</span>
     <h2>How a fix <span class="green">actually</span> looks</h2>
@@ -1010,7 +1052,7 @@ aws-style key in .env</span></pre>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.6</div>
   </section>
 
-  <!-- ── 30 · Verify + residual ───────────────────────────────────────── -->
+  <!-- ── 34 · Verify + residual ───────────────────────────────────────── -->
   <section data-label="Verify · and what's left" data-speaker-notes="1:43-1:46. I ran the scoreboard: 18 planted flaws, replayable attacks, 18/18 closed after fixing, sanity checks green. And that still doesn't mean 'secure'. Name residual risks; that maturity earns respect.">
     <span class="tchip">⏱ 1:43-1:46</span>
     <h2>Proof, and <span class="amber">humility</span></h2>
@@ -1034,7 +1076,7 @@ after:   <span class="p">18/18</span> <span class="c">· app still works</span>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.6</div>
   </section>
 
-  <!-- ── 31 · Take-home checklist ─────────────────────────────────────── -->
+  <!-- ── 35 · Take-home checklist ─────────────────────────────────────── -->
   <section data-label="Take it home" data-speaker-notes="1:46-1:49. Full checklist lives on the student worksheet. Six lines here; each one is a disease we saw today. Read the last line slowly: AI wrote this talk; you verify it.">
     <span class="tchip">⏱ 1:46-1:49</span>
     <h2>Your <span class="grad">app security checklist</span></h2>
@@ -1053,7 +1095,7 @@ after:   <span class="p">18/18</span> <span class="c">· app still works</span>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.6</div>
   </section>
 
-  <!-- ── 32 · Closing ─────────────────────────────────────────────────── -->
+  <!-- ── 36 · Closing ─────────────────────────────────────────────────── -->
   <section data-label="Thank you" data-speaker-notes="1:49-1:53. Clinic invite (docs/09): bring any app you're building (PFE, Horizon-UP pitch, club project) and we apply the checklist together. QR = the student kit on GitHub (the repo). Regenerate all deck QRs with python presentation/make-qrs.py. Photo with Glitch on screen.">
     <span class="tchip">⏱ 1:49-1:53</span>
     <div class="split">

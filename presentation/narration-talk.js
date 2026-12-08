@@ -40,13 +40,17 @@ window.__NARRATION = {
     /* 22 Secrets       */ { lines: ["", "", "", "A secret in the browser is not a secret... It's a gift with a bow on it."] },
     /* 23 Tunisia       */ { lines: ["", "", "", "", "", "", "This is here... And the law is here too."] },
     /* 24 Who+aftermath */ { lines: ["", "", "", "", "Nobody is too small to be scanned... Bots do not check your age, your grade, or your prize list."] },
-    /* 25 Toolbox       */ { lines: ["", "", "", "", "", "", "These are the real tools... They find the surface. You will find the logic."] },
-    /* 26 Live scans    */ { lines: ["", "", "", "Impressive, right? Wait for it... Now count what they did not say."] },
-    /* 27 ZAP reveal    */ { lines: ["", "", "", "", "", "", "", "", "", "And that, students... is why they pay security people. Robots help... Humans decide."] },
-    /* 28 Human job     */ { lines: ["", "", "", "", ""] },
-    /* 29 Fix           */ { lines: ["", "", "", ""] },
-    /* 30 Verify        */ { lines: ["", "", "", "", ""] },
-    /* 31 Checklist     */ { lines: ["", "", "", "", "", "", ""] },
-    /* 32 Closing       */ { lines: ["", "Thanks everyone! And remember: I can help you build fast... but only you can make it safe. See you at the clinic!", ""] }
+    /* 25 Toolbox opener */ { lines: ["", "", "", "", "These are the real tools... They find the surface. You will find the logic."] },
+    /* 26 Toolbox 1/4   */ { lines: ["", "", "nmap and gobuster knock on every door... Whatever answers, they note it."] },
+    /* 27 Toolbox 2/4   */ { lines: ["", "", "Z.A.P. reads every page you serve... But it cannot think like you."] },
+    /* 28 Toolbox 3/4   */ { lines: ["", "", "sqlmap does in one minute what took you five... Machines repeat, humans invent."] },
+    /* 29 Toolbox 4/4   */ { lines: ["", "", "gitleaks reads your history like a detective... Nothing you committed stays hidden."] },
+    /* 30 Live scans    */ { lines: ["", "", "", "Impressive, right? Wait for it... Now count what they did not say."] },
+    /* 31 ZAP reveal    */ { lines: ["", "", "", "", "", "", "", "", "", "And that, students... is why they pay security people. Robots help... Humans decide."] },
+    /* 32 Human job     */ { lines: ["", "", "", "", ""] },
+    /* 33 Fix           */ { lines: ["", "", "", ""] },
+    /* 34 Verify        */ { lines: ["", "", "", "", ""] },
+    /* 35 Checklist     */ { lines: ["", "", "", "", "", "", ""] },
+    /* 36 Closing       */ { lines: ["", "Thanks everyone! And remember: I can help you build fast... but only you can make it safe. See you at the clinic!", ""] }
   ]
 };

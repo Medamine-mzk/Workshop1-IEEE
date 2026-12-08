@@ -107,7 +107,7 @@ with sync_playwright() as pw:
     src_markers = [
         ("toolbox phases", "PART 4 starts here"),
         ("toolbox tool icons", "📡 nmap"),
-        ("toolbox catch/blind teaching", "Blind to:"),
+        ("toolbox misses line", "🚫 Misses:"),
         ("tunisia gray zone card", "Not every leak is an attack"),
         ("theory bridges", "One question first"),
         ("roadmap acts", "🧑‍💻 the human job"),
