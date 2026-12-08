@@ -33,9 +33,11 @@ nmap -Pn -sV --script http-title,http-methods -p 80,443 campusshop-sandbox.onren
 ### gobuster — hidden endpoints (the wordlist is your vocabulary)
 ```bash
 gobuster dir -u $URL \
-  -w pfe-security-workshop/pfe-security-workshop/tools/wordlists/web-paths.txt -t 20 --no-error
+  -w pfe-security-workshop/pfe-security-workshop/tools/wordlists/web-paths.txt \
+  -t 5 --no-error --exclude-length 450
 ```
-**Expect:** `/api/debug/env` (200) and `/api/files` (200) — the endpoints the humans found by logic, found by a robot. `/api/admin/users` shows **401** — "exists, locked" is information too.
+**Expect:** `api/debug/env` (200: dumps 4.7 KB of secrets) and `api/admin/users` (401: exists but locked — "exists, locked" is information too).
+**Why `--exclude-length 450`?** The sandbox serves its SPA (450 bytes) for unknown paths, so every miss returns 200 and gobuster would abort as a wildcard. On your own app, exclude your fallback page's length instead.
 
 ---
 

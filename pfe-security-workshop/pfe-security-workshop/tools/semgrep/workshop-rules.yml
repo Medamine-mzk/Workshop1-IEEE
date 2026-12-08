@@ -27,7 +27,11 @@ rules:
     languages: [javascript, typescript]
     severity: ERROR
     message: "Hard-coded fallback for a secret. Fail at startup instead if the secret is missing."
-    pattern: $X = process.env.$NAME || "..."
+    patterns:
+      - pattern: $X = process.env.$NAME || "..."
+      - metavariable-regex:
+          metavariable: $NAME
+          regex: (?i).*(secret|token|key|password).*
     metadata: { owasp: "A02:2025 Security Misconfiguration" }
 
   - id: workshop-express-cors-allow-all

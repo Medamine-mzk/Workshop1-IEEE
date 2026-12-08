@@ -131,8 +131,12 @@ fi
 # ---------- 5 · gobuster (hidden endpoints) ----------
 step "gobuster"
 if have gobuster && [ -f "$WORDLIST" ]; then
-  run gobuster 120 gobuster dir -u "$TARGET" -w "$WORDLIST" -t 20 --no-error
-  hits=$(grep -E '^/' "$LOGDIR/gobuster.log" 2>/dev/null | awk '{print $1}' | head -4 | tr '\n' ' ')
+  # the sandbox serves its SPA (450 bytes) for unknown paths; without
+  # --exclude-length gobuster aborts as a wildcard and lists nothing
+  GOB_EXTRA=""
+  [ "$TARGET" = "https://campusshop-sandbox.onrender.com" ] && GOB_EXTRA="--exclude-length 450"
+  run gobuster 120 gobuster dir -u "$TARGET" -w "$WORDLIST" -t 5 --no-error $GOB_EXTRA
+  hits=$(grep -E '\(Status:' "$LOGDIR/gobuster.log" 2>/dev/null | awk '{print $1}' | head -4 | tr '\n' ' ')
   say "       ${D}${hits:-nothing new}${N}"
 else
   skip
