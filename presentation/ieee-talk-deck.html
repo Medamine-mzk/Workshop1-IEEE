@@ -98,6 +98,8 @@
   .cvss svg { width: 100%; height: auto; display: block; }
   .nvd { display: block; max-height: 140px; width: auto; max-width: 100%; margin: 12px auto 0; border-radius: 10px; background: #fff; }
   .nvd-cap { font-family: "JetBrains Mono", monospace; font-size: 19px; color: var(--faint); margin: 10px 0 0; }
+  .proof { width: 150px; height: 84px; object-fit: cover; object-position: left top;
+           border-radius: 8px; background: #fff; }
   .penalty { display: inline-block; margin-top: 14px; padding: 12px 22px; border-radius: 14px;
              background: rgba(255,92,108,.12); border: 1px solid rgba(255,92,108,.45);
              font-size: 34px; line-height: 1.4; color: #ffe3e6; }
@@ -810,35 +812,70 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
       <img src="assets/demo6-keys.svg" alt="Animated flow: DevTools search finds the analytics key in the browser bundle; backend/.env carries committed secrets that git history keeps forever" style="width:100%; height:auto; display:block; border-radius:16px">
     </div>
     <div class="row" style="margin-top:14px; align-items:center" data-step="3">
-      <div class="bubble" style="flex:1.15"><span class="who">GLITCH · DEADPAN</span>A secret in the browser is not a secret. It's a gift with a bow on it.</div>
-      <span class="chip amber" style="flex:1; align-items:center; white-space:normal">💸 a leaked cloud key = strangers spend <b>your</b> money</span>
-      <span class="chip green" style="flex:1; align-items:center; white-space:normal">rule: secrets live in environment variables · rotate anything that ever leaked</span>
+      <div class="bubble" data-step="3" data-voice="A secret in the browser is not a secret... It's a gift with a bow on it." style="flex:1.15; margin-right:22px"><span class="who">GLITCH · DEADPAN</span>A secret in the browser is not a secret. It's a gift with a bow on it.</div>
+      <span class="chip amber" style="flex:1; align-items:center; white-space:normal">💸 a leaked key = strangers spend <b>your</b> money</span>
+      <span class="chip green" style="flex:1; align-items:center; white-space:normal">rule: secrets in env variables · rotate leaks</span>
     </div>
     <div class="row" style="margin-top:14px" data-step="4">
-      <span class="chip" style="flex:1; align-items:center; white-space:normal">🔍 yours: search your own repo for key · secret · sk_live</span>
-      <span class="chip" style="flex:1; align-items:center; white-space:normal">tool of the trade: <b>gitleaks</b> · ran online → GitHub Actions</span>
+      <span class="chip" style="flex:1; align-items:center; white-space:normal">🔍 yours: search your own repo for keys</span>
+      <span class="chip" style="flex:1; align-items:center; white-space:normal">tool: <b>gitleaks</b> · ran online → Actions</span>
     </div>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
   </section>
 
   <!-- ── 23 · Tunisia spotlight ───────────────────────────────────────── -->
-  <section data-label="Tunisia spotlight" data-speaker-notes="1:11-1:17. Verified local cases (sources in docs/08): March 2022 arrest (600k+ records for 15,000 DT, Sidi Hussein police district); Oct 2022 INPDP warning (10,000 ID cards on the dark web); Oct 2022 ISIE's voter-list publication, legally required per INPDP, so say "not a hack, but a dangerous exposure"; July 2022 presidency statement (1,700 attacks on the voter site). Decree-law 2022-54 art. 16. ANSI/CERT.tn for reporting.">
+  <section data-label="Tunisia spotlight" data-speaker-notes="1:11-1:22. Five verified local cases, 2021 to 2025, each with a clickable proof (lightbox). 2021: INPDP warns students' data is violated daily across 300+ universities (webdo.tn). 2022: gang arrested selling 600k+ records for 15,000 DT (docs/08 claim check); ISIE publishes 9.2M voters' data, legally required per INPDP, not a hack (Mosaique FM). 2024: tunCERT, 23M threats blocked, 617,779 successful intrusions, ransomware +140% (elair-avocat.com). 2025: Crit Tunisie breach (entreprises-magazine.com). Decree-law 2022-54 art. 16: 3 months to 1 year + 10,000 DT. Report: ANSI / CERT.tn.">
     <span class="tchip">⏱ 1:11-1:17</span>
-    <span class="chip red" style="align-self:flex-start">🇹🇳 TUNISIA SPOTLIGHT · verified cases</span>
-    <h2 style="margin-top:22px">This is not <span class="red">"somewhere else"</span></h2>
+    <span class="chip red" style="align-self:flex-start">🇹🇳 TUNISIA SPOTLIGHT · verified cases · 2021-2025</span>
+    <h2 style="margin-top:16px">This is not <span class="red">"somewhere else"</span></h2>
     <div class="row">
-      <div class="card" data-step="1" data-tip="March 2022, Sidi Hussein police district: 2 arrested, database of 600,000+ citizens seized (Tunis Now)."><h3>👮 March 2022</h3><p>Police arrest a gang <b>selling the data of 600,000+ Tunisians</b> (bank cards, ID cards) for <span class="mono">15,000 dinars</span>.</p></div>
-      <div class="card" data-step="2" data-tip="INPDP (national data protection authority) chairman Chawki Gaddas, Oct 2022."><h3>🪪 Oct 2022</h3><p>The data-protection authority warns: <b>10,000 Tunisian ID cards are for sale on the dark web</b>.</p></div>
+      <div class="card" data-step="1" style="padding:18px 22px">
+        <h3>🪪 2021 · students' data</h3>
+        <p>The data authority (INPDP): students' personal data <b>violated daily</b> across 300+ universities.</p>
+        <div style="display:flex; align-items:center; gap:10px; margin-top:8px">
+          <img class="proof" src="assets/proof-inpdp-students.png" alt="INPDP warning screenshot (webdo.tn)">
+          <p class="nvd-cap" style="font-size:16px; margin:0">INPDP · webdo.tn · click</p>
+        </div>
+      </div>
+      <div class="card" data-step="2" style="padding:18px 22px">
+        <h3>👮 2022 · the arrest</h3>
+        <p>Police arrest a gang selling <b>600,000+ Tunisians' data</b> for 15,000 dinars.</p>
+        <div style="display:flex; align-items:center; gap:10px; margin-top:8px">
+          <img class="proof" src="assets/proof-claimcheck.png" alt="The kit's claim check (docs/08)">
+          <p class="nvd-cap" style="font-size:16px; margin:0">claim check · docs/08 · click</p>
+        </div>
+      </div>
+      <div class="card" data-step="3" style="padding:18px 22px">
+        <h3>🗳 2022 · the voter list</h3>
+        <p>The elections authority publishes <b>9.2M voters' data</b>. Legally required, so not a hack.</p>
+        <div style="display:flex; align-items:center; gap:10px; margin-top:8px">
+          <img class="proof" src="assets/proof-isie-inpdp.png" alt="INPDP: the publication is legal (Mosaique FM)">
+          <p class="nvd-cap" style="font-size:16px; margin:0">INPDP · Mosaique FM · click</p>
+        </div>
+      </div>
     </div>
-    <div class="row" style="margin-top:24px">
-      <div class="card" data-step="3" data-tip="ISIE publishes the voter list online because the electoral law requires it: INPDP framed it as legal publication, not a breach. ISIE member Sami Ben Slama, Oct 2022: 'the whole world can download the list and sell it'."><h3>🗳 Oct 2022</h3><p>The elections authority publishes <b>9.2 million voters' data</b> on its own site. Legally required, so <b>not a hack</b>; and an ISIE member himself called the exposure absurd.</p></div>
-      <div class="card" data-step="4" data-tip="Presidency statement, July 2022 (Al Jazeera / BusinessNews)."><h3>⚔ July 2022</h3><p><b>1,700 attacks</b> hit the voter-registration website in weeks (presidency statement).</p></div>
+    <div class="row" style="margin-top:20px">
+      <div class="card accent" data-step="4" style="padding:18px 22px">
+        <h3>🤖 2024 · the national CERT</h3>
+        <p>tunCERT: <b>23M threats blocked</b>, 617,779 successful intrusions, ransomware up 140%.</p>
+        <div style="display:flex; align-items:center; gap:10px; margin-top:8px">
+          <img class="proof" src="assets/proof-tuncert-2024.png" alt="tunCERT 2024 figures (elair-avocat.com)">
+          <p class="nvd-cap" style="font-size:16px; margin:0">tunCERT · elair-avocat.com · click</p>
+        </div>
+      </div>
+      <div class="card" data-step="5" style="padding:18px 22px">
+        <h3>🏢 2025 · a company breach</h3>
+        <p>Crit Tunisie: a cyberattack leaks employee data. Companies too, not only states.</p>
+        <div style="display:flex; align-items:center; gap:10px; margin-top:8px">
+          <img class="proof" src="assets/proof-crit-2025.png" alt="Crit Tunisie breach (entreprises-magazine.com)">
+          <p class="nvd-cap" style="font-size:16px; margin:0">Crit · entreprises-magazine.com · click</p>
+        </div>
+      </div>
     </div>
-    <div class="row" style="margin-top:26px; align-items:stretch;">
-      <span class="chip amber" data-step="5" style="flex:1; align-items:center; white-space:normal">⚖ decree-law 2022-54 art. 16: up to 1 year + 10,000 DT · report incidents: ANSI / CERT.tn</span>
+    <div class="row" style="margin-top:20px; align-items:stretch" data-step="5">
+      <span class="chip amber" style="flex:1; align-items:center; white-space:normal">⚖ decree-law 2022-54 art. 16: 3 months to 1 year + 10,000 DT · report incidents: ANSI / CERT.tn</span>
       <div class="bubble" data-step="5" data-voice="This is not somewhere else... This is here... And the law is here too." style="align-self:center"><span class="who">GLITCH · SOBER</span>This is not somewhere else. <b>This is here.</b> And the law is here too.</div>
     </div>
-    <p class="source-note">Sources: INPDP & ISIE statements (Oct 2022) · presidency statement (July 2022) · decree-law 2022-54 art. 16 · report incidents: ANSI / CERT.tn · docs/08-ai-claim-check.md</p>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
   </section>
 
