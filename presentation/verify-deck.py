@@ -108,6 +108,8 @@ with sync_playwright() as pw:
         ("toolbox phases", "PART 4 starts here"),
         ("toolbox tool icons", "📡 nmap"),
         ("toolbox after-panel", "After using it"),
+        ("live scan script", "bash tools/scan.sh --fast"),
+        ("live scan report", "The rest of the report"),
         ("tunisia gray zone card", "Not every leak is an attack"),
         ("theory bridges", "One question first"),
         ("roadmap acts", "🧑‍💻 the human job"),

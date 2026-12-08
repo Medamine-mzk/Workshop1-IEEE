@@ -45,7 +45,7 @@ window.__NARRATION = {
     /* 27 Toolbox 2/4   */ { lines: ["", "", "", "", "Z.A.P. reads every page you serve... But it cannot think like you."] },
     /* 28 Toolbox 3/4   */ { lines: ["", "", "", "", "sqlmap does in one minute what took you five... Machines repeat, humans invent."] },
     /* 29 Toolbox 4/4   */ { lines: ["", "", "", "", "", "gitleaks reads your history like a detective... Nothing you committed stays hidden."] },
-    /* 30 Live scans    */ { lines: ["", "", "", "Impressive, right? Wait for it... Now count what they did not say."] },
+    /* 30 Live scans    */ { lines: ["", "", "", "", "Impressive, right? Wait for it... Now count what they did not say."] },
     /* 31 ZAP reveal    */ { lines: ["", "", "", "", "", "", "", "", "", "And that, students... is why they pay security people. Robots help... Humans decide."] },
     /* 32 Human job     */ { lines: ["", "", "", "", ""] },
     /* 33 Fix           */ { lines: ["", "", "", ""] },

@@ -8,8 +8,9 @@ Rehearse once end-to-end with a stopwatch; the deck's speaker notes carry the ti
 1. `cd "…\pfe-security-workshop\pfe-security-workshop\app"` then `npm start` → http://localhost:3001 (leave running).
 2. Open the deck (`presentation\ieee-talk-deck.html`), click **⛶ Fullscreen** (top right). Glitch — the 3D co-host — stands in the corner of every slide, asks before talking, and lip-syncs to his voice (Three.js, fully offline; without WebGL he speaks only through his chat bubbles). The **Narrate** button in the bottom control bar toggles the voice (leave it ON). Quick sanity check: `python presentation\verify-deck.py`.
 3. Browser tabs ready: CampusShop · jwt.io · (optional) a second Chrome **profile** or incognito window for the two-user demo.
-4. Gitleaks path: `pfe-security-workshop\tools-bin\gitleaks.exe`.
-5. Fallbacks: if the app dies → Ctrl+C, `npm start` (DB re-seeds). If the projector fails → `presentation\export\ieee-talk-deck.pdf`. If Glitch's voice misbehaves → click **Narrate** OFF in the control bar and keep presenting (the text bubbles carry everything).
+4. Codespace (for demo 7): repo → **Code → Codespaces → Create** — do it **30+ min ahead**. Run `bash tools/scan.sh --fast` once there to warm the semgrep rules and wake the sandbox; then `bash tools/scan.sh` (full, a few minutes) once so the slide's slow half is real.
+5. Gitleaks path: `pfe-security-workshop\tools-bin\gitleaks.exe`.
+6. Fallbacks: if the app dies → Ctrl+C, `npm start` (DB re-seeds). If the projector fails → `presentation\export\ieee-talk-deck.pdf`. If Glitch's voice misbehaves → click **Narrate** OFF in the control bar and keep presenting (the text bubbles carry everything).
 
 ## Deployed mode (Plan B · online sandbox)
 
@@ -31,7 +32,7 @@ Everything runs online in the scan: repo → **Actions → "Workshop scan"** →
 
 **Student hands-on, zero install:** repo → **Code → Codespaces → Create** → every tool preinstalled → commands in **TOOLBOX.md**.
 
-**On stage during the toolbox slide:** open YOUR Codespace on the projector (repo → Code → Codespaces), run the two TOOLBOX.md commands — nmap (~30 s: ports closed → "the battlefield is the app"), then gobuster (~20 s: it finds `/api/debug/env` and `/api/files` → sets up the ZAP-reveal twist).
+**On stage during demo 7:** open YOUR pre-warmed Codespace at the repo root and run `bash tools/scan.sh --fast` — one command, five tools, ~90 s, writes `report-fast.md`. It prints npm audit (9), gitleaks (the planted keys), semgrep (dangerous patterns), nmap (80/443 only) and gobuster (`/api/debug/env`, `/api/files`). Exact leak/finding counts move with tool versions, so the slide stays qualitative. Fallback if the Codespace dies: `npm audit` in `...\app\backend` + `..\tools-bin\gitleaks.exe dir app` on the laptop; the slide still shows the report.
 
 **Clinic tie-in:** in 2 weeks, students drive the whole toolbox against their own PFEs (TOOLBOX.md has the full map).
 
@@ -85,18 +86,17 @@ Everything runs online in the scan: repo → **Actions → "Workshop scan"** →
 - Show `app\backend\.env` in the editor: AWS-style keys + `JWT_SECRET=secret123` committed.
 - One-liner: anything with `VITE_` in the frontend is public; deleting a leaked file does not remove it from git history.
 
-## Demo 7 · 1:25 — The scanners work (30 s)
+## Demo 7 · 1:25 — One script, one report (90 s)
 
-```powershell
-# from pfe-security-workshop\pfe-security-workshop\app\backend
-npm audit                     # 9 advisories (6 high)
-# from the kit root
-..\tools-bin\gitleaks.exe dir app    # 4 leaks
-# optional, instant:
-semgrep scan --config tools/semgrep/workshop-rules.yml --config p/expressjs --metrics=off app
+```bash
+# from the repo root, in the pre-warmed Codespace
+bash tools/scan.sh --fast
 ```
 
-Then the reveal slide: ZAP found path traversal + headers, and missed **all seven** logic flaws.
+- One command, five tools, ~90 s: it prints one line per tool and writes `report-fast.md`.
+- The full run (`bash tools/scan.sh`, adds sqlmap + nikto; ZAP lives in the cloud report) ran **before** the talk; the slide's right panel is its slow half.
+- Fallback if the Codespace dies: `npm audit` in `...\app\backend` + `..\tools-bin\gitleaks.exe dir app` on the laptop; the slide still shows the report.
+- Then the reveal slide: ZAP found path traversal + headers, and missed **all seven** logic flaws.
 
 ## After the talk
 

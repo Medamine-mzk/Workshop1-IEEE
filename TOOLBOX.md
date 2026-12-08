@@ -10,6 +10,16 @@
 
 `URL` = the sandbox link from the session (or `http://localhost:3001` for your local copy).
 
+## One command · the whole chain
+From the repo root (the Codespaces terminal):
+
+```bash
+bash tools/scan.sh --fast     # five fast tools, ~90 s, writes report-fast.md
+bash tools/scan.sh            # adds sqlmap + nikto, a few minutes, writes report.md
+```
+
+ZAP needs a browser engine, so it runs in the cloud report (Actions → Workshop scan). The single-tool commands below are for learning what each phase does.
+
 ---
 
 ## Phase 1 · DISCOVER — *know what is running*

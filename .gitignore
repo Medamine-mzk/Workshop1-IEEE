@@ -6,6 +6,11 @@ presentation/ieee-talk-deck.standalone.html
 presentation/export/
 dist/
 
+# scan output (regenerable)
+report.md
+report-fast.md
+scan-logs/
+
 # local temp scripts
 _*.py
 
