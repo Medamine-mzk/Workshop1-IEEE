@@ -16,6 +16,11 @@ export default function Product({ user }) {
     load();
   };
 
+  const del = async (reviewId) => {
+    await api(`/products/${id}/reviews/${reviewId}`, { method: "DELETE" });
+    load();
+  };
+
   if (!p) return <p>Loading...</p>;
   return (
     <>
@@ -25,6 +30,9 @@ export default function Product({ user }) {
       {p.reviews.map((r) => (
         <div className="card" key={r.id}>
           <b>{r.author}</b>
+          {user && (user.username === r.author || user.role === "admin") && (
+            <button style={{ float: "right", fontSize: 11, padding: "2px 10px", marginLeft: 8 }} onClick={() => del(r.id)}>Delete</button>
+          )}
           {/* Review rendered as raw HTML -> stored XSS */}
           <div dangerouslySetInnerHTML={{ __html: r.body }} />
         </div>

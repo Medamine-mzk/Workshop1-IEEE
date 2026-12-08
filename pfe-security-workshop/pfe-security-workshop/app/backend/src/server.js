@@ -92,6 +92,17 @@ app.post("/api/products/:id/reviews", auth, (req, res) => {
   res.status(201).json({ ok: true });
 });
 
+app.delete("/api/products/:id/reviews/:reviewId", auth, (req, res) => {
+  // the one check this endpoint gets right: only the author (or an admin) can delete
+  const r = all("SELECT * FROM reviews WHERE id = ?", [req.params.reviewId])[0];
+  if (!r) return res.status(404).json({ error: "Not found" });
+  if (r.author !== req.user.username && req.user.role !== "admin") {
+    return res.status(403).json({ error: "Only the author can delete their review" });
+  }
+  run("DELETE FROM reviews WHERE id = ?", [req.params.reviewId]);
+  res.json({ ok: true });
+});
+
 // ---------- orders ----------
 app.get("/api/orders", auth, (req, res) => {
   res.json(all("SELECT * FROM orders WHERE user_id = ?", [req.user.id]));

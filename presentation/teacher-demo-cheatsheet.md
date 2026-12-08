@@ -20,6 +20,7 @@ The sandbox is a Render.com copy of this app, deployed **only for the workshop w
 - Students may repeat **Demo 1 (SQLi login)** and **Demo 3 (IDOR)** on their own phones; in **Demo 5** every phone in the room pops the alert. Demo 4 works browser-only via jwt.io (Method A above).
 - Vandalism is a non-issue: the SQLite database **re-seeds itself on every boot** — restart the service and the sandbox is clean again. The app also carries a fixed "SANDBOX · fake data" banner and `noindex`.
 - **Every push to GitHub restarts the sandbox and wipes posted reviews** (the DB re-seeds). So: finish all pushes BEFORE the workshop, and during demo 5 alice posts the review live (the flow already does this — post, then everyone opens within the minute). If you want the payload pre-armed after a push: 30 seconds as alice on any product.
+- **Cleanup beat for demo 5 (now built in):** after the phones moment, **alice deletes her own review** (the Delete button on the review) → the alert is gone for everyone: *"you control the bug you planted."* The admin account can delete anyone's review; deleting someone else's is refused (403).
 - **Fallback:** if the venue Wi-Fi dies → Plan A, `npm start` on localhost:3001. The deck and every DO NOW chip work identically in both modes.
 - **QR codes:** the deck shows the sandbox QR on demos 1/3/5 — safe to project only because the sandbox is fake-data, self-healing and deleted after the talk. All deck QRs regenerate with `python presentation\make-qrs.py`.
 
