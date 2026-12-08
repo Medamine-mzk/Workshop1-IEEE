@@ -798,23 +798,25 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
   </section>
 
   <!-- ── 22 · Secrets ─────────────────────────────────────────────────── -->
-  <section data-label="Secrets in the open" data-speaker-notes="1:08-1:11 · TEACHER DEMO 6 (quick) · DO NOW on screen: DevTools, Sources, Ctrl+Shift+F, search sk_live (the live half). The animated flow then shows the repo half: backend/.env with committed secrets and the git-history punchline, looping ~9 s. Click the panel to read it fullscreen. Gitleaks finds all of it automatically.">
+  <section data-label="Secrets in the open" data-speaker-notes="1:08-1:11 · TEACHER DEMO 6 (quick) · DO NOW on screen: DevTools, Sources, Ctrl+Shift+F, search sk_live (the live half). The animated flow then shows both leaks: the bundle key and backend/.env with the git-history punchline, looping ~9 s. Click the panel to read it fullscreen. Gitleaks finds all of it automatically.">
     <span class="tchip">⏱ 1:08-1:11</span>
-    <span class="chip pink" style="align-self:flex-start">🎬 TEACHER DEMO 6 · quick</span>
-    <span class="chip amber" style="align-self:flex-start; margin-top:12px">▶ DO NOW: DevTools → Sources → <b>Ctrl+Shift+F</b> → search <b>sk_live</b></span>
-    <h2 style="margin-top:22px">While I'm here… <span class="amber">the keys were in the window</span></h2>
-    <div class="split">
-      <div>
-        <div class="diagram" data-step="1">
-          <img src="assets/demo6-keys.svg" alt="Animated flow: DevTools search finds the analytics key in the browser bundle; backend/.env carries committed secrets" style="width:100%; height:auto; display:block; border-radius:16px">
-        </div>
-      </div>
-      <div style="display:flex; flex-direction:column; gap:22px; justify-content:center;">
-        <div class="bubble" data-step="2" data-voice="A secret in the browser is not a secret... It's a gift with a bow on it."><span class="who">GLITCH · DEADPAN</span>A secret in the browser is not a secret. It's a gift with a bow on it.</div>
-        <span class="chip green" data-step="3" style="align-self:center">rule: secrets live in environment variables · rotate anything that ever leaked</span>
-        <div class="card" data-step="4"><h3>🔍 Catch it yourself</h3><p>Search your own repo for <code class="cyan">key</code>, <code class="cyan">secret</code>, <code class="cyan">sk_live</code>. Every hit: move it to <code>.env</code> (git-ignored) and rotate it.</p></div>
-        <span class="chip" data-step="4" style="align-self:center">tool of the trade: <b>gitleaks</b> · ran online → GitHub Actions</span>
-      </div>
+    <div class="row">
+      <span class="chip pink">🎬 TEACHER DEMO 6 · quick</span>
+      <span class="chip amber">▶ DO NOW: DevTools → Sources → <b>Ctrl+Shift+F</b> → search <b>sk_live</b></span>
+    </div>
+    <h2 style="margin-top:16px">The keys were hiding in <span class="amber">plain sight</span></h2>
+    <p class="lead" style="margin-top:2px; font-size:34px" data-step="1">Demo 5 planted an attack. While I was inside, I found two more gifts, and one of them can empty a cloud bill.</p>
+    <div class="diagram" data-step="2" style="margin-top:10px">
+      <img src="assets/demo6-keys.svg" alt="Animated flow: DevTools search finds the analytics key in the browser bundle; backend/.env carries committed secrets that git history keeps forever" style="width:100%; height:auto; display:block; border-radius:16px">
+    </div>
+    <div class="row" style="margin-top:14px; align-items:center" data-step="3">
+      <div class="bubble" style="flex:1.15"><span class="who">GLITCH · DEADPAN</span>A secret in the browser is not a secret. It's a gift with a bow on it.</div>
+      <span class="chip amber" style="flex:1; align-items:center; white-space:normal">💸 a leaked cloud key = strangers spend <b>your</b> money</span>
+      <span class="chip green" style="flex:1; align-items:center; white-space:normal">rule: secrets live in environment variables · rotate anything that ever leaked</span>
+    </div>
+    <div class="row" style="margin-top:14px" data-step="4">
+      <span class="chip" style="flex:1; align-items:center; white-space:normal">🔍 yours: search your own repo for key · secret · sk_live</span>
+      <span class="chip" style="flex:1; align-items:center; white-space:normal">tool of the trade: <b>gitleaks</b> · ran online → GitHub Actions</span>
     </div>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.5</div>
   </section>
