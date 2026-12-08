@@ -904,59 +904,156 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
   </section>
 
   <!-- ── 26 · Toolbox 1/4 · Discover ──────────────────────────────────── -->
-  <section data-label="Toolbox 1 · discover" data-speaker-notes="1:22-1:23. Phase 1 of 4: discovery. nmap shows open ports and service banners; gobuster finds pages and endpoints nobody linked. Together they draw the map of what is running. Sees: open ports, hidden pages. Misses: who owns what. Next: the full web scan.">
+  <section data-label="Toolbox 1 · discover" data-speaker-notes="1:22-1:23. Phase 1 of 4: discovery. Why: you cannot attack what you cannot see. nmap scans every port and notes what answers; gobuster tries a wordlist of paths and finds unlinked pages. Sees: open ports, hidden pages (the map of what exists). Misses: who owns what (that order 2 is Bob's: humans only). Next: the full web scan.">
     <span class="tchip">⏱ 1:22-1:23</span>
     <p class="kicker">PART 4 · the toolbox (1/4)</p>
     <h2 style="margin-top:4px">🔍 Discover — <span class="cyan">what is running?</span></h2>
-    <div class="card" data-step="1" style="padding:26px 30px" data-tip="nmap = network discovery: open ports, services, banners. gobuster = directory brute-force with a wordlist. Both preinstalled in Codespaces; commands in TOOLBOX.md.">
-      <h3 style="font-size:44px">📡 nmap <span class="dim" style="font-size:24px">+ 🚪 gobuster</span></h3>
-      <p style="font-size:33px">nmap: every open port and service banner.<br>gobuster: pages and endpoints nobody linked.</p>
-      <p style="font-size:31px; margin-top:16px"><span class="green">✅ Sees:</span> open ports, hidden pages<br><span class="red">🚫 Misses:</span> who owns what</p>
+    <p class="lead" style="margin-top:2px; font-size:34px">You cannot attack what you <b>cannot see</b>.</p>
+    <div class="split" style="margin-top:10px">
+      <div style="display:flex; flex-direction:column; gap:16px">
+        <div class="card" data-step="1" style="padding:20px 26px" data-tip="nmap = network discovery: open ports, services, banners. Preinstalled in Codespaces; command in TOOLBOX.md.">
+          <h3 style="font-size:40px">📡 nmap</h3>
+          <p>Scans every port. Notes every open door, and what answers.</p>
+          <p class="mono dim" style="font-size:20px; margin-top:8px">$ nmap -Pn -sV -p 80,443 …</p>
+        </div>
+        <div class="card" data-step="2" style="padding:20px 26px" data-tip="gobuster = directory brute-force: tries a wordlist of paths and reports what exists.">
+          <h3 style="font-size:40px">🚪 gobuster</h3>
+          <p>Tries a wordlist of paths. Finds pages nobody linked.</p>
+          <p class="mono dim" style="font-size:20px; margin-top:8px">$ gobuster dir -w web-paths.txt …</p>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:16px">
+        <div class="card" data-step="3" style="padding:20px 26px; box-shadow:0 0 0 2px rgba(35,255,155,.4)">
+          <h3><span class="green">✅ Sees</span></h3>
+          <p>Open ports, hidden pages — the map of what exists.</p>
+        </div>
+        <div class="card" data-step="3" style="padding:20px 26px; box-shadow:0 0 0 2px rgba(255,92,108,.4)">
+          <h3><span class="red">🚫 Misses</span></h3>
+          <p>Who owns what. That order 2 is Bob's: humans only.</p>
+        </div>
+      </div>
     </div>
-    <div class="bubble" data-step="2" data-voice="nmap and gobuster knock on every door... Whatever answers, they note it." style="align-self:center; margin-top:16px"><span class="who">GLITCH · KNOCKING</span>nmap and gobuster knock on <b>every door</b>. Whatever answers, they note it.</div>
-    <span class="chip amber" data-step="2" style="align-self:center">next: the full web scan →</span>
+    <div class="row" style="margin-top:14px; align-items:center" data-step="4">
+      <div class="bubble" data-step="4" data-voice="nmap and gobuster knock on every door... Whatever answers, they note it."><span class="who">GLITCH · KNOCKING</span>nmap and gobuster knock on <b>every door</b>. Whatever answers, they note it.</div>
+      <span class="chip amber" style="align-self:center">next: the full web scan →</span>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.6</div>
   </section>
 
   <!-- ── 27 · Toolbox 2/4 · Scan ──────────────────────────────────────── -->
-  <section data-label="Toolbox 2 · scan" data-speaker-notes="1:23-1:24. Phase 2 of 4: scanning. ZAP crawls and attacks every page, form and header of the web app; nikto checks known server and configuration issues. Sees: missing security headers. Misses: the login hack from demo 1. Next: the automated injection.">
+  <section data-label="Toolbox 2 · scan" data-speaker-notes="1:23-1:24. Phase 2 of 4: scanning. Why: machines never get tired of checking. ZAP crawls and attacks every page, form and header; nikto checks known server issues. Sees: missing headers (a door without a lock). Misses: the login hack from demo 1 (ZAP never guessed admin'--). Next: the automated injection.">
     <span class="tchip">⏱ 1:23-1:24</span>
     <p class="kicker">PART 4 · the toolbox (2/4)</p>
     <h2 style="margin-top:4px">🤖 Scan — <span class="cyan">the full surface, automatically</span></h2>
-    <div class="card" data-step="1" style="padding:26px 30px" data-tip="ZAP = the OWASP Zed Attack Proxy: crawls the app, attacks every page, form and header. nikto = known server and configuration issues. The CI runs both against the live sandbox.">
-      <h3 style="font-size:44px">🕷 ZAP <span class="dim" style="font-size:24px">+ 🧯 nikto</span></h3>
-      <p style="font-size:33px">ZAP: every page, form and header, attacked automatically.<br>nikto: known server and configuration issues.</p>
-      <p style="font-size:31px; margin-top:16px"><span class="green">✅ Sees:</span> missing security headers<br><span class="red">🚫 Misses:</span> the login hack you watched (demo 1)</p>
+    <p class="lead" style="margin-top:2px; font-size:34px">Machines never get <b>tired</b> of checking.</p>
+    <div class="split" style="margin-top:10px">
+      <div style="display:flex; flex-direction:column; gap:16px">
+        <div class="card" data-step="1" style="padding:20px 26px" data-tip="ZAP = the OWASP Zed Attack Proxy: crawls the app and attacks every page, form and header.">
+          <h3 style="font-size:40px">🕷 ZAP</h3>
+          <p>Crawls the app. Attacks every page, form and header.</p>
+          <p class="mono dim" style="font-size:20px; margin-top:8px">$ zap-baseline.py -t …</p>
+        </div>
+        <div class="card" data-step="2" style="padding:20px 26px" data-tip="nikto = known server and configuration issues.">
+          <h3 style="font-size:40px">🧯 nikto</h3>
+          <p>Checks known server issues, line by line.</p>
+          <p class="mono dim" style="font-size:20px; margin-top:8px">$ nikto -h …</p>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:16px">
+        <div class="card" data-step="3" style="padding:20px 26px; box-shadow:0 0 0 2px rgba(35,255,155,.4)">
+          <h3><span class="green">✅ Sees</span></h3>
+          <p>Missing headers — a door without a lock.</p>
+        </div>
+        <div class="card" data-step="3" style="padding:20px 26px; box-shadow:0 0 0 2px rgba(255,92,108,.4)">
+          <h3><span class="red">🚫 Misses</span></h3>
+          <p>The login hack you watched. ZAP never guessed admin'--.</p>
+        </div>
+      </div>
     </div>
-    <div class="bubble" data-step="2" data-voice="Z.A.P. reads every page you serve... But it cannot think like you." style="align-self:center; margin-top:16px"><span class="who">GLITCH · READING</span>ZAP reads <b>every page you serve</b>. But it cannot <b>think like you</b>.</div>
-    <span class="chip amber" data-step="2" style="align-self:center">next: the automated injection →</span>
+    <div class="row" style="margin-top:14px; align-items:center" data-step="4">
+      <div class="bubble" data-step="4" data-voice="Z.A.P. reads every page you serve... But it cannot think like you."><span class="who">GLITCH · READING</span>ZAP reads <b>every page you serve</b>. But it cannot <b>think like you</b>.</div>
+      <span class="chip amber" style="align-self:center">next: the automated injection →</span>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.6</div>
   </section>
 
   <!-- ── 28 · Toolbox 3/4 · Exploit ───────────────────────────────────── -->
-  <section data-label="Toolbox 3 · exploit" data-speaker-notes="1:24-1:25. Phase 3 of 4: exploitation. sqlmap automates the injection from demos 1-2 and can dump the users table; jwt.io forges admin tokens with a known secret. Sees: the bugs you found by hand, faster. Misses: ideas nobody wrote a rule for. Next: the secrets hunt.">
+  <section data-label="Toolbox 3 · exploit" data-speaker-notes="1:24-1:25. Phase 3 of 4: exploitation. Why: a finding is nothing until you prove it. sqlmap automates the demo 1-2 injection and dumps the users table; jwt.io forges tokens with a known secret. Sees: your hand-made bugs, faster (one minute). Misses: ideas no rule describes (machines repeat, humans invent). Next: the secrets hunt.">
     <span class="tchip">⏱ 1:24-1:25</span>
     <p class="kicker">PART 4 · the toolbox (3/4)</p>
     <h2 style="margin-top:4px">🎯 Exploit — <span class="cyan">turn findings into access</span></h2>
-    <div class="card" data-step="1" style="padding:26px 30px" data-tip="sqlmap = automated SQL injection with data extraction. jwt.io = decode tokens and re-sign them with a known secret. sqlmap runs in CI against the live sandbox.">
-      <h3 style="font-size:44px">🐍 sqlmap <span class="dim" style="font-size:24px">+ 🎟 jwt.io</span></h3>
-      <p style="font-size:33px">sqlmap: the injection from demo 1, automated, dumping the users table.<br>jwt.io: forge an admin token with a known secret.</p>
-      <p style="font-size:31px; margin-top:16px"><span class="green">✅ Sees:</span> the bugs you found by hand, faster<br><span class="red">🚫 Misses:</span> ideas nobody wrote a rule for</p>
+    <p class="lead" style="margin-top:2px; font-size:34px">A finding is nothing until you <b>prove</b> it.</p>
+    <div class="split" style="margin-top:10px">
+      <div style="display:flex; flex-direction:column; gap:16px">
+        <div class="card" data-step="1" style="padding:20px 26px" data-tip="sqlmap = automated SQL injection with data extraction. Runs in CI against the live sandbox.">
+          <h3 style="font-size:40px">🐍 sqlmap</h3>
+          <p>Automates the injection from demo 1. Dumps the users table.</p>
+          <p class="mono dim" style="font-size:20px; margin-top:8px">$ sqlmap -u … --dump</p>
+        </div>
+        <div class="card" data-step="2" style="padding:20px 26px" data-tip="jwt.io = decode tokens, and re-sign them with a known secret. Browser-only, no install.">
+          <h3 style="font-size:40px">🎟 jwt.io</h3>
+          <p>Paste the token, set the secret. Forge an admin pass.</p>
+          <p class="mono dim" style="font-size:20px; margin-top:8px">secret: secret123 → role: admin</p>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:16px">
+        <div class="card" data-step="3" style="padding:20px 26px; box-shadow:0 0 0 2px rgba(35,255,155,.4)">
+          <h3><span class="green">✅ Sees</span></h3>
+          <p>Your hand-made bugs, faster: one minute instead of five.</p>
+        </div>
+        <div class="card" data-step="3" style="padding:20px 26px; box-shadow:0 0 0 2px rgba(255,92,108,.4)">
+          <h3><span class="red">🚫 Misses</span></h3>
+          <p>Ideas no rule describes. Machines repeat, humans invent.</p>
+        </div>
+      </div>
     </div>
-    <div class="bubble" data-step="2" data-voice="sqlmap does in one minute what took you five... Machines repeat, humans invent." style="align-self:center; margin-top:16px"><span class="who">GLITCH · EFFICIENT</span>sqlmap does in <b>one minute</b> what took you <b>five</b>. Machines repeat, humans invent.</div>
-    <span class="chip amber" data-step="2" style="align-self:center">next: the secrets hunt →</span>
+    <div class="row" style="margin-top:14px; align-items:center" data-step="4">
+      <div class="bubble" data-step="4" data-voice="sqlmap does in one minute what took you five... Machines repeat, humans invent."><span class="who">GLITCH · EFFICIENT</span>sqlmap does in <b>one minute</b> what took you <b>five</b>. Machines repeat, humans invent.</div>
+      <span class="chip amber" style="align-self:center">next: the secrets hunt →</span>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.6</div>
   </section>
 
   <!-- ── 29 · Toolbox 4/4 · Secrets ───────────────────────────────────── -->
-  <section data-label="Toolbox 4 · secrets" data-speaker-notes="1:25-1:26. Phase 4 of 4: secrets and code. gitleaks finds committed keys in code and git history; semgrep finds dangerous code patterns; npm audit lists vulnerable libraries. Sees: the fake keys in the repo. Misses: weak secrets like secret123. Next: watch them work live.">
+  <section data-label="Toolbox 4 · secrets" data-speaker-notes="1:25-1:26. Phase 4 of 4: secrets and code. Why: a key in the repo is a key for everyone. gitleaks finds committed keys in code and history; semgrep finds dangerous patterns; npm audit lists vulnerable libraries. Sees: the fake keys (sk_live_51FAKE was right there). Misses: weak secrets like secret123 (looks like a normal word). Next: watch them work live.">
     <span class="tchip">⏱ 1:25-1:26</span>
     <p class="kicker">PART 4 · the toolbox (4/4)</p>
     <h2 style="margin-top:4px">🔑 Secrets &amp; code — <span class="cyan">what should never be public</span></h2>
-    <div class="card" data-step="1" style="padding:26px 30px" data-tip="gitleaks = committed secrets in code and git history. semgrep = dangerous code patterns. npm audit = published library CVEs. All three run in CI on every push.">
-      <h3 style="font-size:44px">🔑 gitleaks <span class="dim" style="font-size:24px">+ 🔬 semgrep + 📦 npm audit</span></h3>
-      <p style="font-size:33px">gitleaks: keys committed in code and git history.<br>semgrep: dangerous patterns. npm audit: old libraries.</p>
-      <p style="font-size:31px; margin-top:16px"><span class="green">✅ Sees:</span> the fake keys in the repo<br><span class="red">🚫 Misses:</span> weak secrets like secret123</p>
+    <p class="lead" style="margin-top:2px; font-size:34px">A key in the repo is a key for <b>everyone</b>.</p>
+    <div class="split" style="margin-top:10px">
+      <div style="display:flex; flex-direction:column; gap:14px">
+        <div class="card" data-step="1" style="padding:16px 24px" data-tip="gitleaks = committed secrets in code and git history. Runs in CI on every push.">
+          <h3 style="font-size:36px">🔑 gitleaks</h3>
+          <p>Finds keys committed in code, and in git history.</p>
+          <p class="mono dim" style="font-size:19px; margin-top:6px">$ gitleaks dir .</p>
+        </div>
+        <div class="card" data-step="2" style="padding:16px 24px" data-tip="semgrep = dangerous code patterns, matched by rules.">
+          <h3 style="font-size:36px">🔬 semgrep</h3>
+          <p>Finds dangerous patterns in the code itself.</p>
+          <p class="mono dim" style="font-size:19px; margin-top:6px">$ semgrep scan --config …</p>
+        </div>
+        <div class="card" data-step="3" style="padding:16px 24px" data-tip="npm audit = published library CVEs.">
+          <h3 style="font-size:36px">📦 npm audit</h3>
+          <p>Lists old libraries with known CVEs.</p>
+          <p class="mono dim" style="font-size:19px; margin-top:6px">$ npm audit</p>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:16px">
+        <div class="card" data-step="4" style="padding:20px 26px; box-shadow:0 0 0 2px rgba(35,255,155,.4)">
+          <h3><span class="green">✅ Sees</span></h3>
+          <p>The fake keys. sk_live_51FAKE… was right there.</p>
+        </div>
+        <div class="card" data-step="4" style="padding:20px 26px; box-shadow:0 0 0 2px rgba(255,92,108,.4)">
+          <h3><span class="red">🚫 Misses</span></h3>
+          <p>Weak secrets like secret123: looks like a normal word.</p>
+        </div>
+      </div>
     </div>
-    <div class="bubble" data-step="2" data-voice="gitleaks reads your history like a detective... Nothing you committed stays hidden." style="align-self:center; margin-top:16px"><span class="who">GLITCH · DETECTIVE</span>gitleaks reads your history like a <b>detective</b>. Nothing you committed stays hidden.</div>
-    <span class="chip amber" data-step="2" style="align-self:center">next: watch them work, live →</span>
+    <div class="row" style="margin-top:14px; align-items:center" data-step="5">
+      <div class="bubble" data-step="5" data-voice="gitleaks reads your history like a detective... Nothing you committed stays hidden."><span class="who">GLITCH · DETECTIVE</span>gitleaks reads your history like a <b>detective</b>. Nothing you committed stays hidden.</div>
+      <span class="chip amber" style="align-self:center">next: watch them work, live →</span>
+    </div>
+    <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.6</div>
   </section>
 
   <!-- ── 30 · Live scans ──────────────────────────────────────────────── -->
