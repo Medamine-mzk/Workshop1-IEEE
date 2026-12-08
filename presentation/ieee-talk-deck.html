@@ -882,19 +882,29 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
   </section>
 
   <!-- ── 25 · The pentester's toolbox · opener ────────────────────────── -->
-  <section data-label="The pentester's toolbox" data-speaker-notes="1:20-1:22. PART 4 starts here. The bet: I found seven bugs this morning; how many will the machines find? Take a few shouted numbers, do not answer yet — the reveal counts (none of the seven that mattered). Then the four-phase strip. Codespaces and TOOLBOX details live in the cheat-sheet for the clinic, not on the slide.">
+  <section data-label="The pentester's toolbox" data-speaker-notes="1:20-1:22. PART 4 starts here. The bet: I broke in five ways this morning (demos 1-5). How many will the machines find? Take shouted numbers, do not answer yet. The reveal counts: none of them. Codespaces and TOOLBOX details stay in the cheat-sheet, not on the slide.">
     <span class="tchip">⏱ 1:20-1:22</span>
     <p class="kicker">PART 4 starts here</p>
     <h2 style="margin-top:4px">The pentester's <span class="grad">toolbox</span></h2>
-    <p class="lead" style="margin-top:2px; font-size:34px" data-step="1">I found <b>seven bugs</b> in this little shop this morning. How many do you think the machines will find?</p>
-    <p class="audience-prompt" style="margin-top:14px" data-step="2">🙋 Shout a number. We count at the end.</p>
-    <div class="row" style="margin-top:14px" data-step="2">
-      <span class="chip" style="flex:1; align-items:center; white-space:normal">🔍 Discover</span>
-      <span class="chip" style="flex:1; align-items:center; white-space:normal">🤖 Scan</span>
-      <span class="chip" style="flex:1; align-items:center; white-space:normal">🎯 Exploit</span>
-      <span class="chip" style="flex:1; align-items:center; white-space:normal">🔑 Secrets &amp; code</span>
+    <div class="split" style="margin-top:8px">
+      <div>
+        <p style="font-family:'JetBrains Mono',monospace; font-size:120px; font-weight:800; line-height:1; margin:0; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent">5</p>
+        <p class="lead" style="margin-top:6px; font-size:34px">live hacks on this shop, this morning.</p>
+        <p class="lead" style="margin-top:10px; font-size:34px">How many of those five will the <b>machines</b> find?</p>
+        <p class="audience-prompt" style="margin-top:14px">🙋 Shout a number. We count at the end.</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:14px">
+        <div class="row" style="gap:14px">
+          <div class="card" data-step="1" style="padding:14px 18px"><h3>🔍 Discover</h3><p>what is running<br><span class="dim">📡 nmap · 🚪 gobuster</span></p></div>
+          <div class="card" data-step="1" style="padding:14px 18px"><h3>🤖 Scan</h3><p>the full surface<br><span class="dim">🕷 ZAP · 🧯 nikto</span></p></div>
+        </div>
+        <div class="row" style="gap:14px">
+          <div class="card" data-step="2" style="padding:14px 18px"><h3>🎯 Exploit</h3><p>findings into access<br><span class="dim">🐍 sqlmap · 🎟 jwt.io</span></p></div>
+          <div class="card" data-step="2" style="padding:14px 18px"><h3>🔑 Secrets &amp; code</h3><p>never public<br><span class="dim">🔑 gitleaks · 🔬 semgrep · 📦 npm audit</span></p></div>
+        </div>
+      </div>
     </div>
-    <div class="bubble" style="align-self:center; margin-top:18px" data-step="3" data-voice="These are the real tools... They find the surface. You will find the logic."><span class="who">GLITCH · HANDING OVER THE KEYS</span>These are the <b>real</b> tools. They find the <b>surface</b>. You will find the <b>logic</b>.</div>
+    <div class="bubble" style="align-self:center; margin-top:14px" data-step="3" data-voice="These are the real tools... They find the surface. You will find the logic."><span class="who">GLITCH · HANDING OVER THE KEYS</span>These are the <b>real</b> tools. They find the <b>surface</b>. You will find the <b>logic</b>.</div>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.6</div>
   </section>
 
@@ -902,7 +912,7 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
   <section data-label="Toolbox 1 · discover" data-speaker-notes="1:22-1:23. Phase 1 of 4: discovery. Why: you cannot attack what you cannot see. nmap scans every port and notes what answers; gobuster tries a wordlist of paths and finds unlinked pages. Sees: open ports, hidden pages (the map of what exists). Misses: who owns what (that order 2 is Bob's: humans only). Next: the full web scan.">
     <span class="tchip">⏱ 1:22-1:23</span>
     <p class="kicker">PART 4 · the toolbox (1/4)</p>
-    <h2 style="margin-top:4px">🔍 Discover — <span class="cyan">what is running?</span></h2>
+    <h2 style="margin-top:4px">🔍 Discover: <span class="cyan">what is running?</span></h2>
     <p class="lead" style="margin-top:2px; font-size:34px">You cannot attack what you <b>cannot see</b>.</p>
     <div class="split" style="margin-top:10px">
       <div style="display:flex; flex-direction:column; gap:14px">
@@ -920,7 +930,7 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
       <div style="display:flex; flex-direction:column; gap:14px">
         <div class="card" data-step="3" style="padding:16px 24px; box-shadow:0 0 0 2px rgba(35,255,155,.4)">
           <h3><span class="green">✅ Sees</span></h3>
-          <p>Open ports, hidden pages — the map of what exists.</p>
+          <p>Open ports, hidden pages: the map of what exists.</p>
         </div>
         <div class="card" data-step="3" style="padding:16px 24px; box-shadow:0 0 0 2px rgba(255,92,108,.4)">
           <h3><span class="red">🚫 Misses</span></h3>
@@ -944,7 +954,7 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
   <section data-label="Toolbox 2 · scan" data-speaker-notes="1:23-1:24. Phase 2 of 4: scanning. Why: machines never get tired of checking. ZAP crawls and attacks every page, form and header; nikto checks known server issues. Sees: missing headers (a door without a lock). Misses: the login hack from demo 1 (ZAP never guessed admin'--). Next: the automated injection.">
     <span class="tchip">⏱ 1:23-1:24</span>
     <p class="kicker">PART 4 · the toolbox (2/4)</p>
-    <h2 style="margin-top:4px">🤖 Scan — <span class="cyan">the full surface, automatically</span></h2>
+    <h2 style="margin-top:4px">🤖 Scan: <span class="cyan">the full surface, automatically</span></h2>
     <p class="lead" style="margin-top:2px; font-size:34px">Machines never get <b>tired</b> of checking.</p>
     <div class="split" style="margin-top:10px">
       <div style="display:flex; flex-direction:column; gap:14px">
@@ -962,7 +972,7 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
       <div style="display:flex; flex-direction:column; gap:14px">
         <div class="card" data-step="3" style="padding:16px 24px; box-shadow:0 0 0 2px rgba(35,255,155,.4)">
           <h3><span class="green">✅ Sees</span></h3>
-          <p>Missing headers — a door without a lock.</p>
+          <p>Missing headers: a door without a lock.</p>
         </div>
         <div class="card" data-step="3" style="padding:16px 24px; box-shadow:0 0 0 2px rgba(255,92,108,.4)">
           <h3><span class="red">🚫 Misses</span></h3>
@@ -986,7 +996,7 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
   <section data-label="Toolbox 3 · exploit" data-speaker-notes="1:24-1:25. Phase 3 of 4: exploitation. Why: a finding is nothing until you prove it. sqlmap automates the demo 1-2 injection and dumps the users table; jwt.io forges tokens with a known secret. Sees: your hand-made bugs, faster (one minute). Misses: ideas no rule describes (machines repeat, humans invent). Next: the secrets hunt.">
     <span class="tchip">⏱ 1:24-1:25</span>
     <p class="kicker">PART 4 · the toolbox (3/4)</p>
-    <h2 style="margin-top:4px">🎯 Exploit — <span class="cyan">turn findings into access</span></h2>
+    <h2 style="margin-top:4px">🎯 Exploit: <span class="cyan">turn findings into access</span></h2>
     <p class="lead" style="margin-top:2px; font-size:34px">A finding is nothing until you <b>prove</b> it.</p>
     <div class="split" style="margin-top:10px">
       <div style="display:flex; flex-direction:column; gap:14px">
@@ -1028,7 +1038,7 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
   <section data-label="Toolbox 4 · secrets" data-speaker-notes="1:25-1:26. Phase 4 of 4: secrets and code. Why: a key in the repo is a key for everyone. gitleaks finds committed keys in code and history; semgrep finds dangerous patterns; npm audit lists vulnerable libraries. Sees: the fake keys (sk_live_51FAKE was right there). Misses: weak secrets like secret123 (looks like a normal word). Next: watch them work live.">
     <span class="tchip">⏱ 1:25-1:26</span>
     <p class="kicker">PART 4 · the toolbox (4/4)</p>
-    <h2 style="margin-top:4px">🔑 Secrets &amp; code — <span class="cyan">what should never be public</span></h2>
+    <h2 style="margin-top:4px">🔑 Secrets &amp; code: <span class="cyan">what should never be public</span></h2>
     <p class="lead" style="margin-top:2px; font-size:34px">A key in the repo is a key for <b>everyone</b>.</p>
     <div class="split" style="margin-top:10px">
       <div style="display:flex; flex-direction:column; gap:12px">
@@ -1039,7 +1049,7 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
         </div>
         <div class="card" data-step="2" style="padding:14px 22px" data-tip="semgrep = dangerous code patterns, matched by rules.">
           <h3 style="font-size:34px">🔬 semgrep</h3>
-          <p><b>Matches rules against code</b> — each rule describes a dangerous pattern.</p>
+          <p><b>Matches rules against code</b>: each rule describes a dangerous pattern.</p>
           <p class="mono dim" style="font-size:18px; margin-top:4px">$ semgrep scan --config …</p>
         </div>
         <div class="card" data-step="3" style="padding:14px 22px" data-tip="npm audit = published library CVEs.">
