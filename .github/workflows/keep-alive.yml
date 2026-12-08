@@ -15,8 +15,11 @@ name: Keep-alive (workshop window only)
 
 on:
   schedule:
-    - cron: "*/5 * * * *"   # every 5 minutes
-  workflow_dispatch: {}     # manual button: also warms the sandbox before the talk
+    - cron: "*/5 * * * *"          # every 5 minutes
+    - cron: "3,13,23,33,43,53 * * * *"   # offset backup: two independent schedules survive GitHub cron delays
+  push:
+    branches: [main]               # every push also warms the sandbox
+  workflow_dispatch: {}            # manual button: warm it before the talk
 
 jobs:
   ping:
