@@ -1126,16 +1126,31 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
   </section>
 
   <!-- ── 32 · The human job ───────────────────────────────────────────── -->
-  <section data-label="The human job" data-speaker-notes="1:36-1:39. The four habits that found everything the robots missed. Anyone can learn them. That's the hopeful message.">
+  <section data-label="The human job" data-speaker-notes="1:36-1:39. The method that found everything the robots missed, one habit per card. 1: feed inputs no developer imagined (demos 1-2: admin'-- and the search dump). 2: play two users, swap every id (demo 3: alice, Bob's order, card ending 1881); pros call it authorization testing, IDOR / BOLA, OWASP A01, the #1 web risk. 3: state the cause in one line; that line goes straight into a PFE report. 4: replay the attack after every fix; the scoreboard ahead is 18 checks, each replayed. Hover tips carry the pro names. Bridge: in two weeks the clinic runs these four habits on their own PFEs.">
     <span class="tchip">⏱ 1:36-1:39</span>
-    <h2>The human's job: <span class="grad">four habits</span></h2>
-    <div class="row">
-      <div class="card" data-step="1"><h3>🤔 Try to break it</h3><p>Ask: what happens if I type a quote here? A <b>2</b> there? My own <b>role</b> at register?</p></div>
-      <div class="card" data-step="2"><h3>👥 Test with two accounts</h3><p>Can alice see <b>bob's</b> data? One habit. It catches the <b class="green">#1 web risk</b>.</p></div>
-    </div>
-    <div class="row" style="margin-top:24px">
-      <div class="card" data-step="3"><h3>🧾 Say the cause in one line</h3><p>"The page filters by <b>id</b>, not by <b>owner</b>." That line shows you the fix.</p></div>
-      <div class="card accent" data-step="4"><h3>✅ Prove the fix</h3><p>Replay the attack. Still works? <b>Not fixed.</b> Proof, or it didn't happen.</p></div>
+    <h2>The method that beat the robots: <span class="grad">four habits</span></h2>
+    <p class="lead" style="font-size:30px">None of these four needs a tool. They found every bug the scanners missed.</p>
+    <div class="row" style="margin-top:26px; gap:20px">
+      <div class="card" data-step="1" style="padding:20px 22px" data-tip="Pros call this adversarial input testing. The quote broke the SQL; the role broke the register form.">
+        <h3 style="font-size:27px">🤔 Feed it what no developer imagined</h3>
+        <p style="font-size:23px; margin-top:10px">Quotes, negatives, zero, your own role at register. Every field is a door until you push it.</p>
+        <p class="mono dim" style="font-size:19px; margin-top:12px">today: admin'-- logged you in as admin. One quote, no password.</p>
+      </div>
+      <div class="card" data-step="2" style="padding:20px 22px" data-tip="Pros call this authorization testing: IDOR / BOLA. OWASP ranks it A01, the #1 web risk.">
+        <h3 style="font-size:27px">👥 Play two users at once</h3>
+        <p style="font-size:23px; margin-top:10px">Log in as two users. Swap every id in every URL. The server must answer "not yours", every time.</p>
+        <p class="mono dim" style="font-size:19px; margin-top:12px">today: alice opened Bob's order in one click. Card ending 1881.</p>
+      </div>
+      <div class="card" data-step="3" style="padding:20px 22px" data-tip="A one-line cause is the professional finding report: symptom, cause, fix. It goes straight into your PFE report.">
+        <h3 style="font-size:27px">🧾 State the bug in one line</h3>
+        <p style="font-size:23px; margin-top:10px">"It filters by id, not by owner." Can't say that? You can't fix it. Can? The fix writes itself.</p>
+        <p class="mono dim" style="font-size:19px; margin-top:12px">today: that one line was all of demo 3.</p>
+      </div>
+      <div class="card accent" data-step="4" style="padding:20px 22px" data-tip="Pros call this verification or regression testing. The kit's scoreboard replays all 18 attacks after the fix.">
+        <h3 style="font-size:27px">✅ Replay the attack after every fix</h3>
+        <p style="font-size:23px; margin-top:10px">"I think it's fixed" is worth nothing. Prove it, or it didn't happen.</p>
+        <p class="mono dim" style="font-size:19px; margin-top:12px">ahead: the scoreboard, 18 checks, each replayed.</p>
+      </div>
     </div>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.7</div>
   </section>
