@@ -255,7 +255,7 @@
       <div class="card"><h3><span class="mono cyan">PART 3</span> · ☕ your turn</h3><p>A 3-minute research mission, then <b>your phone becomes the attacker</b> in demos 1, 3 and 5.<br><b class="green">🙋 You →</b> phones out.</p></div>
     </div>
     <div class="row" style="margin-top:24px">
-      <div class="card"><h3><span class="mono cyan">PART 4</span> · 🤖 the toolbox</h3><p>Eight real tools (nmap, gobuster, sqlmap, ZAP…) fired live and online.<br><b class="green">🙋 You →</b> watch what they catch… and what they miss.</p></div>
+      <div class="card"><h3><span class="mono cyan">PART 4</span> · 🤖 the toolbox</h3><p>Eight real tools (nmap, gobuster, sqlmap, ZAP…) run live.<br><b class="green">🙋 You →</b> watch what they catch… and what they miss.</p></div>
       <div class="card accent" style="flex:1.4"><h3><span class="mono cyan">PART 5</span> · 🧑‍💻 the human job</h3><p>The four habits, a real fix, proof it is closed, and a checklist for your app.<br><b class="green">🙋 You →</b> take everything home.</p></div>
     </div>
     <div style="display:flex; align-items:center; justify-content:center; gap:16px; margin-top:10px">
@@ -708,7 +708,7 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
       <div style="display:flex; flex-direction:column; gap:22px; justify-content:center;">
         <div class="bubble" data-step="3" data-voice="I copied the card... and signed it myself. The secret was secret123."><span class="who">GLITCH · FACEPALM</span>I copied the card, and <b>signed it myself</b>. The secret was <code class="mono">secret123</code>.</div>
         <div class="card" data-step="4"><h3>Two more sins while we're here</h3><p>The token <b>never expires</b>, so stealing one means owning the account forever. And the role is trusted <b>from the token</b> instead of the database.</p></div>
-        <span class="chip" data-step="4" style="align-self:center">the CLI version: <b>jwt_tool</b> → TOOLBOX.md</span>
+        <span class="chip" data-step="4" style="align-self:center">the CLI version: <b>jwt_tool</b></span>
       </div>
     </div>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.6</div>
@@ -816,7 +816,7 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
     </div>
     <div class="row" style="margin-top:14px" data-step="4">
       <span class="chip" style="flex:1; align-items:center; white-space:normal">🔍 yours: search your own repo for keys</span>
-      <span class="chip" style="flex:1; align-items:center; white-space:normal">tool: <b>gitleaks</b> · ran online → Actions</span>
+      <span class="chip" style="flex:1; align-items:center; white-space:normal">tool: <b>gitleaks</b></span>
     </div>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.6</div>
   </section>
@@ -882,24 +882,19 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
   </section>
 
   <!-- ── 25 · The pentester's toolbox · opener ────────────────────────── -->
-  <section data-label="The pentester's toolbox" data-speaker-notes="1:20-1:22. PART 4 starts here. Question first: which tool finds the most, and which misses the worst bug? Then the four-phase map. Each phase gets its own slide next; Codespaces live on the phase slides. Everything ran online: Actions → Workshop scan summary.">
+  <section data-label="The pentester's toolbox" data-speaker-notes="1:20-1:22. PART 4 starts here. The bet: I found seven bugs this morning; how many will the machines find? Take a few shouted numbers, do not answer yet — the reveal counts (none of the seven that mattered). Then the four-phase strip. Codespaces and TOOLBOX details live in the cheat-sheet for the clinic, not on the slide.">
     <span class="tchip">⏱ 1:20-1:22</span>
     <p class="kicker">PART 4 starts here</p>
     <h2 style="margin-top:4px">The pentester's <span class="grad">toolbox</span></h2>
-    <p class="lead" style="margin-top:2px; font-size:34px" data-step="1">The machines are ready. Two questions before they start: which tool finds the <b>most</b>… and which misses the <b>worst</b> bug?</p>
-    <div class="row" style="margin-top:14px">
-      <div class="card" data-step="2" style="padding:16px 20px"><h3>🔍 Discover</h3><p>📡 nmap + 🚪 gobuster: what is running, what is hidden.</p></div>
-      <div class="card" data-step="2" style="padding:16px 20px"><h3>🤖 Scan</h3><p>🕷 ZAP + 🧯 nikto: the full web surface, automatically.</p></div>
+    <p class="lead" style="margin-top:2px; font-size:34px" data-step="1">I found <b>seven bugs</b> in this little shop this morning. How many do you think the machines will find?</p>
+    <p class="audience-prompt" style="margin-top:14px" data-step="2">🙋 Shout a number. We count at the end.</p>
+    <div class="row" style="margin-top:14px" data-step="2">
+      <span class="chip" style="flex:1; align-items:center; white-space:normal">🔍 Discover</span>
+      <span class="chip" style="flex:1; align-items:center; white-space:normal">🤖 Scan</span>
+      <span class="chip" style="flex:1; align-items:center; white-space:normal">🎯 Exploit</span>
+      <span class="chip" style="flex:1; align-items:center; white-space:normal">🔑 Secrets &amp; code</span>
     </div>
-    <div class="row" style="margin-top:16px">
-      <div class="card" data-step="3" style="padding:16px 20px"><h3>🎯 Exploit</h3><p>🐍 sqlmap + 🎟 jwt.io: turn findings into access.</p></div>
-      <div class="card" data-step="3" style="padding:16px 20px"><h3>🔑 Secrets &amp; code</h3><p>🔑 gitleaks + 🔬 semgrep + 📦 npm audit: keys and patterns.</p></div>
-    </div>
-    <div class="row" style="margin-top:16px" data-step="4">
-      <span class="chip" style="flex:1; align-items:center; white-space:normal">🖥 ran online: <b>Actions → Workshop scan</b></span>
-      <span class="chip green" style="flex:1; align-items:center; white-space:normal">📱 yours: <b>Codespaces → TOOLBOX.md</b></span>
-    </div>
-    <div class="bubble" style="align-self:center; margin-top:14px" data-step="4" data-voice="These are the real tools... They find the surface. You will find the logic."><span class="who">GLITCH · HANDING OVER THE KEYS</span>These are the <b>real</b> tools. They find the <b>surface</b>. You will find the <b>logic</b>.</div>
+    <div class="bubble" style="align-self:center; margin-top:18px" data-step="3" data-voice="These are the real tools... They find the surface. You will find the logic."><span class="who">GLITCH · HANDING OVER THE KEYS</span>These are the <b>real</b> tools. They find the <b>surface</b>. You will find the <b>logic</b>.</div>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.6</div>
   </section>
 
@@ -932,8 +927,9 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
           <p>Who owns what. That order 2 is Bob's: humans only.</p>
         </div>
         <div class="card" data-step="3" style="padding:14px 24px; box-shadow:0 0 0 2px rgba(255,200,87,.4)">
-          <h3 style="font-size:32px"><span class="amber">📊 Found in our run</span></h3>
+          <h3 style="font-size:32px"><span class="amber">📊 Found on CampusShop</span></h3>
           <p style="font-size:27px">nmap: only 80/443 open, the cloud hides the rest. gobuster: pages nobody linked.</p>
+          <p style="font-size:24px; margin-top:6px">🎯 When you would run it: first, before you know what to attack.</p>
         </div>
       </div>
     </div>
@@ -973,8 +969,9 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
           <p>The login hack you watched. ZAP never guessed admin'--.</p>
         </div>
         <div class="card" data-step="3" style="padding:14px 24px; box-shadow:0 0 0 2px rgba(255,200,87,.4)">
-          <h3 style="font-size:32px"><span class="amber">📊 Found in our run</span></h3>
+          <h3 style="font-size:32px"><span class="amber">📊 Found on CampusShop</span></h3>
           <p style="font-size:27px">ZAP: missing headers, exposed version. nikto: server details in the clear.</p>
+          <p style="font-size:24px; margin-top:6px">🎯 When you would run it: weekly. Machines never get tired.</p>
         </div>
       </div>
     </div>
@@ -1014,8 +1011,9 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
           <p>Ideas no rule describes. Machines repeat, humans invent.</p>
         </div>
         <div class="card" data-step="3" style="padding:14px 24px; box-shadow:0 0 0 2px rgba(255,200,87,.4)">
-          <h3 style="font-size:32px"><span class="amber">📊 Found in our run</span></h3>
+          <h3 style="font-size:32px"><span class="amber">📊 Found on CampusShop</span></h3>
           <p style="font-size:27px">sqlmap: users table dumped (admin, alice, bob). jwt.io: admin pass forged.</p>
+          <p style="font-size:24px; margin-top:6px">🎯 When you would run it: only to prove a finding. It is noisy and rude.</p>
         </div>
       </div>
     </div>
@@ -1060,8 +1058,9 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
           <p>Weak secrets like secret123: looks like a normal word.</p>
         </div>
         <div class="card" data-step="4" style="padding:14px 24px; box-shadow:0 0 0 2px rgba(255,200,87,.4)">
-          <h3 style="font-size:32px"><span class="amber">📊 Found in our run</span></h3>
+          <h3 style="font-size:32px"><span class="amber">📊 Found on CampusShop</span></h3>
           <p style="font-size:27px">gitleaks: 4 leaks (sk_live_51FAKE… in the bundle). semgrep: 12 patterns. npm audit: 9 advisories.</p>
+          <p style="font-size:24px; margin-top:6px">🎯 When you would run it: on every commit. A secret leaks the moment it is pushed.</p>
         </div>
       </div>
     </div>
@@ -1078,6 +1077,7 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
     <span class="chip pink" style="align-self:flex-start">🎬 TEACHER DEMO 7 · live</span>
     <span class="chip amber" style="align-self:flex-start; margin-top:12px">▶ DO NOW: <b>npm audit</b> (app/backend) → <b>gitleaks dir app</b></span>
     <h2 style="margin-top:22px">Watch them work: <span class="green">30 seconds</span></h2>
+    <p class="lead" style="margin-top:2px; font-size:30px">We wrote one script that chains the tools in order and drops everything into one report, ready to analyze.</p>
     <div class="split">
       <div>
         <div class="term" data-step="1">
@@ -1093,7 +1093,8 @@ aws-style key in .env</span></pre>
       </div>
       <div style="display:flex; flex-direction:column; gap:22px; justify-content:center;">
         <div class="bubble" data-step="3" data-voice="Impressive, right? Wait for it... Now count what they did not say."><span class="who">GLITCH · BUILDING SUSPENSE</span>Impressive, right? Wait for it… now count what they did <b>not</b> say.</div>
-        <span class="chip" data-step="4" style="align-self:center">CI-ready: these run on every push, for free</span>
+        <span class="chip" data-step="4" style="align-self:center">one script → one report</span>
+        <p class="mono dim" style="font-size:20px; margin:0">npm audit → gitleaks → semgrep → … → report</p>
       </div>
     </div>
     <div class="deckfoot">IEEE W1 · BREAK · FIX · PROVE · v9.6</div>
@@ -1112,7 +1113,7 @@ aws-style key in .env</span></pre>
         <div><span class="strike" data-step="4">Registering yourself as admin</span></div>
         <div><span class="strike" data-step="5">The forgeable token (secret123)</span></div>
         <div><span class="strike" data-step="6">The stored XSS stealing sessions</span></div>
-        <div><span class="strike" data-step="7">The debug endpoint dumping secrets</span></div>
+        <div><span class="strike" data-step="7">The hidden debug endpoint dumping secrets</span></div>
       </div>
       <div style="display:flex; flex-direction:column; gap:22px; justify-content:center;">
         <div class="card accent" data-step="8">

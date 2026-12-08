@@ -40,7 +40,7 @@ window.__NARRATION = {
     /* 22 Secrets       */ { lines: ["", "", "", "A secret in the browser is not a secret... It's a gift with a bow on it."] },
     /* 23 Tunisia       */ { lines: ["", "", "", "", "", "", "This is here... And the law is here too."] },
     /* 24 Who+aftermath */ { lines: ["", "", "", "", "Nobody is too small to be scanned... Bots do not check your age, your grade, or your prize list."] },
-    /* 25 Toolbox opener */ { lines: ["", "", "", "", "These are the real tools... They find the surface. You will find the logic."] },
+    /* 25 Toolbox opener */ { lines: ["", "", "", "These are the real tools... They find the surface. You will find the logic."] },
     /* 26 Toolbox 1/4   */ { lines: ["", "", "", "", "nmap and gobuster knock on every door... Whatever answers, they note it."] },
     /* 27 Toolbox 2/4   */ { lines: ["", "", "", "", "Z.A.P. reads every page you serve... But it cannot think like you."] },
     /* 28 Toolbox 3/4   */ { lines: ["", "", "", "", "sqlmap does in one minute what took you five... Machines repeat, humans invent."] },
