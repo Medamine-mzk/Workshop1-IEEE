@@ -2,13 +2,14 @@
 
 Team name: ____________________   Members: ______________________________
 
-Target: CampusShop at http://localhost:3001 (your own local copy only).
+Target: CampusShop — your own local copy at http://localhost:3001, or the workshop sandbox (URL given during the session; the demo accounts are shown on its login page).
 
 ## Rules
 
-1. Attack only your local copy. Never test other people's systems.
+1. Attack only your local copy or the workshop sandbox. Never test other people's systems.
 2. Write evidence for every finding: the request you sent and the response you got (or a screenshot).
 3. Fixed means `node verify.mjs` shows the check as closed, not "I think it is fixed".
+4. Clean up after yourself: delete the reviews you post (Delete button) — the sandbox is shared with the whole class.
 
 ## Quick start
 

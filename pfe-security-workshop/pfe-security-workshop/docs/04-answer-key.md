@@ -43,6 +43,8 @@ Supply-chain finding (not a numbered check, but the biggest scanner win): `npm a
 
 These come from one sandbox run (ZAP desktop 2.17.1, not Docker). Results will vary slightly by tool version and by ZAP configuration, so run your own rehearsal and update this table.
 
+> Added since the first edition: a `DELETE` endpoint for reviews (`/api/products/:id/reviews/:reviewId`, author-or-admin, wired to a Delete button). It is implemented **securely on purpose** — the demo uses it to show that a planted payload can be cleaned up ("you control the bug you planted").
+
 ## Discussion questions
 
 1. Why did ZAP not find the SQL injection although it is the classic scanner target? (Single-page app: the API is only found through the OpenAPI file; the injection rule needs a response difference; authentication and parameter discovery matter.)
