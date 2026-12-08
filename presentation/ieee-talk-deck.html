@@ -909,14 +909,14 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
   </section>
 
   <!-- ── 26 · Toolbox 1/4 · Discover ──────────────────────────────────── -->
-  <section data-label="Toolbox 1 · discover" data-speaker-notes="1:22-1:23. Phase 1 of 4: discovery. Why: you cannot attack what you cannot see. nmap scans every port and notes what answers; gobuster tries a wordlist of paths and finds unlinked pages. Sees: open ports, hidden pages (the map of what exists). Misses: who owns what (that order 2 is Bob's: humans only). Next: the full web scan.">
+  <section data-label="Toolbox 1 · discover" data-speaker-notes="1:22-1:23. Phase 1 of 4: discovery. Why: you cannot attack what you cannot see. nmap scans every port and notes what answers; gobuster tries a wordlist of paths and finds unlinked pages. Sees: open ports, hidden pages (the map of what exists). After using it: the attacker now has a map, knows which doors are open (including that order 2 is Bob's) and picks one. Run it first, before you know what to attack. Next: the full web scan.">
     <span class="tchip">⏱ 1:22-1:23</span>
     <p class="kicker">PART 4 · the toolbox (1/4)</p>
     <h2 style="margin-top:4px">🔍 Discover: <span class="cyan">what is running?</span></h2>
     <p class="lead" style="margin-top:2px; font-size:34px">You cannot attack what you <b>cannot see</b>.</p>
     <div class="split" style="margin-top:10px">
       <div style="display:flex; flex-direction:column; gap:14px">
-        <div class="card" data-step="1" style="padding:18px 24px" data-tip="nmap = network discovery: open ports, services, banners. Preinstalled in Codespaces; command in TOOLBOX.md.">
+        <div class="card" data-step="1" style="padding:18px 24px" data-tip="nmap = network discovery: open ports, services, banners.">
           <h3 style="font-size:38px">📡 nmap</h3>
           <p>Every open port is a <b>door</b> into a server. nmap walks the building and notes which doors exist.</p>
           <p class="mono dim" style="font-size:19px; margin-top:6px">$ nmap -Pn -sV -p 80,443 …</p>
@@ -932,14 +932,10 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
           <h3><span class="green">✅ Sees</span></h3>
           <p>Open ports, hidden pages: the map of what exists.</p>
         </div>
-        <div class="card" data-step="3" style="padding:16px 24px; box-shadow:0 0 0 2px rgba(255,92,108,.4)">
-          <h3><span class="red">🚫 Misses</span></h3>
-          <p>Who owns what. That order 2 is Bob's: humans only.</p>
-        </div>
-        <div class="card" data-step="3" style="padding:14px 24px; box-shadow:0 0 0 2px rgba(255,200,87,.4)">
-          <h3 style="font-size:32px"><span class="amber">📊 Found on CampusShop</span></h3>
-          <p style="font-size:27px">nmap: only 80/443 open, the cloud hides the rest. gobuster: pages nobody linked.</p>
-          <p style="font-size:24px; margin-top:6px">🎯 When you would run it: first, before you know what to attack.</p>
+        <div class="card" data-step="3" style="padding:18px 24px; box-shadow:0 0 0 2px rgba(255,200,87,.45)">
+          <h3 style="font-size:34px"><span class="amber">⚡ After using it</span></h3>
+          <p style="font-size:29px">An attacker now has a <b>map</b>: which doors are open, which rooms are hidden. Next, they pick one.</p>
+          <p class="dim" style="font-size:22px; margin-top:8px">🕐 run it: first, before you know what to attack.</p>
         </div>
       </div>
     </div>
@@ -951,7 +947,7 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
   </section>
 
   <!-- ── 27 · Toolbox 2/4 · Scan ──────────────────────────────────────── -->
-  <section data-label="Toolbox 2 · scan" data-speaker-notes="1:23-1:24. Phase 2 of 4: scanning. Why: machines never get tired of checking. ZAP crawls and attacks every page, form and header; nikto checks known server issues. Sees: missing headers (a door without a lock). Misses: the login hack from demo 1 (ZAP never guessed admin'--). Next: the automated injection.">
+  <section data-label="Toolbox 2 · scan" data-speaker-notes="1:23-1:24. Phase 2 of 4: scanning. Why: machines never get tired of checking. ZAP crawls and attacks every page, form and header; nikto checks known server issues. Sees: missing headers (a door without a lock). After using it: a list of weaknesses lands on your desk, and the same list can land on someone else's. Run it weekly. Reminder for the reveal: the login hack from demo 1 was yours, ZAP never guessed admin'--. Next: the automated injection.">
     <span class="tchip">⏱ 1:23-1:24</span>
     <p class="kicker">PART 4 · the toolbox (2/4)</p>
     <h2 style="margin-top:4px">🤖 Scan: <span class="cyan">the full surface, automatically</span></h2>
@@ -974,14 +970,10 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
           <h3><span class="green">✅ Sees</span></h3>
           <p>Missing headers: a door without a lock.</p>
         </div>
-        <div class="card" data-step="3" style="padding:16px 24px; box-shadow:0 0 0 2px rgba(255,92,108,.4)">
-          <h3><span class="red">🚫 Misses</span></h3>
-          <p>The login hack you watched. ZAP never guessed admin'--.</p>
-        </div>
-        <div class="card" data-step="3" style="padding:14px 24px; box-shadow:0 0 0 2px rgba(255,200,87,.4)">
-          <h3 style="font-size:32px"><span class="amber">📊 Found on CampusShop</span></h3>
-          <p style="font-size:27px">ZAP: missing headers, exposed version. nikto: server details in the clear.</p>
-          <p style="font-size:24px; margin-top:6px">🎯 When you would run it: weekly. Machines never get tired.</p>
+        <div class="card" data-step="3" style="padding:18px 24px; box-shadow:0 0 0 2px rgba(255,200,87,.45)">
+          <h3 style="font-size:34px"><span class="amber">⚡ After using it</span></h3>
+          <p style="font-size:29px">A list of weaknesses lands on <b>your</b> desk. The same list can land on someone else's.</p>
+          <p class="dim" style="font-size:22px; margin-top:8px">🕐 run it: weekly. Machines never get tired.</p>
         </div>
       </div>
     </div>
@@ -993,14 +985,14 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
   </section>
 
   <!-- ── 28 · Toolbox 3/4 · Exploit ───────────────────────────────────── -->
-  <section data-label="Toolbox 3 · exploit" data-speaker-notes="1:24-1:25. Phase 3 of 4: exploitation. Why: a finding is nothing until you prove it. sqlmap automates the demo 1-2 injection and dumps the users table; jwt.io forges tokens with a known secret. Sees: your hand-made bugs, faster (one minute). Misses: ideas no rule describes (machines repeat, humans invent). Next: the secrets hunt.">
+  <section data-label="Toolbox 3 · exploit" data-speaker-notes="1:24-1:25. Phase 3 of 4: exploitation. Why: a finding is nothing until you prove it. sqlmap automates the demo 1-2 injection and dumps the users table; jwt.io forges tokens with a known secret. Sees: your hand-made bugs, faster (one minute). After using it: the data leaves, users, orders, tokens; I proved it becomes I lost it. Run it only to prove a finding, never as a habit. Next: the secrets hunt.">
     <span class="tchip">⏱ 1:24-1:25</span>
     <p class="kicker">PART 4 · the toolbox (3/4)</p>
     <h2 style="margin-top:4px">🎯 Exploit: <span class="cyan">turn findings into access</span></h2>
     <p class="lead" style="margin-top:2px; font-size:34px">A finding is nothing until you <b>prove</b> it.</p>
     <div class="split" style="margin-top:10px">
       <div style="display:flex; flex-direction:column; gap:14px">
-        <div class="card" data-step="1" style="padding:18px 24px" data-tip="sqlmap = automated SQL injection with data extraction. Runs in CI against the live sandbox.">
+        <div class="card" data-step="1" style="padding:18px 24px" data-tip="sqlmap = automated SQL injection with data extraction.">
           <h3 style="font-size:38px">🐍 sqlmap</h3>
           <p>You give it an address; it finds the <b>injectable part</b> and pulls the data out.</p>
           <p class="mono dim" style="font-size:19px; margin-top:6px">$ sqlmap -u … --dump</p>
@@ -1016,14 +1008,10 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
           <h3><span class="green">✅ Sees</span></h3>
           <p>Your hand-made bugs, faster: one minute instead of five.</p>
         </div>
-        <div class="card" data-step="3" style="padding:16px 24px; box-shadow:0 0 0 2px rgba(255,92,108,.4)">
-          <h3><span class="red">🚫 Misses</span></h3>
-          <p>Ideas no rule describes. Machines repeat, humans invent.</p>
-        </div>
-        <div class="card" data-step="3" style="padding:14px 24px; box-shadow:0 0 0 2px rgba(255,200,87,.4)">
-          <h3 style="font-size:32px"><span class="amber">📊 Found on CampusShop</span></h3>
-          <p style="font-size:27px">sqlmap: users table dumped (admin, alice, bob). jwt.io: admin pass forged.</p>
-          <p style="font-size:24px; margin-top:6px">🎯 When you would run it: only to prove a finding. It is noisy and rude.</p>
+        <div class="card" data-step="3" style="padding:18px 24px; box-shadow:0 0 0 2px rgba(255,200,87,.45)">
+          <h3 style="font-size:34px"><span class="amber">⚡ After using it</span></h3>
+          <p style="font-size:29px"><b>The data leaves</b>: users, orders, tokens. "I proved it" becomes "I lost it".</p>
+          <p class="dim" style="font-size:22px; margin-top:8px">🕐 run it: only to prove a finding. It is noisy and rude.</p>
         </div>
       </div>
     </div>
@@ -1035,14 +1023,14 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
   </section>
 
   <!-- ── 29 · Toolbox 4/4 · Secrets ───────────────────────────────────── -->
-  <section data-label="Toolbox 4 · secrets" data-speaker-notes="1:25-1:26. Phase 4 of 4: secrets and code. Why: a key in the repo is a key for everyone. gitleaks finds committed keys in code and history; semgrep finds dangerous patterns; npm audit lists vulnerable libraries. Sees: the fake keys (sk_live_51FAKE was right there). Misses: weak secrets like secret123 (looks like a normal word). Next: watch them work live.">
+  <section data-label="Toolbox 4 · secrets" data-speaker-notes="1:25-1:26. Phase 4 of 4: secrets and code. Why: a key in the repo is a key for everyone. gitleaks finds committed keys in code and history; semgrep finds dangerous patterns; npm audit lists vulnerable libraries. Sees: the fake keys (sk_live_51FAKE was right there). After using it: every copy of the repo carries the keys, one push and everyone has them, rotate or lose. Run it on every commit. Next: watch them work live.">
     <span class="tchip">⏱ 1:25-1:26</span>
     <p class="kicker">PART 4 · the toolbox (4/4)</p>
     <h2 style="margin-top:4px">🔑 Secrets &amp; code: <span class="cyan">what should never be public</span></h2>
     <p class="lead" style="margin-top:2px; font-size:34px">A key in the repo is a key for <b>everyone</b>.</p>
     <div class="split" style="margin-top:10px">
       <div style="display:flex; flex-direction:column; gap:12px">
-        <div class="card" data-step="1" style="padding:14px 22px" data-tip="gitleaks = committed secrets in code and git history. Runs in CI on every push.">
+        <div class="card" data-step="1" style="padding:14px 22px" data-tip="gitleaks = committed secrets in code and git history.">
           <h3 style="font-size:34px">🔑 gitleaks</h3>
           <p>Searches code <b>and git history</b> for the shape of a secret.</p>
           <p class="mono dim" style="font-size:18px; margin-top:4px">$ gitleaks dir .</p>
@@ -1063,14 +1051,10 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
           <h3><span class="green">✅ Sees</span></h3>
           <p>The fake keys. sk_live_51FAKE… was right there.</p>
         </div>
-        <div class="card" data-step="4" style="padding:16px 24px; box-shadow:0 0 0 2px rgba(255,92,108,.4)">
-          <h3><span class="red">🚫 Misses</span></h3>
-          <p>Weak secrets like secret123: looks like a normal word.</p>
-        </div>
-        <div class="card" data-step="4" style="padding:14px 24px; box-shadow:0 0 0 2px rgba(255,200,87,.4)">
-          <h3 style="font-size:32px"><span class="amber">📊 Found on CampusShop</span></h3>
-          <p style="font-size:27px">gitleaks: 4 leaks (sk_live_51FAKE… in the bundle). semgrep: 12 patterns. npm audit: 9 advisories.</p>
-          <p style="font-size:24px; margin-top:6px">🎯 When you would run it: on every commit. A secret leaks the moment it is pushed.</p>
+        <div class="card" data-step="4" style="padding:18px 24px; box-shadow:0 0 0 2px rgba(255,200,87,.45)">
+          <h3 style="font-size:34px"><span class="amber">⚡ After using it</span></h3>
+          <p style="font-size:29px"><b>Every copy</b> of the repo carries the keys. One push and everyone has them. Rotate or lose.</p>
+          <p class="dim" style="font-size:22px; margin-top:8px">🕐 run it: on every commit. A secret leaks the moment it is pushed.</p>
         </div>
       </div>
     </div>
