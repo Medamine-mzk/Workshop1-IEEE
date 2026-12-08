@@ -1,0 +1,30 @@
+# Keep-alive — pings the CampusShop sandbox so Render's free tier never sleeps
+# and planted demo data (the XSS review, seeded accounts) survives the day.
+#
+# ⚠ WORKSHOP WINDOW ONLY: keep this enabled from the deploy until the end of
+# the talk, then EITHER delete the Render service (the ping then just hits a
+# dead URL harmlessly) OR disable this workflow (Actions → Keep-alive → ⋯ →
+# Disable). A never-sleeping sandbox also means vandalism persists — a manual
+# "Restart" on Render re-seeds the database.
+#
+# Note: GitHub scheduled workflows can be delayed a few minutes under load.
+# If that ever lets the sandbox sleep, cron-job.org (ping every 5 min) is the
+# more punctual alternative.
+
+name: Keep-alive (workshop window only)
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # every 5 minutes
+  workflow_dispatch: {}     # manual button: also warms the sandbox before the talk
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    env:
+      SANDBOX_URL: ${{ vars.SANDBOX_URL || 'https://campusshop-sandbox.onrender.com' }}
+    steps:
+      - name: ping the sandbox
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 120 "$SANDBOX_URL")
+          echo "keep-alive ping $SANDBOX_URL -> HTTP $code"

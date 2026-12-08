@@ -16,7 +16,7 @@ Rehearse once end-to-end with a stopwatch; the deck's speaker notes carry the ti
 The sandbox is a Render.com copy of this app, deployed **only for the workshop window**:
 
 - Sandbox URL: **https://campusshop-sandbox.onrender.com** (teacher only; print it on the whiteboard during the talk, never on slides). **Delete the service after the talk.**
-- Wake it before you start: open the URL once (free tier sleeps after ~15 min idle; first load ~40 s). Keep it awake with any traffic — the phones-out beats usually do it, or a free cron-job.org ping every 5 min.
+- Wake it before you start: open the URL once (free tier sleeps after ~15 min idle; first load ~40 s). A **keep-alive workflow already runs every 5 minutes** (repo → Actions → "Keep-alive") so the instance stays awake and planted demo data survives; disable it or delete the service after the talk. (Backup option: a free cron-job.org ping every 5 min.)
 - Students may repeat **Demo 1 (SQLi login)** and **Demo 3 (IDOR)** on their own phones; in **Demo 5** every phone in the room pops the alert. Demo 4 works browser-only via jwt.io (Method A above).
 - Vandalism is a non-issue: the SQLite database **re-seeds itself on every boot** — restart the service and the sandbox is clean again. The app also carries a fixed "SANDBOX · fake data" banner and `noindex`.
 - **Fallback:** if the venue Wi-Fi dies → Plan A, `npm start` on localhost:3001. The deck and every DO NOW chip work identically in both modes.
