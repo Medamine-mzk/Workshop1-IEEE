@@ -910,26 +910,30 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
     <h2 style="margin-top:4px">🔍 Discover — <span class="cyan">what is running?</span></h2>
     <p class="lead" style="margin-top:2px; font-size:34px">You cannot attack what you <b>cannot see</b>.</p>
     <div class="split" style="margin-top:10px">
-      <div style="display:flex; flex-direction:column; gap:16px">
-        <div class="card" data-step="1" style="padding:20px 26px" data-tip="nmap = network discovery: open ports, services, banners. Preinstalled in Codespaces; command in TOOLBOX.md.">
-          <h3 style="font-size:40px">📡 nmap</h3>
-          <p>Scans every port. Notes every open door, and what answers.</p>
-          <p class="mono dim" style="font-size:20px; margin-top:8px">$ nmap -Pn -sV -p 80,443 …</p>
+      <div style="display:flex; flex-direction:column; gap:14px">
+        <div class="card" data-step="1" style="padding:18px 24px" data-tip="nmap = network discovery: open ports, services, banners. Preinstalled in Codespaces; command in TOOLBOX.md.">
+          <h3 style="font-size:38px">📡 nmap</h3>
+          <p>Every open port is a <b>door</b> into a server. nmap walks the building and notes which doors exist.</p>
+          <p class="mono dim" style="font-size:19px; margin-top:6px">$ nmap -Pn -sV -p 80,443 …</p>
         </div>
-        <div class="card" data-step="2" style="padding:20px 26px" data-tip="gobuster = directory brute-force: tries a wordlist of paths and reports what exists.">
-          <h3 style="font-size:40px">🚪 gobuster</h3>
-          <p>Tries a wordlist of paths. Finds pages nobody linked.</p>
-          <p class="mono dim" style="font-size:20px; margin-top:8px">$ gobuster dir -w web-paths.txt …</p>
+        <div class="card" data-step="2" style="padding:18px 24px" data-tip="gobuster = directory brute-force: tries a wordlist of paths and reports what exists.">
+          <h3 style="font-size:38px">🚪 gobuster</h3>
+          <p>It <b>guesses paths</b> from a wordlist (/admin, /backup, /api…) and reports which ones answer.</p>
+          <p class="mono dim" style="font-size:19px; margin-top:6px">$ gobuster dir -w web-paths.txt …</p>
         </div>
       </div>
-      <div style="display:flex; flex-direction:column; gap:16px">
-        <div class="card" data-step="3" style="padding:20px 26px; box-shadow:0 0 0 2px rgba(35,255,155,.4)">
+      <div style="display:flex; flex-direction:column; gap:14px">
+        <div class="card" data-step="3" style="padding:16px 24px; box-shadow:0 0 0 2px rgba(35,255,155,.4)">
           <h3><span class="green">✅ Sees</span></h3>
           <p>Open ports, hidden pages — the map of what exists.</p>
         </div>
-        <div class="card" data-step="3" style="padding:20px 26px; box-shadow:0 0 0 2px rgba(255,92,108,.4)">
+        <div class="card" data-step="3" style="padding:16px 24px; box-shadow:0 0 0 2px rgba(255,92,108,.4)">
           <h3><span class="red">🚫 Misses</span></h3>
           <p>Who owns what. That order 2 is Bob's: humans only.</p>
+        </div>
+        <div class="card" data-step="3" style="padding:14px 24px; box-shadow:0 0 0 2px rgba(255,200,87,.4)">
+          <h3 style="font-size:32px"><span class="amber">📊 Found in our run</span></h3>
+          <p style="font-size:27px">nmap: only 80/443 open, the cloud hides the rest. gobuster: pages nobody linked.</p>
         </div>
       </div>
     </div>
@@ -947,26 +951,30 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
     <h2 style="margin-top:4px">🤖 Scan — <span class="cyan">the full surface, automatically</span></h2>
     <p class="lead" style="margin-top:2px; font-size:34px">Machines never get <b>tired</b> of checking.</p>
     <div class="split" style="margin-top:10px">
-      <div style="display:flex; flex-direction:column; gap:16px">
-        <div class="card" data-step="1" style="padding:20px 26px" data-tip="ZAP = the OWASP Zed Attack Proxy: crawls the app and attacks every page, form and header.">
-          <h3 style="font-size:40px">🕷 ZAP</h3>
-          <p>Crawls the app. Attacks every page, form and header.</p>
-          <p class="mono dim" style="font-size:20px; margin-top:8px">$ zap-baseline.py -t …</p>
+      <div style="display:flex; flex-direction:column; gap:14px">
+        <div class="card" data-step="1" style="padding:18px 24px" data-tip="ZAP = the OWASP Zed Attack Proxy: crawls the app and attacks every page, form and header.">
+          <h3 style="font-size:38px">🕷 ZAP</h3>
+          <p>A <b>robot browser</b>: clicks every link, submits every form, attacks the requests it sees.</p>
+          <p class="mono dim" style="font-size:19px; margin-top:6px">$ zap-baseline.py -t …</p>
         </div>
-        <div class="card" data-step="2" style="padding:20px 26px" data-tip="nikto = known server and configuration issues.">
-          <h3 style="font-size:40px">🧯 nikto</h3>
-          <p>Checks known server issues, line by line.</p>
-          <p class="mono dim" style="font-size:20px; margin-top:8px">$ nikto -h …</p>
+        <div class="card" data-step="2" style="padding:18px 24px" data-tip="nikto = known server and configuration issues.">
+          <h3 style="font-size:38px">🧯 nikto</h3>
+          <p>A <b>checklist of known server mistakes</b>, run automatically, line by line.</p>
+          <p class="mono dim" style="font-size:19px; margin-top:6px">$ nikto -h …</p>
         </div>
       </div>
-      <div style="display:flex; flex-direction:column; gap:16px">
-        <div class="card" data-step="3" style="padding:20px 26px; box-shadow:0 0 0 2px rgba(35,255,155,.4)">
+      <div style="display:flex; flex-direction:column; gap:14px">
+        <div class="card" data-step="3" style="padding:16px 24px; box-shadow:0 0 0 2px rgba(35,255,155,.4)">
           <h3><span class="green">✅ Sees</span></h3>
           <p>Missing headers — a door without a lock.</p>
         </div>
-        <div class="card" data-step="3" style="padding:20px 26px; box-shadow:0 0 0 2px rgba(255,92,108,.4)">
+        <div class="card" data-step="3" style="padding:16px 24px; box-shadow:0 0 0 2px rgba(255,92,108,.4)">
           <h3><span class="red">🚫 Misses</span></h3>
           <p>The login hack you watched. ZAP never guessed admin'--.</p>
+        </div>
+        <div class="card" data-step="3" style="padding:14px 24px; box-shadow:0 0 0 2px rgba(255,200,87,.4)">
+          <h3 style="font-size:32px"><span class="amber">📊 Found in our run</span></h3>
+          <p style="font-size:27px">ZAP: missing headers, exposed version. nikto: server details in the clear.</p>
         </div>
       </div>
     </div>
@@ -984,26 +992,30 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
     <h2 style="margin-top:4px">🎯 Exploit — <span class="cyan">turn findings into access</span></h2>
     <p class="lead" style="margin-top:2px; font-size:34px">A finding is nothing until you <b>prove</b> it.</p>
     <div class="split" style="margin-top:10px">
-      <div style="display:flex; flex-direction:column; gap:16px">
-        <div class="card" data-step="1" style="padding:20px 26px" data-tip="sqlmap = automated SQL injection with data extraction. Runs in CI against the live sandbox.">
-          <h3 style="font-size:40px">🐍 sqlmap</h3>
-          <p>Automates the injection from demo 1. Dumps the users table.</p>
-          <p class="mono dim" style="font-size:20px; margin-top:8px">$ sqlmap -u … --dump</p>
+      <div style="display:flex; flex-direction:column; gap:14px">
+        <div class="card" data-step="1" style="padding:18px 24px" data-tip="sqlmap = automated SQL injection with data extraction. Runs in CI against the live sandbox.">
+          <h3 style="font-size:38px">🐍 sqlmap</h3>
+          <p>You give it an address; it finds the <b>injectable part</b> and pulls the data out.</p>
+          <p class="mono dim" style="font-size:19px; margin-top:6px">$ sqlmap -u … --dump</p>
         </div>
-        <div class="card" data-step="2" style="padding:20px 26px" data-tip="jwt.io = decode tokens, and re-sign them with a known secret. Browser-only, no install.">
-          <h3 style="font-size:40px">🎟 jwt.io</h3>
-          <p>Paste the token, set the secret. Forge an admin pass.</p>
-          <p class="mono dim" style="font-size:20px; margin-top:8px">secret: secret123 → role: admin</p>
+        <div class="card" data-step="2" style="padding:18px 24px" data-tip="jwt.io = decode tokens, and re-sign them with a known secret. Browser-only, no install.">
+          <h3 style="font-size:38px">🎟 jwt.io</h3>
+          <p>A <b>token decoder and signer</b>: edit the payload, stamp it with a guessed secret.</p>
+          <p class="mono dim" style="font-size:19px; margin-top:6px">secret: secret123 → role: admin</p>
         </div>
       </div>
-      <div style="display:flex; flex-direction:column; gap:16px">
-        <div class="card" data-step="3" style="padding:20px 26px; box-shadow:0 0 0 2px rgba(35,255,155,.4)">
+      <div style="display:flex; flex-direction:column; gap:14px">
+        <div class="card" data-step="3" style="padding:16px 24px; box-shadow:0 0 0 2px rgba(35,255,155,.4)">
           <h3><span class="green">✅ Sees</span></h3>
           <p>Your hand-made bugs, faster: one minute instead of five.</p>
         </div>
-        <div class="card" data-step="3" style="padding:20px 26px; box-shadow:0 0 0 2px rgba(255,92,108,.4)">
+        <div class="card" data-step="3" style="padding:16px 24px; box-shadow:0 0 0 2px rgba(255,92,108,.4)">
           <h3><span class="red">🚫 Misses</span></h3>
           <p>Ideas no rule describes. Machines repeat, humans invent.</p>
+        </div>
+        <div class="card" data-step="3" style="padding:14px 24px; box-shadow:0 0 0 2px rgba(255,200,87,.4)">
+          <h3 style="font-size:32px"><span class="amber">📊 Found in our run</span></h3>
+          <p style="font-size:27px">sqlmap: users table dumped (admin, alice, bob). jwt.io: admin pass forged.</p>
         </div>
       </div>
     </div>
@@ -1021,31 +1033,35 @@ payload: { "id": 1, "role": <span class="r">"admin"</span> }</pre>
     <h2 style="margin-top:4px">🔑 Secrets &amp; code — <span class="cyan">what should never be public</span></h2>
     <p class="lead" style="margin-top:2px; font-size:34px">A key in the repo is a key for <b>everyone</b>.</p>
     <div class="split" style="margin-top:10px">
-      <div style="display:flex; flex-direction:column; gap:14px">
-        <div class="card" data-step="1" style="padding:16px 24px" data-tip="gitleaks = committed secrets in code and git history. Runs in CI on every push.">
-          <h3 style="font-size:36px">🔑 gitleaks</h3>
-          <p>Finds keys committed in code, and in git history.</p>
-          <p class="mono dim" style="font-size:19px; margin-top:6px">$ gitleaks dir .</p>
+      <div style="display:flex; flex-direction:column; gap:12px">
+        <div class="card" data-step="1" style="padding:14px 22px" data-tip="gitleaks = committed secrets in code and git history. Runs in CI on every push.">
+          <h3 style="font-size:34px">🔑 gitleaks</h3>
+          <p>Searches code <b>and git history</b> for the shape of a secret.</p>
+          <p class="mono dim" style="font-size:18px; margin-top:4px">$ gitleaks dir .</p>
         </div>
-        <div class="card" data-step="2" style="padding:16px 24px" data-tip="semgrep = dangerous code patterns, matched by rules.">
-          <h3 style="font-size:36px">🔬 semgrep</h3>
-          <p>Finds dangerous patterns in the code itself.</p>
-          <p class="mono dim" style="font-size:19px; margin-top:6px">$ semgrep scan --config …</p>
+        <div class="card" data-step="2" style="padding:14px 22px" data-tip="semgrep = dangerous code patterns, matched by rules.">
+          <h3 style="font-size:34px">🔬 semgrep</h3>
+          <p><b>Matches rules against code</b> — each rule describes a dangerous pattern.</p>
+          <p class="mono dim" style="font-size:18px; margin-top:4px">$ semgrep scan --config …</p>
         </div>
-        <div class="card" data-step="3" style="padding:16px 24px" data-tip="npm audit = published library CVEs.">
-          <h3 style="font-size:36px">📦 npm audit</h3>
-          <p>Lists old libraries with known CVEs.</p>
-          <p class="mono dim" style="font-size:19px; margin-top:6px">$ npm audit</p>
+        <div class="card" data-step="3" style="padding:14px 22px" data-tip="npm audit = published library CVEs.">
+          <h3 style="font-size:34px">📦 npm audit</h3>
+          <p>Compares your libraries to a <b>database of known CVEs</b>.</p>
+          <p class="mono dim" style="font-size:18px; margin-top:4px">$ npm audit</p>
         </div>
       </div>
-      <div style="display:flex; flex-direction:column; gap:16px">
-        <div class="card" data-step="4" style="padding:20px 26px; box-shadow:0 0 0 2px rgba(35,255,155,.4)">
+      <div style="display:flex; flex-direction:column; gap:14px">
+        <div class="card" data-step="4" style="padding:16px 24px; box-shadow:0 0 0 2px rgba(35,255,155,.4)">
           <h3><span class="green">✅ Sees</span></h3>
           <p>The fake keys. sk_live_51FAKE… was right there.</p>
         </div>
-        <div class="card" data-step="4" style="padding:20px 26px; box-shadow:0 0 0 2px rgba(255,92,108,.4)">
+        <div class="card" data-step="4" style="padding:16px 24px; box-shadow:0 0 0 2px rgba(255,92,108,.4)">
           <h3><span class="red">🚫 Misses</span></h3>
           <p>Weak secrets like secret123: looks like a normal word.</p>
+        </div>
+        <div class="card" data-step="4" style="padding:14px 24px; box-shadow:0 0 0 2px rgba(255,200,87,.4)">
+          <h3 style="font-size:32px"><span class="amber">📊 Found in our run</span></h3>
+          <p style="font-size:27px">gitleaks: 4 leaks (sk_live_51FAKE… in the bundle). semgrep: 12 patterns. npm audit: 9 advisories.</p>
         </div>
       </div>
     </div>
