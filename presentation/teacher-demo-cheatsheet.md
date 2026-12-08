@@ -32,7 +32,7 @@ Everything runs online in the scan: repo → **Actions → "Workshop scan"** →
 
 **Student hands-on, zero install:** repo → **Code → Codespaces → Create** → every tool preinstalled → commands in **TOOLBOX.md**.
 
-**On stage during demo 7:** open YOUR pre-warmed Codespace at the repo root and run `bash tools/scan.sh --fast` — one command, five tools, ~90 s, writes `report-fast.md`. It prints npm audit (9), gitleaks (the planted keys), semgrep (dangerous patterns), nmap (80/443 only) and gobuster (`/api/debug/env`, `/api/files`). Exact leak/finding counts move with tool versions, so the slide stays qualitative. Fallback if the Codespace dies: `npm audit` in `...\app\backend` + `..\tools-bin\gitleaks.exe dir app` on the laptop; the slide still shows the report.
+**On stage during demo 7:** open YOUR pre-warmed Codespace at the repo root and run `bash tools/scan.sh --fast` — one command, five tools, ~90 s, writes `report-fast.md`. It prints npm audit (9), gitleaks (the planted keys), semgrep (dangerous patterns), nmap (80/443 only) and gobuster (api/debug/env, api/admin/users). Counts can differ slightly from the cloud report: the cloud builds the frontend first, so its gitleaks lists 4 leaks (with the bundle key); the Codespace lists the 3 source keys. Same planted keys, and the bundle one is demo 6's DevTools moment. Fallback if the Codespace dies: `npm audit` in `...\app\backend` + `..\tools-bin\gitleaks.exe dir app` on the laptop; the slide still shows the report.
 
 **Clinic tie-in:** in 2 weeks, students drive the whole toolbox against their own PFEs (TOOLBOX.md has the full map).
 

@@ -136,7 +136,11 @@ if have gobuster && [ -f "$WORDLIST" ]; then
   GOB_EXTRA=""
   [ "$TARGET" = "https://campusshop-sandbox.onrender.com" ] && GOB_EXTRA="--exclude-length 450"
   run gobuster 120 gobuster dir -u "$TARGET" -w "$WORDLIST" -t 5 --no-error $GOB_EXTRA
-  hits=$(grep -E '\(Status:' "$LOGDIR/gobuster.log" 2>/dev/null | awk '{print $1}' | head -4 | tr '\n' ' ')
+  # the teaching hits first (the debug endpoint, the locked admin list), then anything else
+  hits=$(grep -E '\(Status:' "$LOGDIR/gobuster.log" 2>/dev/null | grep -E 'api/debug/env|api/admin/users' | awk '{print $1}' | head -3 | tr '\n' ' ')
+  if [ -z "$hits" ]; then
+    hits=$(grep -E '\(Status:' "$LOGDIR/gobuster.log" 2>/dev/null | awk '{print $1}' | head -4 | tr '\n' ' ')
+  fi
   say "       ${D}${hits:-nothing new}${N}"
 else
   skip
