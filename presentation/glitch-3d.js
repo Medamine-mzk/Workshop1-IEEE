@@ -36,14 +36,6 @@
     state: () => Object.assign({}, state),
     stage: () => ({ x: stagePx.x, y: stagePx.y, scale: stagePx.s }),
     stop: () => { leave(); },
-    // ms until a blocked summon may glitch in, + the 0.7s entrance. 0 when he
-    // is already on stage or nothing blocks him. The narrator waits for this
-    // so his voice never starts over an empty stage.
-    pendingEnterDelay: () => {
-      if (state.visible) return 0;
-      const wait = Math.max(0, LEAVE_COOLDOWN - (performance.now() - lastLeaveAt));
-      return wait + 750;
-    },
   };
 
   function fail(msg) {
@@ -322,32 +314,16 @@
   function completeWords(el) { revealWords(el, (el.__words || []).length); }
   function resetWords(el) { revealWords(el, 0); }
 
-  let queuedSummon = null;                   // a cooldown-blocked summon, retried when the door opens
   function summon(el, moodName, force) {
     const label = (el.closest("section") || {}).dataset?.label || "";
+    const isBubble = !!(el && el.getAttribute && el.getAttribute("data-voice"));
     const onCooldown = performance.now() - lastLeaveAt < LEAVE_COOLDOWN;
     const alreadyDone = finished.has(el) && voicedOn.has(el);
-    if (!force && (onCooldown || alreadyDone)) {
-      trace("bubble [" + label + "] summon BLOCKED (" + (onCooldown ? "leave cooldown" : "line already completed") + ")");
-      if (onCooldown) {
-        // the robot must appear for his line, even if a few seconds late:
-        // the latest blocked summon wins, and it fires the moment the door
-        // opens, but ONLY if his bubble is still the newest revealed step of
-        // the active slide (the user may have advanced past his scene by now).
-        if (queuedSummon) clearTimeout(queuedSummon.t);
-        queuedSummon = { el: el, mood: moodName, t: setTimeout(function () {
-          queuedSummon = null;
-          const sec = el.closest("section");
-          if (!sec || !sec.classList.contains("is-active")) return;
-          const st = parseInt(el.getAttribute("data-step"), 10) || 0;
-          let maxStep = 0;
-          sec.querySelectorAll("[data-step].step-visible").forEach((n) => {
-            const k = parseInt(n.getAttribute("data-step"), 10) || 0;
-            if (k > maxStep) maxStep = k;
-          });
-          if (st >= maxStep) summon(el, moodName);
-        }, LEAVE_COOLDOWN - (performance.now() - lastLeaveAt) + 80) };
-      }
+    // His own line ignores the leave-cooldown: the bubble, the robot and the
+    // voice must always appear together. A completed line still never repeats,
+    // and non-bubble re-entries keep the cooldown polish.
+    if (!force && (alreadyDone || (!isBubble && onCooldown))) {
+      trace("bubble [" + label + "] summon BLOCKED (" + (alreadyDone ? "line already completed" : "leave cooldown") + ")");
       return;
     }
     const r = el.getBoundingClientRect();

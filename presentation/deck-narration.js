@@ -181,7 +181,6 @@
     try { narrationOn = localStorage.getItem(LS_NARR) === "1"; } catch (e) {}
     var autoplay = false;
     var advanceTimer = null;
-    var leadTimer = null;
     var lastCueKey = null;
     var audio = new Audio();
     audio.preload = "auto";
@@ -220,7 +219,6 @@
     function speak(c) {
       stopAudio();
       clearAdvance();
-      if (leadTimer) { clearTimeout(leadTimer); leadTimer = null; }
       var cue = cueKey(c.si, c.step);
       lastCueKey = cue;
       if (!narrationOn) { setBarState(); return; }
@@ -236,21 +234,6 @@
         if (autoplay) advanceTimer = setTimeout(autoNext, GAP_MS);
         setBarState();
       };
-      // Let the robot finish his glitch-in before his voice starts: he is
-      // summoned with the bubble, and a leave-cooldown can hold his entrance.
-      // 0 when he is already on stage, so normal lines play instantly.
-      var lead = 0;
-      try { if (window.__GLITCH3D && window.__GLITCH3D.pendingEnterDelay) lead = window.__GLITCH3D.pendingEnterDelay() || 0; } catch (e) {}
-      if (lead > 0) {
-        leadTimer = setTimeout(function () {
-          leadTimer = null;
-          var p = audio.play();
-          if (p && p.catch) p.catch(function () {});
-          setBarState();
-        }, lead);
-        setBarState();
-        return;
-      }
       var p = audio.play();
       if (p && p.catch) p.catch(function () {});
       setBarState();
