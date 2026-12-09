@@ -1,0 +1,253 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <style>
+      .lbl { paint-order: stroke; stroke: #f8fafc; stroke-width: 5px; stroke-linejoin: round; }
+    </style>
+    <linearGradient id="gFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7cc4ff"/><stop offset="1" stop-color="#2f7be0"/>
+    </linearGradient>
+    <linearGradient id="gSide" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#1e3a9a"/>
+    </linearGradient>
+    <linearGradient id="gTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b6e0ff"/><stop offset="1" stop-color="#5aaaf5"/>
+    </linearGradient>
+    <pattern id="brick" width="40" height="20" patternUnits="userSpaceOnUse">
+      <rect width="40" height="20" fill="#c0392b"/>
+      <path d="M0 0H40M0 10H40M0 20H40M20 0V10M0 10V20M40 10V20" stroke="#f0b8b0" stroke-width="1.5" fill="none"/>
+    </pattern>
+
+    <g id="srv">
+      <polygon points="0,20 20,8 60,8 40,20" fill="url(#gTop)"/>
+      <rect x="0" y="20" width="40" height="80" fill="url(#gFront)"/>
+      <polygon points="40,20 60,8 60,88 40,100" fill="url(#gSide)"/>
+      <path d="M8 36H20M8 44H20" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+    </g>
+    <g id="srvRed">
+      <polygon points="0,20 20,8 60,8 40,20" fill="#e11d48"/>
+      <rect x="0" y="20" width="40" height="80" fill="#e11d48"/>
+      <polygon points="40,20 60,8 60,88 40,100" fill="#9f1239"/>
+    </g>
+  </defs>
+
+  <!-- background -->
+  <text class="lbl" x="400" y="66" text-anchor="middle" font-size="52" font-weight="700" fill="#1e3a8a">Equifax Hack (2017)</text>
+
+  <!-- zones -->
+  <text class="lbl" x="130" y="140" text-anchor="middle" font-size="18" font-weight="700" fill="#475569" letter-spacing="2">INTERNET</text>
+  <text class="lbl" x="725" y="140" text-anchor="middle" font-size="18" font-weight="700" fill="#475569" letter-spacing="2">EQUIFAX INTERNAL NETWORK</text>
+  <rect x="345" y="150" width="760" height="430" rx="14" fill="#eef2ff" fill-opacity="0.55" stroke="#a5b4fc" stroke-width="2" stroke-dasharray="6 6"/>
+
+  <!-- firewall -->
+  <rect x="285" y="150" width="40" height="430" fill="url(#brick)" stroke="#7f1d1d"/>
+  <rect x="280" y="140" width="50" height="12" fill="#9ca3af"/>
+  <text class="lbl" x="305" y="612" text-anchor="middle" font-size="22" font-weight="700" fill="#111">Firewall</text>
+  <rect x="190" y="222" width="230" height="34" rx="17" fill="#16a34a"/>
+  <text x="305" y="246" text-anchor="middle" font-size="18" fill="#fff" font-weight="700">HTTPS 443 allowed</text>
+  <rect x="180" y="396" width="250" height="34" rx="17" fill="#d97706"/>
+  <text x="305" y="420" text-anchor="middle" font-size="18" fill="#fff" font-weight="700">outbound: not inspected</text>
+
+  <!-- connection lines -->
+  <g stroke="#94a3b8" stroke-width="3" stroke-dasharray="4 6" fill="none">
+    <path d="M140 270H690"/>
+    <path d="M740 270H890"/>
+    <path d="M710 320V430"/>
+    <path d="M920 330V440H110V430"/>
+  </g>
+
+  <!-- ATTACKER -->
+  <g transform="translate(70,215)">
+    <rect x="10" y="0" width="80" height="52" rx="5" fill="#1f2937"/>
+    <rect x="16" y="6" width="68" height="40" fill="#0f172a"/>
+    <text x="50" y="32" text-anchor="middle" font-size="18" fill="#4ade80" font-family="monospace">&gt;_</text>
+    <path d="M0 58H100L92 68H8Z" fill="#6b7280"/>
+  </g>
+  <text class="lbl" x="120" y="312" text-anchor="middle" font-size="22" fill="#111" font-weight="700">Attacker</text>
+
+  <!-- WEB SERVER -->
+  <use href="#srv" x="470" y="220"/>
+  <g transform="translate(508,282)">
+    <circle r="17" fill="#38bdf8" stroke="#fff" stroke-width="2"/>
+    <path d="M-10 -8Q-2 -14 4 -6Q10 0 2 6Q-6 10 -12 4Z M8 -12Q14 -6 12 2" fill="#f59e0b"/>
+  </g>
+  <text class="lbl" x="500" y="354" text-anchor="middle" font-size="22" fill="#111" font-weight="700">Webserver</text>
+
+  <!-- STRUTS -->
+  <use href="#srv" x="680" y="220"/>
+  <g transform="translate(722,282)">
+    <g fill="#3b82f6" stroke="#fff" stroke-width="1.5">
+      <rect x="-14" y="-14" width="9" height="9"/><rect x="-4" y="-14" width="9" height="9"/><rect x="6" y="-14" width="9" height="9"/>
+      <rect x="-14" y="-4" width="9" height="9"/><rect x="-4" y="-4" width="9" height="9"/><rect x="6" y="-4" width="9" height="9"/>
+      <rect x="-14" y="6" width="9" height="9"/><rect x="-4" y="6" width="9" height="9"/><rect x="6" y="6" width="9" height="9"/>
+    </g>
+  </g>
+  <use href="#srvRed" x="680" y="220" opacity="0">
+    <animate attributeName="opacity" dur="24s" repeatCount="indefinite"
+      keyTimes="0;0.17;0.23;0.94;1" values="0;0;0.75;0.75;0"/>
+  </use>
+  <text class="lbl" x="710" y="354" text-anchor="middle" font-size="22" fill="#111" font-weight="700">Apache Struts App</text>
+  <text class="lbl" x="710" y="380" text-anchor="middle" font-size="19" fill="#e11d48" font-weight="700">unpatched!</text>
+
+  <!-- DATABASE -->
+  <use href="#srv" x="890" y="220"/>
+  <g transform="translate(932,288)">
+    <ellipse cx="0" cy="8" rx="20" ry="8" fill="#1e3a9a"/>
+    <rect x="-20" y="-6" width="40" height="14" fill="#38bdf8"/>
+    <ellipse cx="0" cy="-6" rx="20" ry="8" fill="#7dd3fc" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  <use href="#srvRed" x="890" y="220" opacity="0">
+    <animate attributeName="opacity" dur="24s" repeatCount="indefinite"
+      keyTimes="0;0.33;0.39;0.94;1" values="0;0;0.75;0.75;0"/>
+  </use>
+  <text class="lbl" x="920" y="354" text-anchor="middle" font-size="22" fill="#111" font-weight="700">Database</text>
+
+  <!-- INTERNAL SERVERS -->
+  <use href="#srv" x="680" y="470"/>
+  <use href="#srvRed" x="680" y="470" opacity="0">
+    <animate attributeName="opacity" dur="24s" repeatCount="indefinite"
+      keyTimes="0;0.38;0.44;0.94;1" values="0;0;0.75;0.75;0"/>
+  </use>
+  <text class="lbl" x="710" y="598" text-anchor="middle" font-size="21" fill="#111" font-weight="700">Other internal servers</text>
+  <g opacity="0">
+    <animate attributeName="opacity" dur="24s" repeatCount="indefinite" calcMode="discrete"
+      keyTimes="0;0.40;0.62" values="0;1;0"/>
+    <rect x="775" y="488" width="270" height="66" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+    <text x="910" y="513" text-anchor="middle" font-size="19" fill="#92400e" font-weight="700" font-family="monospace">passwords.txt</text>
+    <text x="910" y="539" text-anchor="middle" font-size="18" fill="#92400e">plain-text credentials</text>
+  </g>
+
+  <!-- ATTACKER STAGING SERVERS -->
+  <g transform="translate(60,470)">
+    <use href="#srv" x="0" y="0" transform="scale(.7)"/>
+    <use href="#srv" x="45" y="0" transform="scale(.7)"/>
+    <use href="#srv" x="90" y="0" transform="scale(.7)"/>
+  </g>
+  <text class="lbl" x="110" y="598" text-anchor="middle" font-size="21" fill="#111" font-weight="700">Attacker's servers</text>
+
+  <!-- pulse rings on compromised hosts -->
+  <g opacity="0">
+    <animate attributeName="opacity" dur="24s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.18;0.94" values="0;1;0"/>
+    <circle cx="710" cy="270" r="40" fill="none" stroke="#e11d48" stroke-width="3">
+      <animate attributeName="r" values="40;90" dur="1.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".7;0" dur="1.6s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <g opacity="0">
+    <animate attributeName="opacity" dur="24s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.34;0.94" values="0;1;0"/>
+    <circle cx="920" cy="270" r="40" fill="none" stroke="#e11d48" stroke-width="3">
+      <animate attributeName="r" values="40;90" dur="1.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".7;0" dur="1.6s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <g opacity="0">
+    <animate attributeName="opacity" dur="24s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.40;0.94" values="0;1;0"/>
+    <circle cx="710" cy="520" r="40" fill="none" stroke="#e11d48" stroke-width="3">
+      <animate attributeName="r" values="40;90" dur="1.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".7;0" dur="1.6s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- PACKET 1: malicious request -->
+  <g opacity="0">
+    <animate attributeName="opacity" dur="24s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.03;0.17" values="0;1;0"/>
+    <circle r="11" fill="#ef4444" stroke="#fff" stroke-width="2"/>
+    <text y="5" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">!</text>
+    <animateMotion dur="24s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.03;0.17;1" path="M140 270H690"/>
+  </g>
+  <g opacity="0">
+    <animate attributeName="opacity" dur="24s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.03;0.17" values="0;1;0"/>
+    <rect x="30" y="160" width="250" height="34" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+    <text x="155" y="183" text-anchor="middle" font-size="17" fill="#991b1b" font-family="monospace" font-weight="700">Content-Type: &lt;payload&gt;</text>
+  </g>
+
+  <!-- PACKETS: lateral movement -->
+  <g opacity="0">
+    <animate attributeName="opacity" dur="24s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.30;0.38" values="0;1;0"/>
+    <circle r="10" fill="#f97316" stroke="#fff" stroke-width="2"/>
+    <animateMotion dur="24s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.30;0.38;1" path="M740 270H890"/>
+  </g>
+  <g opacity="0">
+    <animate attributeName="opacity" dur="24s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.33;0.41" values="0;1;0"/>
+    <circle r="10" fill="#f97316" stroke="#fff" stroke-width="2"/>
+    <animateMotion dur="24s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.33;0.41;1" path="M710 320V470"/>
+  </g>
+
+  <!-- PACKETS: data exfiltration -->
+  <g opacity="0"><animate attributeName="opacity" dur="24s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.48;0.62" values="0;1;0"/>
+    <rect x="-10" y="-10" width="20" height="20" rx="4" fill="#7c3aed" stroke="#fff" stroke-width="2"/>
+    <animateMotion dur="24s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.48;0.62;1" path="M920 330V440H110V470"/></g>
+  <g opacity="0"><animate attributeName="opacity" dur="24s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.54;0.68" values="0;1;0"/>
+    <rect x="-10" y="-10" width="20" height="20" rx="4" fill="#7c3aed" stroke="#fff" stroke-width="2"/>
+    <animateMotion dur="24s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.54;0.68;1" path="M920 330V440H110V470"/></g>
+  <g opacity="0"><animate attributeName="opacity" dur="24s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.60;0.74" values="0;1;0"/>
+    <rect x="-10" y="-10" width="20" height="20" rx="4" fill="#7c3aed" stroke="#fff" stroke-width="2"/>
+    <animateMotion dur="24s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.60;0.74;1" path="M920 330V440H110V470"/></g>
+  <g opacity="0"><animate attributeName="opacity" dur="24s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.66;0.80" values="0;1;0"/>
+    <rect x="-10" y="-10" width="20" height="20" rx="4" fill="#7c3aed" stroke="#fff" stroke-width="2"/>
+    <animateMotion dur="24s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.66;0.80;1" path="M920 330V440H110V470"/></g>
+  <g opacity="0"><animate attributeName="opacity" dur="24s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.72;0.86" values="0;1;0"/>
+    <rect x="-10" y="-10" width="20" height="20" rx="4" fill="#7c3aed" stroke="#fff" stroke-width="2"/>
+    <animateMotion dur="24s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.72;0.86;1" path="M920 330V440H110V470"/></g>
+
+  <!-- DAY COUNTER: one box, one text at a time -->
+  <rect x="860" y="76" width="310" height="54" rx="27" fill="#1e293b"/>
+  <text x="1015" y="113" text-anchor="middle" font-size="26" fill="#ffffff" font-weight="700" opacity="1">
+    <animate attributeName="opacity" dur="24s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.30" values="1;0"/>
+    Day 0
+  </text>
+  <text x="1015" y="113" text-anchor="middle" font-size="26" fill="#fbbf24" font-weight="700" opacity="0">
+    <animate attributeName="opacity" dur="24s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.30;0.50" values="0;1;0"/>
+    Day 1–10: inside
+  </text>
+  <text x="1015" y="113" text-anchor="middle" font-size="26" fill="#f87171" font-weight="700" opacity="0">
+    <animate attributeName="opacity" dur="24s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.50;0.88" values="0;1;0"/>
+    Day 10–76: stealing
+  </text>
+  <text x="1015" y="113" text-anchor="middle" font-size="26" fill="#4ade80" font-weight="700" opacity="0">
+    <animate attributeName="opacity" dur="24s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.88;0.98" values="0;1;0"/>
+    Day 76: detected
+  </text>
+
+  <!-- shield on detection -->
+  <g opacity="0" transform="translate(1000,440)">
+    <animate attributeName="opacity" dur="24s" repeatCount="indefinite" keyTimes="0;0.88;0.92;0.97;1" values="0;0;1;1;0"/>
+    <path d="M0 0L45 -14L90 0V45Q90 85 45 105Q0 85 0 45Z" fill="#16a34a" stroke="#fff" stroke-width="3"/>
+    <path d="M25 48L40 63L68 30" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="lbl" x="45" y="134" text-anchor="middle" font-size="19" fill="#166534" font-weight="700">Cert renewed</text>
+  </g>
+
+  <!-- CAPTIONS (two lines each) -->
+  <rect x="40" y="636" width="1120" height="108" rx="14" fill="#0f172a"/>
+  <g fill="#fff" font-size="27" font-weight="600" text-anchor="middle">
+    <g opacity="1">
+      <animate attributeName="opacity" dur="24s" repeatCount="indefinite" keyTimes="0;0.17;0.19;1" values="1;1;0;0"/>
+      <text x="600" y="678">① Attacker finds an unpatched Apache Struts app</text>
+      <text x="600" y="716">(CVE-2017-5638) and sends a crafted web request</text>
+    </g>
+    <g opacity="0">
+      <animate attributeName="opacity" dur="24s" repeatCount="indefinite" keyTimes="0;0.17;0.19;0.29;0.31;1" values="0;0;1;1;0;0"/>
+      <text x="600" y="678">② The request passes the firewall (port 443 is open)</text>
+      <text x="600" y="716">and runs attacker commands on the server</text>
+    </g>
+    <g opacity="0">
+      <animate attributeName="opacity" dur="24s" repeatCount="indefinite" keyTimes="0;0.29;0.31;0.45;0.47;1" values="0;0;1;1;0;0"/>
+      <text x="600" y="678">③ Attacker moves sideways inside the network</text>
+      <text x="600" y="716">and finds plain-text credentials</text>
+    </g>
+    <g opacity="0">
+      <animate attributeName="opacity" dur="24s" repeatCount="indefinite" keyTimes="0;0.45;0.47;0.61;0.63;1" values="0;0;1;1;0;0"/>
+      <text x="600" y="678">④ Stolen credentials unlock many databases</text>
+      <text x="600" y="716">thousands of queries pull out personal records</text>
+    </g>
+    <g opacity="0">
+      <animate attributeName="opacity" dur="24s" repeatCount="indefinite" keyTimes="0;0.61;0.63;0.87;0.89;1" values="0;0;1;1;0;0"/>
+      <text x="600" y="678">⑤ Data leaves in small encrypted chunks</text>
+      <text x="600" y="716">an expired certificate meant nobody inspected it</text>
+    </g>
+    <g opacity="0">
+      <animate attributeName="opacity" dur="24s" repeatCount="indefinite" keyTimes="0;0.87;0.89;0.97;1" values="0;0;1;1;0"/>
+      <text x="600" y="678">⑥ After 76 days the certificate is renewed</text>
+      <text x="600" y="716">and the traffic is seen: ~147 million people affected</text>
+    </g>
+  </g>
+</svg>

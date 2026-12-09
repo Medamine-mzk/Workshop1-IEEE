@@ -118,6 +118,8 @@ with sync_playwright() as pw:
         ("sandbox QR", "QR: open the CampusShop sandbox"),
         ("owasp QR", "top10.owasp.org/2025"),
         ("closing quiz QR", "QR to the live quiz"),
+        ("equifax flow", "Animated flow: the flaw goes public"),
+        ("uber flow", "Animated flow: a stolen password"),
         ("slide 24 question", "does being small protect you"),
         ("demo 6 animated flow", "demo6-keys.svg"),
     ]

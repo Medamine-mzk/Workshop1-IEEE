@@ -15,12 +15,14 @@ HERE = Path(__file__).resolve().parent
 DECK = HERE / "ieee-talk-deck.html"
 src = DECK.read_text(encoding="utf-8")
 
-pattern = re.compile(r"""(<img\b[^>]*?src=["'])assets/(qr-[a-z]+\.png)(["'][^>]*>)""")
+pattern = re.compile(r"""(<img\b[^>]*?src=["'])assets/(qr-[a-z]+\.png|equifax-hack-animated-transparent\.svg|uber-breach-animated-transparent\.svg)(["'][^>]*>)""")
 
 def repl(m):
-    png = HERE / "assets" / m.group(2)
+    name = m.group(2)
+    png = HERE / "assets" / name
     data = base64.b64encode(png.read_bytes()).decode("ascii")
-    return m.group(1) + "data:image/png;base64," + data + m.group(3)
+    mime = "image/svg+xml" if name.endswith(".svg") else "image/png"
+    return m.group(1) + "data:" + mime + ";base64," + data + m.group(3)
 
 new, n = pattern.subn(repl, src)
 if n == 0 and "data:image/png;base64," in src:
