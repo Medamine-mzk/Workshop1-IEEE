@@ -23,7 +23,7 @@ window.__NARRATION = {
     /* 05 Theory 1      */ { lines: ["", "", "", "", "", "Three machines talk on every Login... The browser asks, the server builds, the database answers... Remember this map: every hack today lives somewhere on it."] },
     /* 06 Demo 1        */ { lines: ["", "", "", "Wait, teacher... One quote. The password check just disappeared... And no, your project is not different."] },
     /* 07 Numbers       */ { lines: ["", "", ""] },
-    /* 08 AI check      */ { lines: ["", "", "", "", "", "Fine, I'll say it myself: I am an A.I... and in one benchmark, roughly forty-five percent of A.I. code had a flaw... So check my work. Always.", ""] },
+    /* 08 AI check      */ { lines: ["", "", "", "", "", "", "Fine, I'll say it myself: I am an A.I... and in one benchmark, roughly forty-five percent of A.I. code had a flaw... So check my work. Always.", ""] },
     /* 09 Secure        */ { lines: ["", "", "", "", "", "", ""] },
     /* 10 Demo 2        */ { lines: ["", "", "", "Any visitor... not even logged in... just told the database to hand over everything."] },
     /* 11 Theory 2      */ { lines: ["", "", "", "", "", "The server knew WHO she was... It never asked WHAT she may open."] },
