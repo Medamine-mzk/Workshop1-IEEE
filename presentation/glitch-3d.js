@@ -503,7 +503,7 @@
 
     // entrance / exit progress
     if (mode === "enter") {
-      enterT = Math.min(1, enterT + dt / 0.7);
+      enterT = Math.min(1, enterT + dt / 0.35);
       if (enterT >= 1) { mode = "live"; enterT = 1; }
     } else if (mode === "exit") {
       exitT = Math.min(1, exitT + dt / 0.38);
@@ -519,7 +519,7 @@
       ? (enterT < 0.7 ? enterT / 0.7 * 1.14 : 1.14 - 0.14 * ((enterT - 0.7) / 0.3))
       : lifeT;
     const jitter = mode === "enter" && enterT < 0.45 ? (Math.sin(enterT * 90) > 0 ? 1 : -1) * 26 * (1 - enterT) : 0;
-    const flicker = mode === "enter" && enterT < 0.3 ? (Math.sin(enterT * 70) > -0.3) : true;
+    const flicker = true;   // visible from the first frame: he pops in while talking, never talks over an empty stage
 
     const px = anchor.x + jitter;
     const py = anchor.y;
