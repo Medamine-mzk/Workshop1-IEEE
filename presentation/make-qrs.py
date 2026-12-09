@@ -13,6 +13,8 @@ TARGETS = {
     "qr-repo.png": "https://github.com/Medamine-mzk/Workshop1-IEEE",
     "qr-sandbox.png": "https://campusshop-sandbox.onrender.com/",
     "qr-owasp.png": "https://top10.owasp.org/2025",
+    # the live quiz (closing slide). If the room code changes, edit this line and re-run.
+    "qr-quiz.png": "https://testini-quizz.vercel.app/live/6Q9CRO",
 }
 OUT = Path(__file__).resolve().parent / "assets"
 OUT.mkdir(exist_ok=True)

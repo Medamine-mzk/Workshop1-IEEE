@@ -51,6 +51,6 @@ window.__NARRATION = {
     /* 33 Fix           */ { lines: ["", "", "", ""] },
     /* 34 Verify        */ { lines: ["", "", "", "", ""] },
     /* 35 Checklist     */ { lines: ["", "", "", "", "", "", ""] },
-    /* 36 Closing       */ { lines: ["", "Thanks everyone! And remember: I can help you build fast... but only you can make it safe. See you at the clinic!", ""] }
+    /* 36 Closing       */ { lines: ["", "Thanks everyone! And remember: I can help you build fast... but only you can make it safe. Now, phones out: the quiz is live!", ""] }
   ]
 };

@@ -115,6 +115,7 @@ with sync_playwright() as pw:
         ("roadmap acts", "🧑‍💻 the human job"),
         ("law screenshot panel", "law-art16.png"),
         ("sandbox QR", "qr-sandbox.png"),
+        ("closing quiz QR", "qr-quiz.png"),
         ("slide 24 question", "does being small protect you"),
         ("demo 6 animated flow", "demo6-keys.svg"),
     ]

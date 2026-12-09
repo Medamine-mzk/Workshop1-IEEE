@@ -100,5 +100,5 @@ bash tools/scan.sh --fast
 
 ## After the talk
 
-- PFE clinic invite (docs/09-pfe-clinic.md). The deck's QR slot is a placeholder until the final link exists: run `python presentation\make-qr.py https://<real-link>` to generate `assets\qr-kit.png`, then swap the "coming soon" box on the last slide back to the QR image.
-- Collect the "one question you'd now ask about your own PFE" slip — great material for the clinic.
+- The talk closes on the **live quiz** (slide 36, QR = `https://testini-quizz.vercel.app/live/6Q9CRO`). If the room code changes, edit `qr-quiz.png` in `presentation\make-qrs.py` and re-run it. The quiz bank mirrors the deck: `QUIZ.gift` (10 questions, Moodle-ready).
+- Student kit: the repo (README + TOOLBOX.md + worksheet). Collect the "one question you'd now ask about your own PFE" slip, great material for a future clinic.
