@@ -4,6 +4,7 @@ import Products from "./pages/Products.jsx";
 import Product from "./pages/Product.jsx";
 import Login from "./pages/Login.jsx";
 import Orders from "./pages/Orders.jsx";
+import OrderDetail from "./pages/OrderDetail.jsx";
 import Admin from "./pages/Admin.jsx";
 
 export default function App() {
@@ -38,6 +39,7 @@ export default function App() {
           <Route path="/product/:id" element={<Product user={user} />} />
           <Route path="/login" element={<Login onLogin={setUser} />} />
           <Route path="/orders" element={<Orders />} />
+          <Route path="/orders/:id" element={<OrderDetail />} />
           <Route path="/admin" element={<Admin />} />
         </Routes>
       </main>

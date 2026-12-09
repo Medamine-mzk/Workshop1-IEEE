@@ -52,8 +52,8 @@ Everything runs online in the scan: repo → **Actions → "Workshop scan"** →
 
 ## Demo 3 · 0:35 — IDOR, two users (UI, 60 s)
 
-- Login as **alice / alice123**. My orders → note the URL `/orders/1`.
-- Edit the URL to **`/orders/2`** → Bob's address + card ending 1881.
+- Login as **alice / alice123**. My orders → open **Order #1**: her own address (12 Rue de Hammamet) and card 4242. The URL shows **`/orders/1`**.
+- Edit the URL to **`/orders/2`** → **Bob's** order: *5 Avenue Habib Bourguiba, Tunis*, card **1881**.
 - Punchline: she only changed a digit; the server never asked "is this yours?"
 
 ## Demo 4 · 0:57 — Forge an admin token (60 s)
