@@ -1,75 +1,68 @@
 // IEEE W1 · "Is Your App Really Safe?" — understanding quiz
-// 10 questions: 6 multiple choice (MCQ), 2 true/false (T/F), 2 single answer (SAQ: the student types one answer; the = lines are synonyms Moodle accepts for it).
-// Every question tests a concept the students watched live on CampusShop.
+// 10 questions, easy English, built on the bugs and the tools the students watched live.
+// 8 single-answer questions (SAQ: exactly ONE correct option, the student selects it) + 2 true/false.
+// No type-in, no multi-select. Tools covered: jwt.io, gitleaks, gobuster, npm audit, sqlmap, ZAP.
 // Import in Moodle: course > Question bank > Import > GIFT format.
-// Correct answer positions already vary in this file; you can also tick "shuffle answers" per question.
+// Correct positions already vary (D, B, C, A, B, C, A, D); you can also tick "shuffle answers" per question.
 
 $CATEGORY: $course$/IEEE W1
 
-::Order page::The orders page runs: SELECT * FROM orders WHERE id \= ? . Alice replaces 1 by 2 in the URL and sees Bob's order, his address and his card. Which single change really stops her? {
-~Replace the id by a long random code like x7f3 so urls cannot be guessed #Random ids slow an attacker down, but the missing check remains: one leaked id and the bug is back.
-~Remove the orders page from the menu so nobody finds the link #Hiding a link is not access control. The URL still answers.
-=Add the owner to the query: AND user_id = ? with the logged-in user's id #Correct. The server must ask "is this yours?" on every request. That one line closes the door.
-~Block Alice's account until the developer investigates #Alice did nothing special: any user can edit a url. Blocking users does not fix the code.
+::Weak secret::Alice copies her login token. Inside it: her name and role:user. The token is stamped with secret123, and that secret is written in the app's public code. How does she become admin? {
+~Log out and log in again, hoping for an admin session #Logging in again returns the same user role. The weakness is the public stamping secret.
+~Send a real admin a link and wait for the click #That is phishing, a different attack. Here the door is the weak secret itself.
+~Change the token's text to role:admin and keep the old stamp #The stamp no longer matches the text, so the server rejects the token.
+=Change the token's text to role:admin and stamp it again with secret123 #Correct. The server trusts any valid stamp. With the secret public, anyone can stamp admin.
 }
 
-::Stored review::Alice posts a review that contains a hidden &lt;img&gt; tag wired to run script the moment it fails to load. True or False: days later, a visitor who never logged in opens that product page and the payload runs in their browser, because it was stored with the review. {TRUE#Correct: the payload is saved with the review, so every future visitor executes it. That is why the fix renders reviews as plain text, never as HTML.}
+::Stored review::Alice posts a review with a hidden script inside; the review stays on the product page. True or False: visitors who open that page days later run the script too. {TRUE#Correct: the script is saved with the review, so every future visitor executes it. That is why reviews must be shown as plain text, never as code.}
 
-::Deleted key::A developer finds the AWS-style key committed in backend/.env. She deletes the file and pushes. One minute later, a student still finds the same key. Where is the student looking? (single answer) {
-=in the git history #Correct: old commits still carry the file. Deleting hides the key from the future, not from the past. The key must be rotated.
-=git history
-=the git history
-=history
-=commit history
-=the commit history
-=old commits
-=git log
+::Deleted key::A developer deletes the file that holds the secret key, and pushes the code. One minute later, a student still finds the same key. Where? {
+~In the cloud report #The report lists findings; it is not where the old key lives.
+=In the git history: old versions of the code still carry the deleted file #Correct. Deleting hides the key from the future, not from the past. The key must be rotated.
+~In the browser cache of past visitors #The key never ran in a browser; it sat in the code.
+~Nowhere: deleting a file removes it everywhere #That is the trap. Deleting is not rotating: history keeps every old version.
 }
 
-::Blocked page::On the sandbox, a WAF blocks the payload ' OR 1\=1-- and shows a "Blocked" page. The attacker types ' OR '1'\='1 instead and every product comes back. What does this teach? {
-=Blocking one payload's shape is not a fix. The bug is the query being built from user text, and it has many shapes #Correct: the WAF stopped a symptom. The cause, string-built SQL, is still there.
-~The WAF should block every quote to be safe #Blocking quotes breaks normal text like "it's on sale". The bug would remain behind the filter.
-~The attacker found the WAF's password #No password involved. The sibling payload simply walks past the pattern filter.
-~The sandbox runs a weak database engine #The database is fine. The application built the dangerous query.
+::Order page::Alice changes one number in the web address: /orders/1 becomes /orders/2. Bob's order opens, his address and his card with it. Which single change really stops her? {
+~Give orders long, secret-looking addresses so nobody can guess them #Random addresses slow an attacker down, but the missing check remains.
+~Hide the orders page from the menu #The address still works. Hiding a link is not access control.
+=The server first checks: is this order the logged-in user's? Only then it shows it #Correct. The server must ask "is this yours?" on every request.
+~Block Alice's account until the developer investigates #Any user could do it. Blocking users does not fix the code.
 }
 
-::Weak secret::Alice logs in normally and copies her token. The payload says id:2 and role:user, and the token is signed with secret123, which sits in the app's public code. What is the fastest way for Alice to become admin? {
-~Change the payload to role:"admin" and keep the old signature #The signature no longer matches, so the server rejects the token.
-~Log out and log in again hoping for an admin session #Logging in again returns the same user role. The weakness is the signing secret.
-~Send a real admin a link and wait for a click #That is phishing, a different attack. Here the door is the weak secret itself.
-=Re-sign the token herself: set role to "admin" and sign it with secret123 #Correct. The server trusts any valid signature. With the secret public, anyone can sign admin.
+::Pages nobody linked::Some pages of the shop exist, but no menu links to them. Which tool finds them by trying a long list of likely paths? {
+=gobuster #Correct: its wordlist is the vocabulary, the tries are the brute force. That is how the hidden debug page was found.
+~nmap #nmap knocks on the server's doors (ports), not on page addresses.
+~gitleaks #gitleaks hunts keys, not pages.
+~npm audit #npm audit checks libraries, not pages.
 }
 
-::Robots' report::The full scan (nmap, gobuster, sqlmap, nikto, ZAP) reported every one of the seven logic bugs: the IDOR, the admin API without role check, the forged token and the stored XSS. True or False? {FALSE#The machines found the surface: old libraries, planted keys, the debug endpoint, the users table. Every logic bug was missed. That gap is the human's job.}
+::Robots' report::The full scan reported: old libraries, planted keys, the users table. True or False: it also reported all seven logic bugs the humans found. {FALSE#The machines found the surface. Every logic bug was missed, and that gap is the human's job.}
 
-::Unlinked page::Gobuster reports that api/debug/env answers with 4.7 KB, although no page of the shop links to it. What happened? {
-~Gobuster guessed the content of the page from its wordlist #The wordlist only guesses paths. The 4.7 KB came from the server answering.
-=A debug route was left in the code, and it prints the server's environment with its secrets #Correct: pages nobody linked still exist. The wordlist found the door; the route gave away the keys.
-~The hosting company published its own configuration by mistake #The leak is the app's own process.env, printed by the app's own route.
-~An attacker added that route during the scan #Nobody modified the server. The route shipped with the app.
+::Owner check::Alice saw Bob's order because the page filtered by id only. After the fix, the page filters by id AND by what? {
+~The order's total price #The price says nothing about who may see the order.
+=The owner's id, taken from the logged-in user #Correct: the server compares the order's owner with the logged-in user. That is the "is this yours?" check.
+~The product's name #The product is the same for everyone.
+~The date of the order #Dates do not decide ownership.
 }
 
-::The safe query::After the fix, the login reads: WHERE username \= ? AND password \= ? , and the values travel separately from the SQL text. What is this technique called? (single answer, one or two words) {
-=parameterized query #Correct: the database treats the values as data, never as code. Also called prepared statements or placeholders.
-=parameterized queries
-=prepared statement
-=prepared statements
-=placeholder
-=placeholders
-=query parameterization
-=parameterization
+::Old libraries::Your project uses libraries written by other people. Which tool warns you that one of them has a known, published weakness? {
+~gitleaks #gitleaks hunts committed keys.
+~nikto #nikto checks the server, not your libraries.
+=npm audit #Correct: it compares your libraries with a public database of known weaknesses (CVEs).
+~gobuster #gobuster guesses page paths.
 }
 
-::Password column::The dumped users table shows: password 0192023a7bbd73250516f069df18b500 (admin123). sqlmap recovered the password in seconds. What does that tell you? {
-~The password traveled over HTTP in clear text #The column is a hash: the lesson is about storage, not transport.
-~The database was encrypted and sqlmap had the key #No key involved: the hash is a well-known fast algorithm.
-~admin123 was too short, so a longer password would be safe in MD5 #Length helps a little, but MD5 is fast enough to try billions of guesses. The algorithm is the problem.
-=MD5 is a fast hash, built for checking files, so passwords stored in MD5 fall in seconds #Correct: password storage needs a slow, salted hash like bcrypt. Fast hashes were never meant to protect passwords.
+::Automated injection::In demo 1 you typed the admin trick by hand. Which tool repeats it in seconds and empties the whole users table? {
+=sqlmap #Correct: it finds the injectable spot and pulls the data out, in about a minute.
+~ZAP #ZAP attacks every page and form broadly; the targeted table dump is sqlmap's job.
+~nmap #nmap maps ports and services.
+~jwt.io #jwt.io forges tokens; it does not touch the database.
 }
 
-::Not your shop::You find the same admin-login hole on a shop that is not yours. What does the workshop say to do? {
-~Break in, screenshot the admin panel as proof, then email it #That screenshot is evidence against you: unauthorized access is the crime, and proof does not make it legal.
-=Report it privately to the shop, and in Tunisia to ANSI / CERT.tn; testing it without permission is a crime #Correct: decree-law 2022-54 art. 16: 3 months to 1 year and up to 10,000 DT. Report, do not touch.
-~Post the payload online so other users can protect themselves #Publishing an exploit helps attackers first. Responsible disclosure starts private.
-~Do nothing: it is not your app, so it is not your business #Staying silent leaves the door open; and testing it yourself would be the crime. A short private report is the move.
+::Robot visitor::Which tool behaves like a robot visitor: it opens every page, fills every form, and attacks what it finds? {
+~nikto #nikto runs a fixed checklist against the server.
+~semgrep #semgrep reads the code, it never browses.
+~gobuster #gobuster guesses paths, it does not fill forms.
+=ZAP #Correct: ZAP crawls like a visitor, then attacks every page, form and header.
 }
