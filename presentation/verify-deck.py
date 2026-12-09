@@ -112,6 +112,7 @@ with sync_playwright() as pw:
         ("live scan report", "The rest of the report"),
         ("tunisia gray zone card", "Not every leak is an attack"),
         ("theory bridges", "One question first"),
+        ("theory map", "Three machines behind"),
         ("roadmap acts", "🧑‍💻 the human job"),
         ("law screenshot panel", "law-art16.png"),
         ("repo QR", "QR to the workshop hub"),
