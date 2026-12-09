@@ -24,7 +24,7 @@ The sandbox is a Render.com copy of this app, deployed **only for the workshop w
 - **Cleanup beat for demo 5 (now built in):** after the phones moment, **alice deletes her own review** (the Delete button on the review) → the alert is gone for everyone: *"you control the bug you planted."* The admin account can delete anyone's review; deleting someone else's is refused (403).
 - **Scoreboard note:** running the kit's scoreboard (`verify\verify.mjs`) against the **internet copy** shows 17/18 OPEN + all sanity checks green. V02 (search SQLi) may read CLOSED — that is a **false negative**: Render's edge WAF blocks the classic `' OR 1=1--` payload (the demo-2 teaching moment); the sibling `' OR '1'='1` still dumps every product. Against localhost, all 18 read OPEN.
 - **Fallback:** if the venue Wi-Fi dies → Plan A, `npm start` on localhost:3001. The deck and every DO NOW chip work identically in both modes.
-- **QR codes:** the deck shows the sandbox QR on demos 1/3/5 — safe to project only because the sandbox is fake-data, self-healing and deleted after the talk. All deck QRs regenerate with `python presentation\make-qrs.py`.
+- **QR codes:** the deck shows the sandbox QR on demos 1/3/5 — safe to project only because the sandbox is fake-data, self-healing and deleted after the talk. All deck QRs regenerate with `python presentation\make-qrs.py`, then re-embed into the deck with `python presentation\inline-qrs.py`.
 
 ## Toolbox (the tools the students learn)
 

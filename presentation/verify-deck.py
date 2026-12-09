@@ -114,8 +114,10 @@ with sync_playwright() as pw:
         ("theory bridges", "One question first"),
         ("roadmap acts", "🧑‍💻 the human job"),
         ("law screenshot panel", "law-art16.png"),
-        ("sandbox QR", "qr-sandbox.png"),
-        ("closing quiz QR", "qr-quiz.png"),
+        ("repo QR", "QR to the workshop hub"),
+        ("sandbox QR", "QR: open the CampusShop sandbox"),
+        ("owasp QR", "top10.owasp.org/2025"),
+        ("closing quiz QR", "QR to the live quiz"),
         ("slide 24 question", "does being small protect you"),
         ("demo 6 animated flow", "demo6-keys.svg"),
     ]

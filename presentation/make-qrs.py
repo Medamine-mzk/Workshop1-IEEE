@@ -3,7 +3,11 @@
 
     python make-qrs.py
 
-Outputs into assets/. Edit TARGETS below if any link changes, then re-run
+Outputs into assets/. Edit TARGETS below if any link changes, then re-run,
+then re-embed them into the deck with:
+
+    python inline-qrs.py
+
 (and re-export the PDF/PPTX if you use one).
 """
 import qrcode
